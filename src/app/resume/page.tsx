@@ -2,6 +2,7 @@ import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ResumeActions } from '@/components/resume/resume-actions'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 const experience = [
   {
@@ -98,7 +99,7 @@ const certifications = [
 export default function ResumePage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pb-12">
+      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
         <Container>
           <div className="text-center space-y-6">
             <div>
@@ -119,13 +120,15 @@ export default function ResumePage() {
         <Container>
           <div className="max-w-4xl mx-auto">
             <SectionHeading title="Professional Summary" align="left" className="mb-6" />
-            <div className="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg">
-              <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-                Experienced Software Testing Professional with 4+ years of expertise in manual and
-                automated testing across web, mobile, and API platforms. Proven track record of
-                implementing testing strategies that reduce defects and improve software quality.
-              </p>
-            </div>
+            <ScrollReveal y={30} scale={0.95}>
+              <div className="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg">
+                <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+                  Experienced Software Testing Professional with 4+ years of expertise in manual and
+                  automated testing across web, mobile, and API platforms. Proven track record of
+                  implementing testing strategies that reduce defects and improve software quality.
+                </p>
+              </div>
+            </ScrollReveal>
           </div>
         </Container>
       </Section>
@@ -135,30 +138,29 @@ export default function ResumePage() {
           <div className="max-w-4xl mx-auto">
             <SectionHeading title="Professional Experience" align="left" className="mb-8" />
             <div className="space-y-8">
-              {experience.map((job) => (
-                <div
-                  key={`${job.company}-${job.position}`}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg border border-gray-200 dark:border-gray-700"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">{job.position}</h3>
-                      <p className="text-primary-600 dark:text-primary-400 font-semibold">{job.company}</p>
+              {experience.map((job, index) => (
+                <ScrollReveal key={`${job.company}-${job.position}`} delay={index * 0.07} y={36} scale={0.94}>
+                  <div className="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg border border-gray-200 dark:border-gray-700">
+                    <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                      <div>
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">{job.position}</h3>
+                        <p className="text-primary-600 dark:text-primary-400 font-semibold">{job.company}</p>
+                      </div>
+                      <div className="text-right mt-2 md:mt-0">
+                        <p className="text-gray-600 dark:text-gray-400 font-medium">{job.duration}</p>
+                        <p className="text-gray-500 dark:text-gray-500 text-sm">{job.location}</p>
+                      </div>
                     </div>
-                    <div className="text-right mt-2 md:mt-0">
-                      <p className="text-gray-600 dark:text-gray-400 font-medium">{job.duration}</p>
-                      <p className="text-gray-500 dark:text-gray-500 text-sm">{job.location}</p>
-                    </div>
+                    <ul className="space-y-2">
+                      {job.responsibilities.map((responsibility) => (
+                        <li key={responsibility} className="flex items-start gap-3">
+                          <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary-600 dark:bg-primary-400 flex-shrink-0" aria-hidden="true"></span>
+                          <span className="text-gray-600 dark:text-gray-400">{responsibility}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-2">
-                    {job.responsibilities.map((responsibility) => (
-                      <li key={responsibility} className="flex items-start gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary-600 dark:bg-primary-400 flex-shrink-0" aria-hidden="true"></span>
-                        <span className="text-gray-600 dark:text-gray-400">{responsibility}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -170,20 +172,22 @@ export default function ResumePage() {
           <div className="max-w-4xl mx-auto">
             <SectionHeading title="Technical Skills" align="left" className="mb-8" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {Object.entries(skills).map(([category, skillList]) => (
-                <div key={category} className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">{category}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {skillList.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 text-sm rounded-full"
-                      >
-                        {skill}
-                      </span>
-                    ))}
+              {Object.entries(skills).map(([category, skillList], index) => (
+                <ScrollReveal key={category} delay={index * 0.06} y={32} scale={0.94}>
+                  <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">{category}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {skillList.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 text-sm rounded-full"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -195,32 +199,38 @@ export default function ResumePage() {
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Education</h2>
-              {education.map((edu) => (
-                <div key={edu.degree} className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{edu.degree}</h3>
-                  <p className="text-primary-600 dark:text-primary-400 font-medium">{edu.field}</p>
-                  <p className="text-gray-600 dark:text-gray-400 mt-2">{edu.institution}</p>
-                  <div className="flex justify-between items-center mt-2 text-sm text-gray-500 dark:text-gray-500">
-                    <span>{edu.duration}</span>
-                    <span>{edu.location}</span>
+              {education.map((edu, index) => (
+                <ScrollReveal key={edu.degree} delay={index * 0.06} y={28} scale={0.95}>
+                  <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{edu.degree}</h3>
+                    <p className="text-primary-600 dark:text-primary-400 font-medium">{edu.field}</p>
+                    <p className="text-gray-600 dark:text-gray-400 mt-2">{edu.institution}</p>
+                    <div className="flex justify-between items-center mt-2 text-sm text-gray-500 dark:text-gray-500">
+                      <span>{edu.duration}</span>
+                      <span>{edu.location}</span>
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
 
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Certifications</h2>
               <div className="space-y-4">
-                {certifications.map((cert) => (
-                  <div key={cert.name} className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-lg flex items-center gap-4">
-                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
-                      <span className="text-sm font-semibold">QA</span>
+                {certifications.map((cert, index) => (
+                  <ScrollReveal key={cert.name} delay={index * 0.06} y={24} scale={0.94}>
+                    <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-lg flex items-center gap-4">
+                      <ScrollReveal delay={0.04} y={14} scale={0.9}>
+                        <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
+                          <span className="text-sm font-semibold">QA</span>
+                        </div>
+                      </ScrollReveal>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-gray-900 dark:text-gray-100">{cert.name}</h3>
+                        <p className="text-gray-500 dark:text-gray-500 text-sm">{cert.year}</p>
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-gray-900 dark:text-gray-100">{cert.name}</h3>
-                      <p className="text-gray-500 dark:text-gray-500 text-sm">{cert.year}</p>
-                    </div>
-                  </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>

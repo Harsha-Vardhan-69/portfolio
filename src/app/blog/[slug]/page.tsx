@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { getAllBlogPosts, getBlogPost, getRelatedPosts } from '@/lib/blog'
 import { formatDate } from '@/lib/utils'
 import { useMDXComponents as mdxComponents } from '../../../../mdx-components'
@@ -120,25 +121,26 @@ export default async function BlogPostPage({ params }: PageProps) {
               Related Posts
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
-              {relatedPosts.map((related) => (
-                <Link
-                  key={related.slug}
-                  href={`/blog/${related.slug}`}
-                  className="block rounded-xl bg-white dark:bg-gray-800 shadow hover:shadow-lg hover:-translate-y-0.5 transition-all border border-gray-200 dark:border-gray-700 p-5 focus-interactive"
-                >
-                  <p className="text-xs uppercase tracking-wide text-primary-600 dark:text-primary-400 font-semibold">
-                    {related.tags[0] || 'Blog'}
-                  </p>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mt-2 line-clamp-2">
-                    {related.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3 mt-2">
-                    {related.summary}
-                  </p>
-                  <div className="text-xs text-gray-500 dark:text-gray-500 mt-3">
-                    {formatDate(related.date)} | {related.readingTime} min read
-                  </div>
-                </Link>
+              {relatedPosts.map((related, index) => (
+                <ScrollReveal key={related.slug} delay={index * 0.07} y={32} scale={0.94}>
+                  <Link
+                    href={`/blog/${related.slug}`}
+                    className="block rounded-xl bg-white dark:bg-gray-800 shadow hover:shadow-lg hover:-translate-y-0.5 transition-all border border-gray-200 dark:border-gray-700 p-5 focus-interactive"
+                  >
+                    <p className="text-xs uppercase tracking-wide text-primary-600 dark:text-primary-400 font-semibold">
+                      {related.tags[0] || 'Blog'}
+                    </p>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mt-2 line-clamp-2">
+                      {related.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3 mt-2">
+                      {related.summary}
+                    </p>
+                    <div className="text-xs text-gray-500 dark:text-gray-500 mt-3">
+                      {formatDate(related.date)} | {related.readingTime} min read
+                    </div>
+                  </Link>
+                </ScrollReveal>
               ))}
             </div>
           </Container>

@@ -149,8 +149,9 @@ export default function Home() {
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7 }}
             className="text-center mb-12"
           >
             <h2 
@@ -172,11 +173,15 @@ export default function Home() {
             {navigationCards.map((card, index) => (
               <motion.article
                 key={card.href}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 56, scale: 0.92 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.18 }}
                 transition={{ 
-                  duration: 0.8, 
-                  delay: 1.2 + (index * 0.15)
+                  duration: 0.6,
+                  delay: index * 0.08,
+                  type: 'spring',
+                  stiffness: 115,
+                  damping: 17,
                 }}
                 whileHover={{ 
                   y: -12, 
@@ -200,6 +205,10 @@ export default function Home() {
                     {/* Floating Icon */}
                     <div className="relative z-10 space-y-6">
                       <motion.div 
+                        initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -8 }}
+                        whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+                        viewport={{ once: false, amount: 0.55 }}
+                        transition={{ duration: 0.55, delay: 0.08 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
                         className="text-5xl mb-6 transform group-hover:scale-110 transition-transform duration-300"
                         whileHover={{ rotate: [0, -10, 10, 0], transition: { duration: 0.5 } }}
                         aria-hidden="true"

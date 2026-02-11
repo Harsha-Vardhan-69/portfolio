@@ -16,8 +16,8 @@ Start here before making changes.
 
 ## Execution Notes
 
-- check codex/Issues for any open issues and ask me on what to work on and update the file accordingly each time
-- For end-of-day handoff (commit/push after user review), follow `codex/done-for-day.MD`.
+- check codex/Issues for any open issues and ask me on what to work on and update the file accordingly each time.
 - Align code changes with active status in `codex/WORK_STATUS.md`.
 - Log major workflow updates in `codex/changeLOG.md`.
 - Keep `README.md` and `docs/TECH_DOC.md` aligned with implementation.
+- if nothing above is pending then, ask For end-of-day handoff (commit/push after user review), follow `codex/done-for-day.MD`.

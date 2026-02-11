@@ -2,6 +2,7 @@ import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ContactFormSection } from '@/components/contact/contact-form-section'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 const contactMethods = [
   {
@@ -58,7 +59,7 @@ const faqs = [
 export default function ContactPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pb-12">
+      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
         <Container>
           <div className="text-center space-y-6">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 font-serif">
@@ -80,20 +81,21 @@ export default function ContactPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {contactMethods.map((method) => (
-              <a
-                key={method.title}
-                href={method.action}
-                target={method.action.startsWith('http') ? '_blank' : undefined}
-                rel={method.action.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="rounded-xl bg-white dark:bg-gray-800 p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow"
-              >
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{method.title}</h3>
-                <p className="text-primary-600 dark:text-primary-400 font-medium mt-2 text-sm">{method.value}</p>
-                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mt-3">
-                  {method.description}
-                </p>
-              </a>
+            {contactMethods.map((method, index) => (
+              <ScrollReveal key={method.title} delay={index * 0.07} y={34} scale={0.93}>
+                <a
+                  href={method.action}
+                  target={method.action.startsWith('http') ? '_blank' : undefined}
+                  rel={method.action.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className="rounded-xl bg-white dark:bg-gray-800 p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow block"
+                >
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{method.title}</h3>
+                  <p className="text-primary-600 dark:text-primary-400 font-medium mt-2 text-sm">{method.value}</p>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mt-3">
+                    {method.description}
+                  </p>
+                </a>
+              </ScrollReveal>
             ))}
           </div>
         </Container>
@@ -140,14 +142,13 @@ export default function ContactPage() {
           />
 
           <div className="max-w-3xl mx-auto space-y-6">
-            {faqs.map((faq) => (
-              <article
-                key={faq.question}
-                className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
-              >
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">{faq.question}</h3>
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{faq.answer}</p>
-              </article>
+            {faqs.map((faq, index) => (
+              <ScrollReveal key={faq.question} delay={index * 0.06} y={28} scale={0.94}>
+                <article className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">{faq.question}</h3>
+                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{faq.answer}</p>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </Container>

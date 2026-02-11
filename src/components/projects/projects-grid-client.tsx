@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 
 const IconChip = () => (
@@ -196,13 +197,31 @@ export function ProjectsGridClient() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredProjects.map((project) => (
-          <article
+        {filteredProjects.map((project, index) => (
+          <motion.article
             key={project.id}
+            initial={{ opacity: 0, y: 52, scale: 0.93 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{
+              duration: 0.58,
+              delay: index * 0.07,
+              type: 'spring',
+              stiffness: 110,
+              damping: 16,
+            }}
             className="group h-full rounded-xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:-translate-y-1 flex flex-col"
           >
             <div className={`relative h-32 bg-gradient-to-br ${project.color} flex items-center justify-center rounded-t-xl`}>
-              <div className="text-6xl opacity-80">{project.icon}</div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -10 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+                viewport={{ once: false, amount: 0.6 }}
+                transition={{ duration: 0.5, delay: 0.1 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
+                className="text-6xl opacity-80"
+              >
+                {project.icon}
+              </motion.div>
               <div className="absolute top-4 right-4 z-10">
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-medium ${
@@ -256,7 +275,7 @@ export function ProjectsGridClient() {
                 </ul>
               </div>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
 

@@ -30,13 +30,13 @@ export default function BlogPageClient({ initialPosts, availableTags }: BlogPage
   return (
     <main className="min-h-screen" id="main-content" role="main">
       {/* Hero Section */}
-      <Section className="pb-16" aria-labelledby="blog-heading">
+      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8" aria-labelledby="blog-heading">
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-12"
           >
             <h1 id="blog-heading" className="sr-only">
               Blog and Insights
@@ -55,7 +55,7 @@ export default function BlogPageClient({ initialPosts, availableTags }: BlogPage
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap justify-center gap-3 mb-12"
+              className="flex flex-wrap justify-center gap-3 mb-8 md:mb-10"
             >
               {availableTags.map((tag) => (
                 <button
@@ -76,16 +76,23 @@ export default function BlogPageClient({ initialPosts, availableTags }: BlogPage
       </Section>
 
       {/* Blog Posts Grid */}
-      <Section className="pb-20">
+      <Section className="pt-0 pb-12 md:pb-14 lg:pb-16">
         <Container>
           {filteredPosts.length > 0 ? (
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {filteredPosts.map((post, index) => (
                 <motion.article
                   key={post.slug}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  initial={{ opacity: 0, y: 48, scale: 0.93 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{
+                    duration: 0.58,
+                    delay: index * 0.08,
+                    type: 'spring',
+                    stiffness: 110,
+                    damping: 16,
+                  }}
                   className="group"
                 >
                   <Link 

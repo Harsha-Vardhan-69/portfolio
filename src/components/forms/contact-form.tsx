@@ -154,7 +154,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           required
           value={formData.name}
           onChange={handleInputChange}
-          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 ${
+          className={`w-full px-4 py-3 border rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 ${
             errors.name 
               ? 'border-red-500 dark:border-red-400' 
               : 'border-gray-300 dark:border-gray-600'
@@ -178,7 +178,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           required
           value={formData.email}
           onChange={handleInputChange}
-          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 ${
+          className={`w-full px-4 py-3 border rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 ${
             errors.email 
               ? 'border-red-500 dark:border-red-400' 
               : 'border-gray-300 dark:border-gray-600'
@@ -202,7 +202,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
             type="text"
             value={formData.company}
             onChange={handleInputChange}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
             placeholder="Your company name"
           />
         </div>
@@ -217,7 +217,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
             type="text"
             value={formData.role}
             onChange={handleInputChange}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
+            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
             placeholder="Your job title"
           />
         </div>
@@ -235,7 +235,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           rows={6}
           value={formData.message}
           onChange={handleInputChange}
-          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 resize-vertical ${
+          className={`w-full px-4 py-3 border rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 resize-vertical ${
             errors.message 
               ? 'border-red-500 dark:border-red-400' 
               : 'border-gray-300 dark:border-gray-600'

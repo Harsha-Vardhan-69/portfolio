@@ -43,18 +43,25 @@ docs/
 ## Quick Start
 
 1. Install dependencies:
+
 ```bash
 npm install
 ```
+
 2. Configure environment:
+
 ```bash
 cp .env.local.example .env.local
 ```
+
 3. Set `FORMSPREE_FORM_ID` in `.env.local`.
+
 4. Run development server:
+
 ```bash
 npm run dev
 ```
+
 5. Open `http://localhost:3000`.
 
 ## Scripts
@@ -82,6 +89,7 @@ npm run dev
 - Recommended: Vercel.
 - Ensure `FORMSPREE_FORM_ID` is set in hosting environment.
 - Validate with:
+
 ```bash
 npm run lint
 npm run build

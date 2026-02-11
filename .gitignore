@@ -5,6 +5,7 @@ node_modules/
 
 # Codex
 codex/
+AGENT.MD
 
 # Testing
 coverage/

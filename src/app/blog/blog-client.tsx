@@ -90,7 +90,7 @@ export default function BlogPageClient({ initialPosts, availableTags }: BlogPage
                 >
                   <Link 
                     href={`/blog/${post.slug}`}
-                    className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-2xl"
+                    className="block h-full focus-interactive rounded-2xl"
                   >
                     <div className="bg-white/80 dark:bg-gray-800/90 backdrop-blur-lg rounded-2xl p-6 shadow-soft hover:shadow-large transition-all duration-500 border border-white/50 dark:border-gray-700/50 h-full group-hover:scale-[1.02]">
                       <div className="space-y-4">

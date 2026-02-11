@@ -124,7 +124,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <Link
                   key={related.slug}
                   href={`/blog/${related.slug}`}
-                  className="block rounded-xl bg-white dark:bg-gray-800 shadow hover:shadow-lg hover:-translate-y-0.5 transition-all border border-gray-200 dark:border-gray-700 p-5 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  className="block rounded-xl bg-white dark:bg-gray-800 shadow hover:shadow-lg hover:-translate-y-0.5 transition-all border border-gray-200 dark:border-gray-700 p-5 focus-interactive"
                 >
                   <p className="text-xs uppercase tracking-wide text-primary-600 dark:text-primary-400 font-semibold">
                     {related.tags[0] || 'Blog'}

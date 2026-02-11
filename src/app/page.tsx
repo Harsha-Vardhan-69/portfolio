@@ -127,14 +127,14 @@ export default function Home() {
             >
               <Link
                 href="/contact"
-                className="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                className="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 focus-interactive"
                 aria-label="Contact Harsha for software testing services"
               >
                 Get In Touch
               </Link>
               <Link
                 href="/resume"
-                className="border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                className="border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 focus-interactive"
                 aria-label="View Harsha's resume"
               >
                 View Resume
@@ -187,7 +187,7 @@ export default function Home() {
               >
                 <Link 
                   href={card.href} 
-                  className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-2xl"
+                  className="block h-full focus-interactive rounded-2xl"
                   aria-label={`Navigate to ${card.title}: ${card.description}`}
                 >
                   <div className="relative overflow-hidden rounded-2xl glass-effect p-8 shadow-soft hover:shadow-large transition-all duration-500 border border-white/20 dark:border-gray-700/30 group-hover:border-primary-300/50 dark:group-hover:border-primary-500/50 h-full card-hover">

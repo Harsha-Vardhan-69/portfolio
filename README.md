@@ -13,6 +13,8 @@ Portfolio website for a QA Engineer, built with Next.js App Router, TypeScript, 
 ## Project Structure
 
 ```text
+GEMINI.md          # Gemini CLI Agent entry point (start here)
+codex/             # Local AI workflow files and logs (ignored from Git)
 src/
   app/
     about/ contact/ projects/ resume/ blog/
@@ -34,6 +36,17 @@ content/
 public/
 docs/
 ```
+
+## AI Workflow (Gemini CLI)
+
+This project leverages the Gemini CLI for automated tasks and guided development.
+The `GEMINI.md` file serves as the primary entry point for the agent,
+outlining the workflow, read order for context files (`codex/AGENTS.md`,
+`codex/WORK_STATUS.md`, `codex/changeLOG.md`), and execution notes.
+
+All agent-specific local workflow context, decisions, and progress history
+are maintained within the `codex/` directory, which is intentionally
+ignored from Git commits to keep agent-specific state local.
 
 ## Prerequisites
 

@@ -16,6 +16,13 @@
   - `src/components/contact/contact-form-section.tsx`
 - Home and blog list retain motion-driven interactions.
 
+## 2.1) AI Agent Workflow Integration
+
+This project is configured to work with the Gemini CLI agent for automated development and maintenance tasks.
+
+- `GEMINI.md` at the project root serves as the primary entry point for the agent's instructions and workflow guidance.
+- The `codex/` directory contains local AI workflow context, decisions, and historical logs, and is intentionally excluded from version control.
+
 ## 3) Blog Data Pipeline
 
 - Source content: `content/blog/*.mdx`.

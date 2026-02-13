@@ -54,7 +54,7 @@ const navigationCards = [
   {
     title: 'Blog',
     description: 'Read my thoughts on testing methodologies, tools, and best practices',
-    href: 'https://portifolio.harshavardhanofficial.com',
+    href: 'https://portfolio.harshavardhanofficial.com',
     icon: <IconBlog />,
     color: 'from-purple-500 to-purple-600'
   },

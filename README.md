@@ -84,7 +84,7 @@ npm run dev
 
 ## External Blog
 
-- Blog navigation currently points to `https://portifolio.harshavardhanofficial.com`.
+- Blog navigation currently points to `https://portfolio.harshavardhanofficial.com`.
 - Internal blog routes/content are removed from this repository.
 
 ## Contact Flow

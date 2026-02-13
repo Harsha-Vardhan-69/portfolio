@@ -25,7 +25,7 @@ This project is configured to work with the local agent workflow for automated d
 
 ## 3) Blog Routing
 
-- Blog links are external and currently target `https://portifolio.harshavardhanofficial.com`.
+- Blog links are external and currently target `https://portfolio.harshavardhanofficial.com`.
 - No internal `/blog` routes or blog content files are maintained in this repository.
 
 ## 4) Contact API Flow

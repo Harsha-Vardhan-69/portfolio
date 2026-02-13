@@ -6,10 +6,11 @@ export function AnimatedBackground() {
       <div className="site-background-orb site-background-orb--one" />
       <div className="site-background-orb site-background-orb--two" />
       <div className="site-background-orb site-background-orb--three" />
-      <div className="site-background-orb site-background-orb--four" />
-      <div className="site-background-orb site-background-orb--five" />
       <div className="site-background-ring site-background-ring--one" />
       <div className="site-background-ring site-background-ring--two" />
+      <div className="site-background-hollow-circle site-background-hollow-circle--one" />
+      <div className="site-background-hollow-circle site-background-hollow-circle--two" />
+      <div className="site-background-hollow-circle site-background-hollow-circle--three" />
       <div className="site-background-square site-background-square--one" />
       <div className="site-background-square site-background-square--two" />
       <span className="site-background-dot site-background-dot--one" />

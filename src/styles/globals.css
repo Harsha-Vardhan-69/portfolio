@@ -25,15 +25,17 @@
   --shadow-large: 0 10px 50px -12px rgba(0, 0, 0, 0.25);
   --focus-ring-offset: #fafafa;
   --focus-ring-soft: rgba(99, 102, 241, 0.3);
-  --bg-orb-one: rgba(99, 102, 241, 0.22);
-  --bg-orb-two: rgba(20, 184, 166, 0.18);
-  --bg-orb-three: rgba(245, 87, 108, 0.16);
-  --bg-orb-four: rgba(56, 189, 248, 0.14);
-  --bg-orb-five: rgba(168, 85, 247, 0.12);
-  --bg-ring: rgba(99, 102, 241, 0.16);
-  --bg-overlay: radial-gradient(circle at 10% 15%, rgba(99, 102, 241, 0.12), transparent 45%),
-    radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.09), transparent 42%),
-    radial-gradient(circle at 50% 85%, rgba(245, 87, 108, 0.08), transparent 45%);
+  --bg-orb-one: rgba(99, 102, 241, 0.24);
+  --bg-orb-two: rgba(20, 184, 166, 0.2);
+  --bg-orb-three: rgba(245, 87, 108, 0.17);
+  --bg-ring: rgba(79, 70, 229, 0.2);
+  --bg-hollow-circle: rgba(20, 184, 166, 0.18);
+  --bg-grid-line-primary: rgba(79, 70, 229, 0.08);
+  --bg-grid-line-secondary: rgba(20, 184, 166, 0.05);
+  --bg-dot: rgba(79, 70, 229, 0.48);
+  --bg-overlay: radial-gradient(circle at 10% 15%, rgba(99, 102, 241, 0.16), transparent 46%),
+    radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.12), transparent 44%),
+    radial-gradient(circle at 50% 85%, rgba(245, 87, 108, 0.1), transparent 45%);
 }
 
 .dark {
@@ -58,11 +60,13 @@
   --focus-ring-offset: #0f172a;
   --focus-ring-soft: rgba(129, 140, 248, 0.35);
   --bg-orb-one: rgba(99, 102, 241, 0.2);
-  --bg-orb-two: rgba(20, 184, 166, 0.16);
+  --bg-orb-two: rgba(20, 184, 166, 0.18);
   --bg-orb-three: rgba(139, 92, 246, 0.16);
-  --bg-orb-four: rgba(56, 189, 248, 0.16);
-  --bg-orb-five: rgba(129, 140, 248, 0.14);
   --bg-ring: rgba(129, 140, 248, 0.18);
+  --bg-hollow-circle: rgba(56, 189, 248, 0.18);
+  --bg-grid-line-primary: rgba(129, 140, 248, 0.06);
+  --bg-grid-line-secondary: rgba(20, 184, 166, 0.05);
+  --bg-dot: rgba(129, 140, 248, 0.48);
   --bg-overlay: radial-gradient(circle at 12% 12%, rgba(99, 102, 241, 0.2), transparent 45%),
     radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.16), transparent 42%),
     radial-gradient(circle at 50% 88%, rgba(139, 92, 246, 0.14), transparent 45%);
@@ -121,12 +125,12 @@ body {
 .site-background-grid {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
-  opacity: 0.35;
+  background-image: radial-gradient(circle, var(--bg-grid-line-primary) 0.8px, transparent 0.9px);
+  background-size: 84px 84px;
+  background-position: 10px 14px;
+  mask-image: radial-gradient(circle at center, black 32%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at center, black 32%, transparent 82%);
+  opacity: 0.24;
 }
 
 .site-background-orb {
@@ -134,7 +138,7 @@ body {
   border-radius: 9999px;
   filter: blur(2px);
   will-change: transform;
-  animation: drift 14s ease-in-out infinite;
+  animation: drift 10s ease-in-out infinite;
 }
 
 .site-background-orb--one {
@@ -151,8 +155,8 @@ body {
   right: -6rem;
   top: 32%;
   background: var(--bg-orb-two);
-  animation-duration: 18s;
-  animation-delay: -4s;
+  animation-duration: 11.5s;
+  animation-delay: -2.8s;
 }
 
 .site-background-orb--three {
@@ -161,35 +165,15 @@ body {
   left: 30%;
   bottom: -10rem;
   background: var(--bg-orb-three);
-  animation-duration: 20s;
-  animation-delay: -7s;
-}
-
-.site-background-orb--four {
-  width: 14rem;
-  height: 14rem;
-  left: 14%;
-  bottom: 12%;
-  background: var(--bg-orb-four);
-  animation-duration: 16s;
-  animation-delay: -3s;
-}
-
-.site-background-orb--five {
-  width: 12rem;
-  height: 12rem;
-  right: 18%;
-  bottom: 8%;
-  background: var(--bg-orb-five);
   animation-duration: 13s;
-  animation-delay: -6s;
+  animation-delay: -4.1s;
 }
 
 .site-background-ring {
   position: absolute;
   border: 1px solid var(--bg-ring);
   border-radius: 9999px;
-  animation: pulse-ring 12s ease-in-out infinite;
+  animation: pulse-ring 8s ease-in-out infinite;
 }
 
 .site-background-ring--one {
@@ -204,14 +188,46 @@ body {
   height: 13rem;
   bottom: 18%;
   left: 22%;
-  animation-delay: -4s;
+  animation-delay: -2.8s;
+}
+
+.site-background-hollow-circle {
+  position: absolute;
+  border: 2px solid var(--bg-hollow-circle);
+  border-radius: 9999px;
+  opacity: 0.62;
+  animation: pulse-ring 6.5s ease-in-out infinite;
+}
+
+.site-background-hollow-circle--one {
+  width: 9rem;
+  height: 9rem;
+  top: 36%;
+  left: 11%;
+  animation-delay: -1.8s;
+}
+
+.site-background-hollow-circle--two {
+  width: 7rem;
+  height: 7rem;
+  right: 11%;
+  bottom: 16%;
+  animation-delay: -3.3s;
+}
+
+.site-background-hollow-circle--three {
+  width: 5rem;
+  height: 5rem;
+  top: 22%;
+  right: 33%;
+  animation-delay: -4.5s;
 }
 
 .site-background-square {
   position: absolute;
   border: 1px solid var(--bg-ring);
   border-radius: 0.35rem;
-  animation: sway-square 16s ease-in-out infinite;
+  animation: sway-square 11s ease-in-out infinite;
   transform-origin: center;
 }
 
@@ -228,8 +244,8 @@ body {
   height: 4.8rem;
   bottom: 24%;
   right: 28%;
-  animation-duration: 19s;
-  animation-delay: -6.5s;
+  animation-duration: 12.5s;
+  animation-delay: -5.1s;
 }
 
 .site-background-dot {
@@ -237,10 +253,10 @@ body {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 9999px;
-  background: var(--color-primary);
-  opacity: 0.45;
+  background: var(--bg-dot);
+  opacity: 0.62;
   filter: blur(0.4px);
-  animation: sparkle 7s ease-in-out infinite;
+  animation: sparkle 5.5s ease-in-out infinite;
 }
 
 .site-background-dot--one { top: 14%; left: 24%; animation-delay: -1s; }
@@ -471,40 +487,40 @@ pre, code {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(0, -24px, 0) scale(1.08);
+    transform: translate3d(0, -32px, 0) scale(1.1);
   }
 }
 
 @keyframes pulse-ring {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.22;
+    opacity: 0.26;
   }
   50% {
-    transform: scale(1.12);
-    opacity: 0.38;
+    transform: scale(1.18);
+    opacity: 0.46;
   }
 }
 
 @keyframes sparkle {
   0%, 100% {
     transform: translateY(0) scale(1);
-    opacity: 0.2;
+    opacity: 0.32;
   }
   50% {
-    transform: translateY(-10px) scale(1.5);
-    opacity: 0.62;
+    transform: translateY(-14px) scale(1.6);
+    opacity: 0.8;
   }
 }
 
 @keyframes sway-square {
   0%, 100% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    opacity: 0.22;
+    opacity: 0.3;
   }
   50% {
-    transform: translate3d(0, -14px, 0) rotate(18deg) scale(1.08);
-    opacity: 0.4;
+    transform: translate3d(0, -18px, 0) rotate(20deg) scale(1.1);
+    opacity: 0.52;
   }
 }
 

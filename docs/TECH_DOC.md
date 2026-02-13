@@ -5,7 +5,7 @@
 - Framework: Next.js App Router (v15), React 19, TypeScript.
 - Styling: Tailwind CSS with shared tokens in `src/styles/globals.css`.
 - Root layout: `src/app/layout.tsx` provides fonts, theme provider, personalization provider, header, and footer.
-- Primary routes: `/`, `/about`, `/projects`, `/blog`, `/blog/[slug]`, `/resume`, `/contact`.
+- Primary routes: `/`, `/about`, `/projects`, `/resume`, `/contact`.
 
 ## 2) Architecture Notes
 
@@ -14,21 +14,19 @@
   - `src/components/projects/projects-grid-client.tsx`
   - `src/components/resume/resume-actions.tsx`
   - `src/components/contact/contact-form-section.tsx`
-- Home and blog list retain motion-driven interactions.
+- Home retains motion-driven interactions.
 
 ## 2.1) AI Agent Workflow Integration
 
-This project is configured to work with the Gemini CLI agent for automated development and maintenance tasks.
+This project is configured to work with the local agent workflow for automated development and maintenance tasks.
 
-- `GEMINI.md` at the project root serves as the primary entry point for the agent's instructions and workflow guidance.
+- `AGENT.md` at the project root serves as the primary entry point for agent instructions and workflow guidance.
 - The `codex/` directory contains local AI workflow context, decisions, and historical logs, and is intentionally excluded from version control.
 
-## 3) Blog Data Pipeline
+## 3) Blog Routing
 
-- Source content: `content/blog/*.mdx`.
-- Parsing and caching: `src/lib/blog.ts` (gray-matter + in-memory cache).
-- MDX rendering: `next-mdx-remote/rsc` with component mapping from `mdx-components.tsx`.
-- `[slug]` pages are statically generated using `generateStaticParams`.
+- Blog links are external and currently target `https://portifolio.harshavardhanofficial.com`.
+- No internal `/blog` routes or blog content files are maintained in this repository.
 
 ## 4) Contact API Flow
 

@@ -1,23 +1,22 @@
 # Harsha Portfolio
 
-Portfolio website for a QA Engineer, built with Next.js App Router, TypeScript, Tailwind CSS, and MDX blog support.
+Portfolio website for a QA Engineer, built with Next.js App Router, TypeScript, and Tailwind CSS.
 
 ## Stack
 
 - Next.js 15 (App Router)
 - React 19 + TypeScript
 - Tailwind CSS
-- MDX (`gray-matter`, `next-mdx-remote`)
 - Formspree integration through API route
 
 ## Project Structure
 
 ```text
-GEMINI.md          # Gemini CLI Agent entry point (start here)
+AGENT.md           # Agent entry point (start here)
 codex/             # Local AI workflow files and logs (ignored from Git)
 src/
   app/
-    about/ contact/ projects/ resume/ blog/
+    about/ contact/ projects/ resume/
     api/contact/route.ts
     layout.tsx
     page.tsx
@@ -31,16 +30,14 @@ src/
   contexts/
   lib/
   styles/
-content/
-  blog/
 public/
 docs/
 ```
 
-## AI Workflow (Gemini CLI)
+## AI Workflow
 
-This project leverages the Gemini CLI for automated tasks and guided development.
-The `GEMINI.md` file serves as the primary entry point for the agent,
+This project uses agent-driven workflow automation for maintenance tasks.
+The `AGENT.md` file serves as the primary entry point for the agent,
 outlining the workflow, read order for context files (`codex/AGENTS.md`,
 `codex/WORK_STATUS.md`, `codex/changeLOG.md`), and execution notes.
 
@@ -85,11 +82,10 @@ npm run dev
 - `npm run lint`: run ESLint
 - `npm run clean`: remove `.next` cache/build artifacts
 
-## Blog Content
+## External Blog
 
-- Blog posts are stored in `content/blog/*.mdx`.
-- Frontmatter fields used: `title`, `summary`, `date`, `tags`, `draft`, `author`, `image`.
-- MDX rendering/components are defined in `mdx-components.tsx`.
+- Blog navigation currently points to `https://portifolio.harshavardhanofficial.com`.
+- Internal blog routes/content are removed from this repository.
 
 ## Contact Flow
 

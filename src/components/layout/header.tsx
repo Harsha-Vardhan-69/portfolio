@@ -11,7 +11,7 @@ const navigation = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Projects', href: '/projects' },
-  { name: 'Blog', href: 'https://portifolio.harshavardhan.com' },
+  { name: 'Blog', href: 'https://portifolio.harshavardhanofficial.com' },
   { name: 'Resume', href: '/resume' },
   { name: 'Contact', href: '/contact' },
 ]

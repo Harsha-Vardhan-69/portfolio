@@ -44,7 +44,7 @@ export function Footer() {
                   Projects
                 </Link>
                 <Link
-                  href="https://portifolio.harshavardhan.com"
+                  href="https://portifolio.harshavardhanofficial.com"
                   className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-interactive rounded"
                 >
                   Blog

@@ -21,7 +21,8 @@
 This project is configured to work with the local agent workflow for automated development and maintenance tasks.
 
 - `AGENT.md` at the project root serves as the primary entry point for agent instructions and workflow guidance.
-- The `codex/` directory contains local AI workflow context, decisions, and historical logs, and is intentionally excluded from version control.
+- The `agent/` directory contains local workflow context, issue tracking, decisions, and historical logs, and is intentionally excluded from version control.
+- `agent/user-issues.md` is the canonical tracker for open user issues, review state, and closed issue history.
 
 ## 3) Blog Routing
 
@@ -58,12 +59,21 @@ This project is configured to work with the local agent workflow for automated d
   - `npm run build`
   - `npm run start`
 - Recommended pre-deploy check:
-  - `npm run lint && npm run build`
+  - `npm run lint && npm run test && npm run build`
 - Required env var:
   - `FORMSPREE_FORM_ID`
 
-## 7) Current Limitations
+## 7) Testing Suite
+
+- **Unit/Component Testing**: Vitest + React Testing Library + `jsdom`.
+    - Focus: Utility functions (`src/lib/`) and UI components (`src/components/ui/`).
+    - Config: `vitest.config.ts`, `tests/setup.ts`.
+- **E2E Testing**: Playwright.
+    - Focus: Critical user paths (Home, About, Navigation).
+    - Config: `playwright.config.ts`.
+    - Target: Chrome, Firefox, Safari (WebKit).
+
+## 8) Current Limitations
 
 - Contact rate limiting is process-local (not shared across instances).
-- Automated unit/integration test suite is not yet set up.
 - `public/resume.pdf` may be placeholder content depending on deployment state.

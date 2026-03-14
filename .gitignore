@@ -3,13 +3,16 @@ node_modules/
 .pnp
 .pnp.js
 
-# Codex
-codex/
-AGENT.MD
+# Agent Workflow
+agent/
+AGENT.md
 
 # Testing
 coverage/
 *.lcov
+tests/reports/
+test-results/
+playwright-report/
 
 # Next.js
 .next/
@@ -61,4 +64,3 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
-

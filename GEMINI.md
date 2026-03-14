@@ -64,10 +64,10 @@ npm run clean
 
 ## Agent Workflow and Current Gemini Task
 
-- Start from `AGENT.md`, then read `agent/AGENTS.md`, `agent/UserIssues.md`, `agent/WORK_STATUS.md`, and `agent/changeLOG.md`.
+- Start from `AGENT.md`, then read `agent/agents.md`, `agent/user-issues.md`, `agent/work-status.md`, and `agent/changelog.md`.
 - Use the `agent/` directory as the local workflow context for issue tracking, review state, and active development guidance.
-- Treat `agent/UserIssues.md` as the canonical source for open issues and user suggestions; do not use `agent/Issues/*.md` as active workflow input.
-- The primary Gemini task for this repository is to review the current changes, test the app, and create a timestamped report in `tests/report_<timestamp>.md`.
+- Treat `agent/user-issues.md` as the canonical source for open issues and user suggestions.
+- The primary Gemini task for this repository is to review the current changes, test the app, and create a timestamped report in `tests/reports/report_<timestamp>.md`.
 - Reports should summarize findings first, then list verification commands and outcomes, and finally note any environment-specific issues observed during testing.
 
 ## Development Conventions
@@ -85,4 +85,4 @@ npm run clean
 
 - **Formspree**: Contact form submissions are forwarded to Formspree. Requires `FORMSPREE_FORM_ID` environment variable.
 - **MDX**: The project is configured for MDX support, allowing for future integration of technical blogs or documentation within the app.
-- **Agent Workflow**: `AGENT.md` and the `agent/` directory drive the local workflow for review, testing, issue tracking, and progress history. Use `agent/UserIssues.md` for active issue state and `test/report_<timestamp>.md` for review/test reports.
+- **Agent Workflow**: `AGENT.md` and the `agent/` directory drive the local workflow for review, testing, issue tracking, and progress history. Use `agent/user-issues.md` for active issue state and `tests/reports/report_<timestamp>.md` for review/test reports.

@@ -1,0 +1,67 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - link "Skip to main content" [ref=e3]:
+    - /url: "#main-content"
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - link "Harsha Vardhan - Software Tester Portfolio, go to homepage" [ref=e7]:
+        - /url: /
+        - generic [ref=e8]: H
+        - generic [ref=e9]: Harsha
+      - navigation "Main navigation" [ref=e10]:
+        - link "Home" [ref=e11]:
+          - /url: /
+        - link "About" [ref=e12]:
+          - /url: /about
+        - link "Projects" [ref=e13]:
+          - /url: /projects
+        - link "Blog" [ref=e14]:
+          - /url: https://portfolio.harshavardhanofficial.com
+        - link "Resume" [ref=e15]:
+          - /url: /resume
+        - link "Contact" [ref=e16]:
+          - /url: /contact
+      - toolbar "Site settings and actions" [ref=e17]:
+        - button "..." [disabled] [ref=e18]
+        - button "Toggle mobile navigation menu" [ref=e19]
+  - main
+  - contentinfo "Site footer" [ref=e21]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - region "Software Tester specializing in Manual & Automation Testing, API Testing, and Performance Testing." [ref=e25]:
+          - generic [ref=e26]:
+            - generic [ref=e27]: H
+            - text: Harsha
+          - paragraph [ref=e28]: Software Tester specializing in Manual & Automation Testing, API Testing, and Performance Testing.
+        - region "Quick Links" [ref=e29]:
+          - heading "Quick Links" [level=3] [ref=e30]
+          - navigation "Quick Links" [ref=e31]:
+            - link "About Me" [ref=e32]:
+              - /url: /about
+            - link "Projects" [ref=e33]:
+              - /url: /projects
+            - link "Blog" [ref=e34]:
+              - /url: https://portfolio.harshavardhanofficial.com
+            - link "Resume" [ref=e35]:
+              - /url: /resume
+        - region "Connect with me" [ref=e36]:
+          - heading "Connect with me" [level=3] [ref=e37]
+          - navigation "Connect with me" [ref=e38]:
+            - link "Visit Harsha's GitHub profile (opens in new tab)" [ref=e39]:
+              - /url: https://github.com/Harsha-Vardhan-69
+              - img [ref=e40]
+              - text: GitHub
+            - link "Connect with Harsha on LinkedIn (opens in new tab)" [ref=e42]:
+              - /url: https://www.linkedin.com/in/harsha-vardhan-vallabhaneni/
+              - img [ref=e43]
+              - text: LinkedIn
+            - link "Send email to Harsha" [ref=e45]:
+              - /url: mailto:harshavardhanvallabahneni@gmail.com
+              - img [ref=e46]
+              - text: Email
+      - paragraph [ref=e49]:
+        - generic "Copyright 2026" [ref=e50]: © 2026
+        - text: Harsha Vardhan. All rights reserved.
+```

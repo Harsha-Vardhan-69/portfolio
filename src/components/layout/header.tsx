@@ -115,33 +115,22 @@ export function Header() {
               <ThemeToggle />
               
               {/* Mobile menu button */}
-              {isMobileMenuOpen ? (
-                <button
-                  onClick={toggleMobileMenu}
-                  className="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
-                  aria-label="Toggle mobile navigation menu"
-                  aria-expanded="true"
-                  aria-controls="mobile-nav"
-                  type="button"
-                >
-                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <button
+                onClick={toggleMobileMenu}
+                className="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
+                aria-label="Toggle mobile navigation menu"
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-nav"
+                type="button"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  {isMobileMenuOpen ? (
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              ) : (
-                <button
-                  onClick={toggleMobileMenu}
-                  className="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
-                  aria-label="Toggle mobile navigation menu"
-                  aria-expanded="false"
-                  aria-controls="mobile-nav"
-                  type="button"
-                >
-                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  ) : (
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                </button>
-              )}
+                  )}
+                </svg>
+              </button>
             </div>
           </div>
         </Container>

@@ -19,6 +19,7 @@
       }
     ],
     "baseUrl": ".",
+    "types": ["node", "vitest/globals"],
     "paths": {
       "@/*": ["./src/*"]
     }

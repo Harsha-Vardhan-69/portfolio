@@ -3,13 +3,13 @@ node_modules/
 .pnp
 .pnp.js
 
-# Codex
-codex/
-AGENT.MD
+# AI Agents
+AGENT.md
+agent/
 
-# Testing
-coverage/
-*.lcov
+# Google Gemini
+gemini/
+GEMINI.md
 
 # Next.js
 .next/
@@ -61,4 +61,11 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Tests
+tests/
+test-results/
+playwright-report/
+__tests__/
+tests/reports/
 

@@ -19,10 +19,10 @@ const skills = [
     category: 'Tools & Frameworks',
     items: [
       { name: 'Selenium WebDriver', level: 90 },
-      { name: 'TestNG/JUnit', level: 88 },
+      { name: 'TestNG', level: 88 },
+      { name: 'SoapUI', level: 92 },
       { name: 'Postman', level: 95 },
       { name: 'JMeter', level: 85 },
-      { name: 'Cypress', level: 80 },
       { name: 'REST Assured', level: 87 },
     ],
   },
@@ -41,15 +41,15 @@ const skills = [
 
 const timeline = [
   {
-    year: '2024',
-    title: 'Senior QA Engineer',
-    company: 'TechCorp Solutions',
+    year: '2024 - Present',
+    title: 'Programmer Analyst',
+    company: 'Cognizant',
     description:
-      'Led automation testing initiatives, reducing cycle time through robust automation frameworks.',
+      'Working with Hanover Insurance on manual and automated testing initiatives.',
     achievements: [
-      'Implemented end-to-end automation testing framework',
-      'Mentored junior QA engineers in automation best practices',
-      'Established CI/CD pipeline integration for automated testing',
+      'Performing comprehensive manual testing and defect reporting',
+      'Developing and maintaining automation scripts using Selenium and TestNG',
+      'Conducting API testing using SoapUI',
     ],
   },
   {

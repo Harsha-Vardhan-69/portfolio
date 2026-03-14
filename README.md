@@ -1,19 +1,30 @@
 # Harsha Portfolio
 
-Portfolio website for a QA Engineer, built with Next.js App Router, TypeScript, and Tailwind CSS.
+Professional Portfolio for **Programmer Analyst at Cognizant**, specializing in Software Quality Assurance.
+
+## Professional Overview
+
+- **Current Role**: Programmer Analyst @ Cognizant
+- **Experience**: Worked with **Hanover Insurance** on manual and automated testing.
+- **Key Skills**:
+  - **Manual Testing**: Comprehensive test execution and defect reporting.
+  - **Automation Testing**: Selenium, TestNG.
+  - **API Testing**: SoapUI.
+  - **Modern Frameworks**: Next.js, React, Vitest, Playwright.
 
 ## Stack
 
 - Next.js 15 (App Router)
 - React 19 + TypeScript
 - Tailwind CSS
+- Vitest + Playwright (Testing Suite)
 - Formspree integration through API route
 
 ## Project Structure
 
 ```text
 AGENT.md           # Agent entry point (start here)
-codex/             # Local AI workflow files and logs (ignored from Git)
+agent/             # Local agent workflow files and issue tracker (ignored from Git)
 src/
   app/
     about/ contact/ projects/ resume/
@@ -38,12 +49,15 @@ docs/
 
 This project uses agent-driven workflow automation for maintenance tasks.
 The `AGENT.md` file serves as the primary entry point for the agent,
-outlining the workflow, read order for context files (`codex/AGENTS.md`,
-`codex/WORK_STATUS.md`, `codex/changeLOG.md`), and execution notes.
+outlining the workflow, read order for context files (`agent/AGENTS.md`,
+`agent/UserIssues.md`, `agent/WORK_STATUS.md`, `agent/changeLOG.md`), and execution notes.
 
 All agent-specific local workflow context, decisions, and progress history
-are maintained within the `codex/` directory, which is intentionally
+are maintained within the `agent/` directory, which is intentionally
 ignored from Git commits to keep agent-specific state local.
+
+`agent/UserIssues.md` is the canonical tracker for user suggestions, open issues,
+review items, and closed issue history.
 
 ## Prerequisites
 
@@ -80,6 +94,8 @@ npm run dev
 - `npm run build`: production build
 - `npm run start`: run production server
 - `npm run lint`: run ESLint
+- `npm run test`: run unit and component tests (Vitest)
+- `npm run test:e2e`: run end-to-end tests (Playwright)
 - `npm run clean`: remove `.next` cache/build artifacts
 
 ## External Blog
@@ -101,5 +117,6 @@ npm run dev
 
 ```bash
 npm run lint
+npm run test
 npm run build
 ```

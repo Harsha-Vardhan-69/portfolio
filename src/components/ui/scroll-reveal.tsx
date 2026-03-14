@@ -22,7 +22,7 @@ export function ScrollReveal({
       className={className}
       initial={{ opacity: 0, y, scale, rotate: -6 }}
       whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-      viewport={{ once: false, amount: 0.45 }}
+      viewport={{ once: true, amount: 0.45 }}
       transition={{
         duration: 0.55,
         delay,

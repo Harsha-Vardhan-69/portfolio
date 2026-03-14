@@ -54,7 +54,7 @@ const navigationCards = [
   {
     title: 'Blog',
     description: 'Read my thoughts on testing methodologies, tools, and best practices',
-    href: '/blog',
+    href: 'https://portfolio.harshavardhanofficial.com',
     icon: <IconBlog />,
     color: 'from-purple-500 to-purple-600'
   },
@@ -127,14 +127,14 @@ export default function Home() {
             >
               <Link
                 href="/contact"
-                className="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                className="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 focus-interactive"
                 aria-label="Contact Harsha for software testing services"
               >
                 Get In Touch
               </Link>
               <Link
                 href="/resume"
-                className="border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                className="border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 focus-interactive"
                 aria-label="View Harsha's resume"
               >
                 View Resume
@@ -149,8 +149,9 @@ export default function Home() {
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7 }}
             className="text-center mb-12"
           >
             <h2 
@@ -172,11 +173,15 @@ export default function Home() {
             {navigationCards.map((card, index) => (
               <motion.article
                 key={card.href}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 56, scale: 0.92 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.18 }}
                 transition={{ 
-                  duration: 0.8, 
-                  delay: 1.2 + (index * 0.15)
+                  duration: 0.6,
+                  delay: index * 0.08,
+                  type: 'spring',
+                  stiffness: 115,
+                  damping: 17,
                 }}
                 whileHover={{ 
                   y: -12, 
@@ -187,7 +192,7 @@ export default function Home() {
               >
                 <Link 
                   href={card.href} 
-                  className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-2xl"
+                  className="block h-full focus-interactive rounded-2xl"
                   aria-label={`Navigate to ${card.title}: ${card.description}`}
                 >
                   <div className="relative overflow-hidden rounded-2xl glass-effect p-8 shadow-soft hover:shadow-large transition-all duration-500 border border-white/20 dark:border-gray-700/30 group-hover:border-primary-300/50 dark:group-hover:border-primary-500/50 h-full card-hover">
@@ -200,6 +205,10 @@ export default function Home() {
                     {/* Floating Icon */}
                     <div className="relative z-10 space-y-6">
                       <motion.div 
+                        initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -8 }}
+                        whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+                        viewport={{ once: false, amount: 0.55 }}
+                        transition={{ duration: 0.55, delay: 0.08 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
                         className="text-5xl mb-6 transform group-hover:scale-110 transition-transform duration-300"
                         whileHover={{ rotate: [0, -10, 10, 0], transition: { duration: 0.5 } }}
                         aria-hidden="true"

@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { PersonalizationProvider } from '@/contexts/personalization-context'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
+import { AnimatedBackground } from '@/components/layout/animated-background'
 import '@/styles/globals.css'
 
 const inter = Inter({
@@ -64,7 +65,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${merriweather.variable} ${jetbrainsMono.variable} antialiased`}>
+      <body className={`${inter.variable} ${merriweather.variable} ${jetbrainsMono.variable} antialiased min-h-screen overflow-x-hidden`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -72,9 +73,12 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <PersonalizationProvider>
-            <Header />
-            {children}
-            <Footer />
+            <AnimatedBackground />
+            <div className="relative z-10">
+              <Header />
+              {children}
+              <Footer />
+            </div>
           </PersonalizationProvider>
         </ThemeProvider>
       </body>

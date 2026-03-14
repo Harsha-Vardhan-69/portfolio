@@ -11,7 +11,7 @@ const navigation = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Projects', href: '/projects' },
-  { name: 'Blog', href: '/blog' },
+  { name: 'Blog', href: 'https://portfolio.harshavardhanofficial.com' },
   { name: 'Resume', href: '/resume' },
   { name: 'Contact', href: '/contact' },
 ]
@@ -54,7 +54,7 @@ export function Header() {
       {/* Skip to main content link for screen readers */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 px-4 py-2 bg-primary-600 text-white rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 px-4 py-2 bg-primary-600 text-white rounded-md font-medium transition-all duration-200 focus-interactive"
       >
         Skip to main content
       </a>
@@ -68,7 +68,7 @@ export function Header() {
             {/* Logo */}
             <Link 
               href="/" 
-              className="flex items-center space-x-3 group focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg"
+              className="flex items-center space-x-3 group focus-interactive rounded-lg"
               aria-label="Harsha Vardhan - Software Tester Portfolio, go to homepage"
             >
               <div className="h-10 w-10 rounded-xl bg-gradient-to-r from-primary-600 to-secondary-500 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:shadow-xl transition-all duration-300">
@@ -92,7 +92,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'relative py-2 px-3 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2',
+                    'relative py-2 px-3 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
                     pathname === item.href
                       ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20'
                       : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
@@ -115,22 +115,33 @@ export function Header() {
               <ThemeToggle />
               
               {/* Mobile menu button */}
-              <button
-                onClick={toggleMobileMenu}
-                className="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-                aria-label="Toggle mobile navigation menu"
-                aria-expanded={isMobileMenuOpen}
-                aria-controls="mobile-nav"
-                type="button"
-              >
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                  {isMobileMenuOpen ? (
+              {isMobileMenuOpen ? (
+                <button
+                  onClick={toggleMobileMenu}
+                  className="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
+                  aria-label="Toggle mobile navigation menu"
+                  aria-expanded="true"
+                  aria-controls="mobile-nav"
+                  type="button"
+                >
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  ) : (
+                  </svg>
+                </button>
+              ) : (
+                <button
+                  onClick={toggleMobileMenu}
+                  className="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
+                  aria-label="Toggle mobile navigation menu"
+                  aria-expanded="false"
+                  aria-controls="mobile-nav"
+                  type="button"
+                >
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  )}
-                </svg>
-              </button>
+                  </svg>
+                </button>
+              )}
             </div>
           </div>
         </Container>
@@ -150,7 +161,7 @@ export function Header() {
                   href={item.href}
                   onClick={closeMobileMenu}
                   className={cn(
-                    'block py-3 px-4 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2',
+                    'block py-3 px-4 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
                     pathname === item.href
                       ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 font-semibold'
                       : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'

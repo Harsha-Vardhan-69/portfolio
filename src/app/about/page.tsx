@@ -1,6 +1,7 @@
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 const skills = [
   {
@@ -87,7 +88,7 @@ const certifications = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pb-12">
+      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
@@ -111,14 +112,14 @@ export default function AboutPage() {
             </div>
 
             <div className="flex justify-center">
-              <div className="relative">
+              <ScrollReveal className="relative" y={36}>
                 <div className="w-80 h-80 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl flex items-center justify-center text-white text-8xl font-bold shadow-2xl">
                   H
                 </div>
                 <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-white dark:bg-gray-800 rounded-xl flex items-center justify-center shadow-lg">
                   <span className="text-2xl">QA</span>
                 </div>
-              </div>
+              </ScrollReveal>
             </div>
           </div>
         </Container>
@@ -134,8 +135,9 @@ export default function AboutPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {skills.map((category) => (
-              <div key={category.category} className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            {skills.map((category, index) => (
+              <ScrollReveal key={category.category} delay={index * 0.06} y={34} scale={0.92}>
+                <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
                   {category.category}
                 </h3>
@@ -159,6 +161,7 @@ export default function AboutPage() {
                   ))}
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </Container>
@@ -174,8 +177,9 @@ export default function AboutPage() {
           />
 
           <div className="max-w-4xl mx-auto space-y-8">
-            {timeline.map((item) => (
-              <div key={item.year} className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            {timeline.map((item, index) => (
+              <ScrollReveal key={item.year} delay={index * 0.08} y={36} scale={0.93}>
+                <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
                 <div className="flex items-center gap-3 mb-3">
                   <span className="bg-primary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
                     {item.year}
@@ -193,6 +197,7 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </Container>
@@ -208,13 +213,17 @@ export default function AboutPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {certifications.map((cert) => (
-              <div key={cert} className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg flex items-center gap-4">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
-                  <span className="text-lg font-semibold">QA</span>
+            {certifications.map((cert, index) => (
+              <ScrollReveal key={cert} delay={index * 0.06} y={28} scale={0.94}>
+                <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg flex items-center gap-4">
+                  <ScrollReveal delay={0.04}>
+                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
+                      <span className="text-lg font-semibold">QA</span>
+                    </div>
+                  </ScrollReveal>
+                  <span className="text-gray-900 dark:text-gray-100 font-medium">{cert}</span>
                 </div>
-                <span className="text-gray-900 dark:text-gray-100 font-medium">{cert}</span>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </Container>

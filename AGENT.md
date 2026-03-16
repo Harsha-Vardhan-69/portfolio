@@ -5,9 +5,10 @@ Start here before making changes.
 ## Read Order
 
 1. `agent/agents.md`
-2. `agent/user-issues.md`
-3. `agent/work-status.md`
-4. `agent/changelog.md`
+2. `agent/framework.md`
+3. `agent/user-issues.md`
+4. `agent/work-status.md`
+5. `agent/changelog.md`
 
 ## Purpose
 

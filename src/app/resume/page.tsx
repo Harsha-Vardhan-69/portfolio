@@ -179,7 +179,7 @@ export default function ResumePage() {
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{edu.degree}</h3>
                     <p className="text-primary-600 dark:text-primary-400 font-medium">{edu.field}</p>
                     <p className="text-gray-600 dark:text-gray-400 mt-2">{edu.institution}</p>
-                    <p className="text-gray-500 dark:text-gray-500 text-sm mt-1">CGPA: {edu.cgpa}</p>
+                    {edu.cgpa && <p className="text-gray-500 dark:text-gray-500 text-sm mt-1">CGPA: {edu.cgpa}</p>}
                     <div className="flex justify-between items-center mt-2 text-sm text-gray-500 dark:text-gray-500">
                       <span>{edu.duration}</span>
                       <span>{edu.location}</span>

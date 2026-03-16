@@ -4,6 +4,9 @@ import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 
+const RESUME_PDF_PATH = '/HarshaVardhan_QA_Engineer_Resume.pdf'
+const RESUME_DOCX_PATH = '/HarshaVardhan_QA_Engineer_Resume.docx'
+
 export function ResumeActions() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -68,7 +71,7 @@ export function ResumeActions() {
             >
               <div className="py-1" role="menu" aria-orientation="vertical">
                 <a
-                  href="/HarshaVardhan_QA_Engineer_Resume.pdf"
+                  href={RESUME_PDF_PATH}
                   download
                   className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   role="menuitem"
@@ -80,7 +83,7 @@ export function ResumeActions() {
                   PDF Format (.pdf)
                 </a>
                 <a
-                  href="/HarshaVardhan_QA_Engineer_Resume.docx"
+                  href={RESUME_DOCX_PATH}
                   download
                   className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors border-t border-gray-100 dark:border-gray-700"
                   role="menuitem"
@@ -137,7 +140,7 @@ export function ResumeActions() {
               {/* Modal Content */}
               <div className="flex-1 w-full bg-gray-100 dark:bg-gray-950">
                 <iframe
-                  src="/HarshaVardhan_QA_Engineer_Resume.pdf#toolbar=0"
+                  src={`${RESUME_PDF_PATH}#toolbar=0`}
                   className="w-full h-full border-none"
                   title="Resume PDF Viewer"
                 />

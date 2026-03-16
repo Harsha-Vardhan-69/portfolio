@@ -64,7 +64,8 @@ npm run clean
 
 ## Agent Workflow and Current Gemini Task
 
-- Start from `AGENT.md`, then read `agent/agents.md`, `agent/user-issues.md`, `agent/work-status.md`, and `agent/changelog.md`.
+- Start from `AGENT.md`, and execute the AGENT.md
+- then read `agent/agents.md`, `agent/user-issues.md`, `agent/work-status.md`, and `agent/changelog.md`.
 - Use the `agent/` directory as the local workflow context for issue tracking, review state, and active development guidance.
 - Treat `agent/user-issues.md` as the canonical source for open issues and user suggestions.
 - The primary Gemini task for this repository is to review the current changes, test the app, and create a timestamped report in `tests/reports/report_<timestamp>.md`.

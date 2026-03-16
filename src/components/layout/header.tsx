@@ -11,7 +11,6 @@ const navigation = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Projects', href: '/projects' },
-  { name: 'Blog', href: 'https://portfolio.harshavardhanofficial.com' },
   { name: 'Resume', href: '/resume' },
   { name: 'Contact', href: '/contact' },
 ]
@@ -69,14 +68,14 @@ export function Header() {
             <Link 
               href="/" 
               className="flex items-center space-x-3 group focus-interactive rounded-lg"
-              aria-label="Harsha Vardhan - Software Tester Portfolio, go to homepage"
+              aria-label="Harsha Vardhan Vallabhaneni - QA Engineer Portfolio, go to homepage"
             >
               <div className="h-10 w-10 rounded-xl bg-gradient-to-r from-primary-600 to-secondary-500 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:shadow-xl transition-all duration-300">
                 <span aria-hidden="true">H</span>
               </div>
               <div className="flex flex-col">
                 <span className="font-bold text-xl text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                  Harsha
+                  Harsha Vardhan
                 </span>
               </div>
             </Link>

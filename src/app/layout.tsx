@@ -25,25 +25,25 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Harsha - Software Tester Portfolio',
-    template: '%s | Harsha - Software Tester'
+    default: 'Harsha Vardhan Vallabhaneni - QA Engineer Portfolio',
+    template: '%s | Harsha Vardhan Vallabhaneni - QA Engineer'
   },
-  description: 'Personal portfolio of Harsha - Professional Software Tester specializing in manual and automated testing, API testing, and performance testing.',
-  keywords: ['software tester', 'qa engineer', 'automation testing', 'manual testing', 'api testing', 'performance testing'],
-  authors: [{ name: 'Harsha' }],
-  creator: 'Harsha',
+  description: 'Personal portfolio of Harsha Vardhan Vallabhaneni - Professional QA Engineer specializing in Automation & API Testing, Selenium, and Java with experience in the insurance domain.',
+  keywords: ['QA Engineer', 'Automation Testing', 'API Testing', 'Selenium', 'Java', 'Software Testing', 'Harsha Vardhan Vallabhaneni'],
+  authors: [{ name: 'Harsha Vardhan Vallabhaneni' }],
+  creator: 'Harsha Vardhan Vallabhaneni',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://harsha-portfolio.vercel.app',
-    title: 'Harsha - Software Tester Portfolio',
-    description: 'Professional Software Tester Portfolio - Manual & Automation Testing Expert',
-    siteName: 'Harsha Portfolio',
+    title: 'Harsha Vardhan Vallabhaneni - QA Engineer Portfolio',
+    description: 'Professional QA Engineer Portfolio - Automation & API Testing Expert',
+    siteName: 'Harsha Vardhan Vallabhaneni Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Harsha - Software Tester Portfolio',
-    description: 'Professional Software Tester Portfolio - Manual & Automation Testing Expert',
+    title: 'Harsha Vardhan Vallabhaneni - QA Engineer Portfolio',
+    description: 'Professional QA Engineer Portfolio - Automation & API Testing Expert',
   },
   robots: {
     index: true,

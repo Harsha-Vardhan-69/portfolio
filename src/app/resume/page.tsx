@@ -6,94 +6,66 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 const experience = [
   {
-    company: 'TechCorp Solutions',
-    position: 'Senior QA Engineer',
-    duration: 'Jan 2024 - Present',
-    location: 'Remote',
+    company: 'Cognizant Technology Solutions',
+    position: 'Programmer Analyst',
+    duration: 'Sep 2023 - Present',
+    location: 'Hyderabad, India',
     responsibilities: [
-      'Lead automation testing initiatives for enterprise applications',
-      'Mentor junior QA engineers in automation best practices',
-      'Design and implement comprehensive test automation frameworks',
-      'Collaborate with DevOps team to integrate testing into CI/CD pipelines',
-      'Reduced manual testing effort by 70% through strategic automation',
-    ],
-  },
-  {
-    company: 'InnovateIT Ltd',
-    position: 'QA Engineer',
-    duration: 'Mar 2022 - Dec 2023',
-    location: 'Hybrid',
-    responsibilities: [
-      'Performed comprehensive API testing for microservices architecture',
-      'Conducted performance and load testing for high-traffic applications',
-      'Developed and maintained automated test suites using Selenium WebDriver',
-      'Participated in agile development processes and sprint planning',
-      'Improved application response time by 45% through performance testing',
-    ],
-  },
-  {
-    company: 'StartupTech Inc',
-    position: 'Junior QA Analyst',
-    duration: 'Jun 2020 - Feb 2022',
-    location: 'On-site',
-    responsibilities: [
-      'Executed manual testing for web and mobile applications',
-      'Created and maintained comprehensive test documentation',
-      'Participated in requirement analysis and test case design',
-      'Performed regression testing and bug lifecycle management',
-      'Collaborated with development team to ensure quality standards',
+      'Execute manual, regression, and API testing across enterprise insurance platforms for The Hanover Insurance Group',
+      'Design and execute functional, integration, and UAT test cases across multiple releases in an Agile development environment',
+      'Validate backend data using SQL queries to ensure consistency between UI Transactions, API responses, and database records',
+      'Manage defect lifecycle using HP ALM, including logging, tracking, and coordination with development teams for resolution',
+      'Developed a Selenium-based regression automation framework that reduced execution time by approximately 70%',
+      'Communicate testing status, defect metrics, and release readiness with client stakeholders during testing cycles',
     ],
   },
 ]
 
 const education = [
   {
-    degree: 'Bachelor of Technology',
-    field: 'Computer Science Engineering',
-    institution: 'ABC Institute of Technology',
-    duration: '2016 - 2020',
-    location: 'City, State',
+    degree: 'Bachelor of Technology (B.Tech)',
+    field: 'Electronics and Computer Engineering (ECE)',
+    institution: 'Bharath Institute of Science and Technology',
+    duration: '2018 - 2022',
+    location: 'Chennai, Tamil Nadu',
+    cgpa: '8.9/10',
   },
 ]
 
 const skills = {
   'Testing Types': [
-    'Manual Testing',
-    'Automation Testing',
-    'API Testing',
-    'Performance Testing',
-    'Security Testing',
-    'Mobile Testing',
+    'Functional Testing',
     'Regression Testing',
-    'User Acceptance Testing',
+    'API Testing',
+    'Integration Testing',
+    'User Acceptance Testing (UAT)',
+    'Smoke Testing',
   ],
   'Tools & Frameworks': [
     'Selenium WebDriver',
     'TestNG',
-    'JUnit',
-    'Postman',
-    'REST Assured',
-    'JMeter',
-    'Cypress',
-    'Appium',
-    'Jenkins',
-    'Git/GitHub',
+    'Maven',
+    'Page Object Model (POM)',
+    'Data-Driven Testing',
+    'SOAP UI',
+    'HP ALM',
+    'LeanKit',
+    'Extent Reports',
   ],
-  'Programming Languages': ['Java', 'JavaScript', 'Python', 'SQL', 'HTML/CSS', 'TypeScript'],
-  Methodologies: [
+  'Programming & Databases': ['Java', 'SQL', 'Python (Basic)', 'VBScript'],
+  'QA Processes': [
+    'STLC',
     'Agile/Scrum',
-    'Test-Driven Development',
-    'Behavior-Driven Development',
-    'Continuous Integration',
-    'DevOps Practices',
+    'Test Case Design',
+    'Defect Management',
+    'Test Execution',
+    'Requirement Analysis',
   ],
 }
 
 const certifications = [
-  { name: 'ISTQB Foundation Level Certification', year: '2023' },
-  { name: 'Selenium WebDriver Certification', year: '2023' },
-  { name: 'AWS Certified Cloud Practitioner', year: '2022' },
-  { name: 'Agile Testing Certification', year: '2022' },
+  { name: 'Cognizant Cheers Award', year: '2024' },
+  { name: 'B.Tech in Electronics and Computer Engineering', year: '2022' },
 ]
 
 export default function ResumePage() {
@@ -107,8 +79,8 @@ export default function ResumePage() {
                 Resume
               </h1>
               <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                Professional Software Tester with 4+ years of experience in ensuring software quality
-                across diverse industries and technologies.
+                QA Engineer with 2.5+ years of experience in the insurance domain, specializing in 
+                Automation & API Testing with Selenium and Java.
               </p>
             </div>
             <ResumeActions />
@@ -123,9 +95,11 @@ export default function ResumePage() {
             <ScrollReveal y={30} scale={0.95}>
               <div className="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg">
                 <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Experienced Software Testing Professional with 4+ years of expertise in manual and
-                  automated testing across web, mobile, and API platforms. Proven track record of
-                  implementing testing strategies that reduce defects and improve software quality.
+                  Software QA Engineer with 2.5+ years of experience in the insurance domain at Cognizant. 
+                  Experienced in manual testing, API testing, and test automation using Selenium WebDriver, 
+                  Java, TestNG, SOAP UI, and SQL. Executed end-to-end validation of insurance policy 
+                  lifecycle modules, vendor integration APIs, and authentication systems. Supported 
+                  multiple production releases through functional, regression, and smoke testing.
                 </p>
               </div>
             </ScrollReveal>
@@ -205,6 +179,7 @@ export default function ResumePage() {
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{edu.degree}</h3>
                     <p className="text-primary-600 dark:text-primary-400 font-medium">{edu.field}</p>
                     <p className="text-gray-600 dark:text-gray-400 mt-2">{edu.institution}</p>
+                    <p className="text-gray-500 dark:text-gray-500 text-sm mt-1">CGPA: {edu.cgpa}</p>
                     <div className="flex justify-between items-center mt-2 text-sm text-gray-500 dark:text-gray-500">
                       <span>{edu.duration}</span>
                       <span>{edu.location}</span>

@@ -5,84 +5,59 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 const skills = [
   {
+    category: 'Automation',
+    items: [
+      { name: 'Selenium WebDriver', level: 92 },
+      { name: 'TestNG', level: 90 },
+      { name: 'Maven', level: 88 },
+      { name: 'Page Object Model', level: 95 },
+      { name: 'Data-Driven Testing', level: 90 },
+      { name: 'Extent Reports', level: 85 },
+    ],
+  },
+  {
     category: 'Testing Types',
     items: [
-      { name: 'Manual Testing', level: 95 },
-      { name: 'Automation Testing', level: 88 },
-      { name: 'API Testing', level: 92 },
-      { name: 'Performance Testing', level: 85 },
-      { name: 'Security Testing', level: 78 },
-      { name: 'Mobile Testing', level: 82 },
+      { name: 'API Testing', level: 94 },
+      { name: 'Regression Testing', level: 95 },
+      { name: 'Functional Testing', level: 95 },
+      { name: 'Integration Testing', level: 90 },
+      { name: 'UAT Testing', level: 88 },
+      { name: 'Smoke Testing', level: 90 },
     ],
   },
   {
-    category: 'Tools & Frameworks',
+    category: 'Technologies & Tools',
     items: [
-      { name: 'Selenium WebDriver', level: 90 },
-      { name: 'TestNG/JUnit', level: 88 },
-      { name: 'Postman', level: 95 },
-      { name: 'JMeter', level: 85 },
-      { name: 'Cypress', level: 80 },
-      { name: 'REST Assured', level: 87 },
-    ],
-  },
-  {
-    category: 'Technologies',
-    items: [
-      { name: 'Java', level: 85 },
-      { name: 'JavaScript', level: 80 },
-      { name: 'Python', level: 75 },
+      { name: 'Java', level: 90 },
       { name: 'SQL', level: 88 },
-      { name: 'Git/GitHub', level: 90 },
-      { name: 'Jenkins', level: 82 },
+      { name: 'SOAP UI', level: 92 },
+      { name: 'HP ALM', level: 85 },
+      { name: 'Python (Basic)', level: 65 },
+      { name: 'STLC/Agile', level: 90 },
     ],
   },
 ]
 
 const timeline = [
   {
-    year: '2024',
-    title: 'Senior QA Engineer',
-    company: 'TechCorp Solutions',
+    year: '2023 - Present',
+    title: 'Programmer Analyst',
+    company: 'Cognizant Technology Solutions',
     description:
-      'Led automation testing initiatives, reducing cycle time through robust automation frameworks.',
+      'QA Engineer on The Hanover Insurance Group project, focusing on policy lifecycle workflows and multi-vendor API integrations.',
     achievements: [
-      'Implemented end-to-end automation testing framework',
-      'Mentored junior QA engineers in automation best practices',
-      'Established CI/CD pipeline integration for automated testing',
-    ],
-  },
-  {
-    year: '2022',
-    title: 'QA Engineer',
-    company: 'InnovateIT Ltd',
-    description:
-      'Focused on API testing and performance optimization for enterprise backend services.',
-    achievements: [
-      'Designed comprehensive API test suites',
-      'Performed load testing for high-traffic applications',
-      'Collaborated with development teams on quality standards',
-    ],
-  },
-  {
-    year: '2020',
-    title: 'Junior QA Analyst',
-    company: 'StartupTech Inc',
-    description:
-      'Built strong fundamentals in manual testing and defect lifecycle management.',
-    achievements: [
-      'Executed comprehensive manual testing campaigns',
-      'Documented test cases and maintained testing repositories',
-      'Participated in agile development processes',
+      'Executed end-to-end validation of insurance policy lifecycle modules',
+      'Developed Selenium-based regression automation reducing execution time by 70%',
+      'Validated backend data using SQL queries across UI transactions and API responses',
+      'Managed defect lifecycle using HP ALM and collaborated with development teams',
     ],
   },
 ]
 
 const certifications = [
-  'ISTQB Foundation Level Certification',
-  'Selenium WebDriver Certification',
-  'AWS Certified Cloud Practitioner',
-  'Agile Testing Certification',
+  'Cognizant Cheers Award',
+  'Bachelor of Technology (ECE)',
 ]
 
 export default function AboutPage() {
@@ -97,16 +72,17 @@ export default function AboutPage() {
               </h1>
               <div className="space-y-4 text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
                 <p>
-                  I am a software testing professional with 4+ years of experience improving product
-                  quality across web, mobile, and API platforms.
+                  I am a QA Engineer with 2.5+ years of experience in the insurance domain at Cognizant. 
+                  My expertise lies in manual testing, API testing, and test automation using Selenium WebDriver, Java, and SQL.
                 </p>
                 <p>
-                  My approach combines practical manual exploration with reliable automation to reduce
-                  regressions and speed up delivery.
+                  Throughout my career, I have executed end-to-end validation of complex insurance policy lifecycle modules, 
+                  vendor integration APIs, and authentication systems. I am proficient in automating regression suites 
+                  that significantly reduce testing execution time.
                 </p>
                 <p>
-                  I also mentor QA engineers and share practical testing insights through documentation
-                  and blog content.
+                  I hold a Bachelor of Technology in Electronics and Computer Engineering and I am committed to maintaining 
+                  high testing quality and delivering robust software solutions through Agile methodologies.
                 </p>
               </div>
             </div>

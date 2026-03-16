@@ -25,22 +25,10 @@ const IconMobile = () => (
   </svg>
 )
 
-const IconBolt = () => (
-  <svg className="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M13 3 6 14h5l-1 7 7-11h-5z" />
-  </svg>
-)
-
 const IconShield = () => (
   <svg className="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
     <path strokeLinecap="round" strokeLinejoin="round" d="M12 3 5 6v6a11 11 0 0 0 7 9 11 11 0 0 0 7-9V6z" />
     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.5 11.2 15 15 10" />
-  </svg>
-)
-
-const IconDevops = () => (
-  <svg className="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M4 12a4 4 0 0 1 7.2-2.4L12 12l.8-2.4A4 4 0 1 1 20 12a4 4 0 0 1-7.2 2.4L12 12l-.8 2.4A4 4 0 0 1 4 12Z" />
   </svg>
 )
 
@@ -60,110 +48,74 @@ type Project = {
 const projects: Project[] = [
   {
     id: 1,
-    title: 'E-Commerce Automation Framework',
+    title: 'MFA Implementation Testing',
     description:
-      'Selenium WebDriver framework for end-to-end testing with data-driven execution.',
+      'Led QA activities for the Identity Access Management rollout across Hanover agent login systems.',
     category: 'Automation',
-    tags: ['Selenium', 'TestNG', 'Java', 'Maven', 'Jenkins'],
-    icon: <IconChip />,
+    tags: ['Selenium', 'Java', 'TestNG', 'MFA', 'OTP Automation'],
+    icon: <IconShield />,
     color: 'from-blue-500 to-blue-600',
     status: 'Completed',
-    duration: '3 months',
+    duration: '6 months',
     highlights: [
-      'Reduced manual testing effort by 70%',
-      'Implemented Page Object Model design pattern',
-      'Integrated with CI/CD pipeline using Jenkins',
-      'Covered critical user journeys',
+      'Led QA as sole tester for MFA rollout',
+      'Designed and executed 500+ test cases',
+      'Automated OTP retrieval using Power Automate',
+      'Reduced regression time by ~70%',
     ],
   },
   {
     id: 2,
-    title: 'Banking API Test Suite',
+    title: 'Insurance API Integration',
     description:
-      'API testing framework for banking services focusing on security, performance, and data integrity.',
+      'SOAP API testing for insurance quotability integrations by replicating vendor requests.',
     category: 'API',
-    tags: ['REST Assured', 'Postman', 'JSON', 'OAuth', 'Java'],
+    tags: ['SOAP UI', 'XML', 'SQL', 'API Testing'],
     icon: <IconCloud />,
     color: 'from-green-500 to-green-600',
     status: 'Completed',
-    duration: '2 months',
+    duration: '4 months',
     highlights: [
-      'Validated 150+ API endpoints',
-      'Implemented security testing protocols',
-      'Automated response and schema validation',
-      'Built reusable test data management',
+      'Validated XML request/response payloads',
+      'Developed regression suites in SOAP UI',
+      'Backend database validation using SQL',
+      'Supported 6-8 production releases',
     ],
   },
   {
     id: 3,
-    title: 'Mobile App Testing Strategy',
+    title: 'Lynx App Modernization',
     description:
-      'Manual test strategy across iOS and Android for usability, compatibility, and functionality.',
-    category: 'Manual',
-    tags: ['Mobile Testing', 'iOS', 'Android', 'Usability', 'Cross-platform'],
-    icon: <IconMobile />,
+      'Functional testing of a full application rewrite from legacy VBScript to a Java-based platform.',
+    category: 'Automation',
+    tags: ['Selenium', 'Java', 'TestNG', 'POM', 'Migration'],
+    icon: <IconChip />,
     color: 'from-purple-500 to-purple-600',
     status: 'Completed',
-    duration: '4 months',
+    duration: '8 months',
     highlights: [
-      'Tested across 25+ device configurations',
-      'Identified and documented 200+ scenarios',
-      'Defined app store release quality checks',
-      'Improved app rating through quality fixes',
+      'Verified parity between legacy and modernized app',
+      'Designed 1000+ functional test cases',
+      'Developed POM-based Selenium framework',
+      'Identified 300+ defects during testing',
     ],
   },
   {
     id: 4,
-    title: 'Performance Load Testing',
+    title: 'WCA Policy Center Testing',
     description:
-      'Performance testing for high-traffic web applications with JMeter and monitoring.',
-    category: 'Performance',
-    tags: ['JMeter', 'Performance', 'Load Testing', 'Monitoring', 'AWS'],
-    icon: <IconBolt />,
+      'Functional and integration testing for Workers Compensation (WCA) policy management platform.',
+    category: 'Manual',
+    tags: ['HP ALM', 'Agile', 'Integration', 'Policy Management'],
+    icon: <IconMobile />,
     color: 'from-orange-500 to-orange-600',
     status: 'Completed',
-    duration: '2 months',
+    duration: '12 months',
     highlights: [
-      'Simulated 10,000+ concurrent users',
-      'Identified high-impact bottlenecks',
-      'Improved response time by 45%',
-      'Created dashboards for monitoring',
-    ],
-  },
-  {
-    id: 5,
-    title: 'Security Testing Assessment',
-    description:
-      'Security testing with vulnerability assessment and compliance verification.',
-    category: 'Security',
-    tags: ['OWASP', 'Security', 'Vulnerability', 'Penetration Testing'],
-    icon: <IconShield />,
-    color: 'from-red-500 to-red-600',
-    status: 'In Progress',
-    duration: '3 months',
-    highlights: [
-      'Executed OWASP Top 10 assessment',
-      'Added repeatable security test checks',
-      'Created security testing checklist',
-      'Reduced known vulnerabilities',
-    ],
-  },
-  {
-    id: 6,
-    title: 'Continuous Testing Pipeline',
-    description:
-      'Continuous testing integration with automated execution, reporting, and quality gates.',
-    category: 'Automation',
-    tags: ['DevOps', 'CI/CD', 'Docker', 'Kubernetes', 'Jenkins'],
-    icon: <IconDevops />,
-    color: 'from-teal-500 to-teal-600',
-    status: 'Completed',
-    duration: '4 months',
-    highlights: [
-      'Integrated testing in CI/CD',
-      'Reduced deployment lead time',
-      'Implemented automated quality gates',
-      'Centralized test reporting',
+      'Designed 5000+ test cases across 15+ sprints',
+      'Validated complex rating and premium logic',
+      'Coordinated activities within a 7-member QA team',
+      'Managed defects through HP ALM lifecycle',
     ],
   },
 ]

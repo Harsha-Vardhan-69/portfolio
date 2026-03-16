@@ -21,14 +21,6 @@ const IconRocket = () => (
   </svg>
 )
 
-const IconBlog = () => (
-  <svg className="w-12 h-12 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M7 4h10a2 2 0 0 1 2 2v10l-4 4H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 20v-4h4" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M8 8h8M8 12h5" />
-  </svg>
-)
-
 const IconResume = () => (
   <svg className="w-12 h-12 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
     <path strokeLinecap="round" strokeLinejoin="round" d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
@@ -50,13 +42,6 @@ const navigationCards = [
     href: '/projects',
     icon: <IconRocket />,
     color: 'from-green-500 to-green-600'
-  },
-  {
-    title: 'Blog',
-    description: 'Read my thoughts on testing methodologies, tools, and best practices',
-    href: 'https://portfolio.harshavardhanofficial.com',
-    icon: <IconBlog />,
-    color: 'from-purple-500 to-purple-600'
   },
   {
     title: 'Resume',
@@ -103,16 +88,16 @@ export default function Home() {
                 id="hero-heading"
                 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-gray-100 font-serif"
               >
-                Software Testing
-                <span className="block text-primary-600 dark:text-primary-400">Professional</span>
+                QA & Automation
+                <span className="block text-primary-600 dark:text-primary-400">Engineer</span>
               </h1>
               
               <p 
                 className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"
                 aria-describedby="hero-heading"
               >
-                {visitorName ? `Welcome back, ${visitorName}! ` : ''}I help teams deliver high-quality software through comprehensive testing strategies, 
-                automation frameworks, and performance optimization.
+                {visitorName ? `Welcome back, ${visitorName}! ` : ''}I specialize in delivering high-quality software through robust automation frameworks, 
+                API testing, and comprehensive QA strategies for enterprise insurance platforms.
               </p>
             </motion.div>
 

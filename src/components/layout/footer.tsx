@@ -18,11 +18,10 @@ export function Footer() {
                 <div className="h-6 w-6 rounded bg-primary-600 flex items-center justify-center text-white font-bold text-sm" aria-hidden="true">
                   H
                 </div>
-                <span className="font-semibold text-gray-900 dark:text-gray-100">Harsha</span>
+                <span className="font-semibold text-gray-900 dark:text-gray-100">Harsha Vardhan Vallabhaneni</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 max-w-xs" id="footer-about">
-                Software Tester specializing in Manual & Automation Testing,
-                API Testing, and Performance Testing.
+                QA Engineer specializing in Automation & API Testing, Selenium, and Java with experience in the insurance domain.
               </p>
             </section>
 
@@ -42,12 +41,6 @@ export function Footer() {
                   className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-interactive rounded"
                 >
                   Projects
-                </Link>
-                <Link
-                  href="https://portfolio.harshavardhanofficial.com"
-                  className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-interactive rounded"
-                >
-                  Blog
                 </Link>
                 <Link
                   href="/resume"
@@ -88,9 +81,9 @@ export function Footer() {
                   <span>LinkedIn</span>
                 </a>
                 <a
-                  href="mailto:harshavardhanvallabahneni@gmail.com"
+                  href="mailto:harshavardhanvallabhaneni@gmail.com"
                   className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-interactive rounded"
-                  aria-label="Send email to Harsha"
+                  aria-label="Send email to Harsha Vardhan Vallabhaneni"
                 >
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -103,7 +96,7 @@ export function Footer() {
 
           <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 text-center">
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              <span aria-label={`Copyright ${currentYear}`}>&copy; {currentYear}</span> Harsha Vardhan. All rights reserved.
+              <span aria-label={`Copyright ${currentYear}`}>&copy; {currentYear}</span> Harsha Vardhan Vallabhaneni. All rights reserved.
             </p>
           </div>
         </div>

@@ -26,12 +26,12 @@ const contactMethods = [
 ]
 
 const services = [
-  'Test automation framework development',
-  'Manual testing strategy and execution',
-  'API and performance testing',
-  'QA process optimization',
-  'Team training and mentoring',
-  'Testing tool selection and implementation',
+  'Automation framework development (Selenium)',
+  'Manual and Regression testing strategy',
+  'API testing and validation (SOAP/REST)',
+  'Backend data validation (SQL)',
+  'Defect management and STLC optimization',
+  'Agile QA process coordination',
 ]
 
 const faqs = [

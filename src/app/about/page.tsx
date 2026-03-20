@@ -3,62 +3,7 @@ import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
-const skills = [
-  {
-    category: 'Automation',
-    items: [
-      { name: 'Selenium WebDriver', level: 92 },
-      { name: 'TestNG', level: 90 },
-      { name: 'Maven', level: 88 },
-      { name: 'Page Object Model', level: 95 },
-      { name: 'Data-Driven Testing', level: 90 },
-      { name: 'Extent Reports', level: 85 },
-    ],
-  },
-  {
-    category: 'Testing Types',
-    items: [
-      { name: 'API Testing', level: 94 },
-      { name: 'Regression Testing', level: 95 },
-      { name: 'Functional Testing', level: 95 },
-      { name: 'Integration Testing', level: 90 },
-      { name: 'UAT Testing', level: 88 },
-      { name: 'Smoke Testing', level: 90 },
-    ],
-  },
-  {
-    category: 'Technologies & Tools',
-    items: [
-      { name: 'Java', level: 90 },
-      { name: 'SQL', level: 88 },
-      { name: 'SOAP UI', level: 92 },
-      { name: 'HP ALM', level: 85 },
-      { name: 'Python (Basic)', level: 65 },
-      { name: 'STLC/Agile', level: 90 },
-    ],
-  },
-]
-
-const timeline = [
-  {
-    year: '2023 - Present',
-    title: 'Programmer Analyst',
-    company: 'Cognizant Technology Solutions',
-    description:
-      'QA Engineer on The Hanover Insurance Group project, focusing on policy lifecycle workflows and multi-vendor API integrations.',
-    achievements: [
-      'Executed end-to-end validation of insurance policy lifecycle modules',
-      'Developed Selenium-based regression automation reducing execution time by 70%',
-      'Validated backend data using SQL queries across UI transactions and API responses',
-      'Managed defect lifecycle using HP ALM and collaborated with development teams',
-    ],
-  },
-]
-
-const certifications = [
-  'Cognizant Cheers Award',
-  'Bachelor of Technology (ECE)',
-]
+import { aboutSkills as skills, aboutTimeline as timeline, aboutCertifications as certifications } from '@/data/portfolio-info'
 
 export default function AboutPage() {
   return (

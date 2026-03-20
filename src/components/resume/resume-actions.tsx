@@ -26,6 +26,25 @@ export function ResumeActions() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
+  // Handle Escape key and prevent scrolling when modal is open
+  useEffect(() => {
+    if (!isModalOpen) {
+      return
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsModalOpen(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = 'unset'
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isModalOpen])
+
   return (
     <div className="flex flex-col sm:flex-row gap-4 justify-center relative">
       {/* View Resume Button */}

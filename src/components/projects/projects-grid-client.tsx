@@ -179,16 +179,16 @@ export function ProjectsGridClient() {
 
   // Prevent scrolling and handle Escape key when modal is open
   useEffect(() => {
+    if (!selectedProject) {
+      return
+    }
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null)
     }
 
-    if (selectedProject) {
-      document.body.style.overflow = 'hidden'
-      document.addEventListener('keydown', handleKeyDown)
-    } else {
-      document.body.style.overflow = 'unset'
-    }
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
       document.body.style.overflow = 'unset'

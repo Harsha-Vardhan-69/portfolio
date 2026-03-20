@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://harsha-portfolio.vercel.app',
+    url: 'https://portfolio.harshavardhanofficial.com',
     title: 'Harsha Vardhan Vallabhaneni - QA Engineer Portfolio',
     description: 'Professional QA Engineer Portfolio - Automation & API Testing Expert',
     siteName: 'Harsha Vardhan Vallabhaneni Portfolio',

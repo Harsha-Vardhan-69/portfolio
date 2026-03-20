@@ -4,69 +4,7 @@ import { SectionHeading } from '@/components/layout/section-heading'
 import { ResumeActions } from '@/components/resume/resume-actions'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
-const experience = [
-  {
-    company: 'Cognizant Technology Solutions',
-    position: 'Programmer Analyst',
-    duration: 'Sep 2023 - Present',
-    location: 'Hyderabad, India',
-    responsibilities: [
-      'Execute manual, regression, and API testing across enterprise insurance platforms for The Hanover Insurance Group',
-      'Design and execute functional, integration, and UAT test cases across multiple releases in an Agile development environment',
-      'Validate backend data using SQL queries to ensure consistency between UI Transactions, API responses, and database records',
-      'Manage defect lifecycle using HP ALM, including logging, tracking, and coordination with development teams for resolution',
-      'Developed a Selenium-based regression automation framework that reduced execution time by approximately 70%',
-      'Communicate testing status, defect metrics, and release readiness with client stakeholders during testing cycles',
-    ],
-  },
-]
-
-const education = [
-  {
-    degree: 'Bachelor of Technology (B.Tech)',
-    field: 'Electronics and Computer Engineering (ECE)',
-    institution: 'Bharath Institute of Science and Technology',
-    duration: '2018 - 2022',
-    location: 'Chennai, Tamil Nadu',
-    cgpa: '8.9/10',
-  },
-]
-
-const skills = {
-  'Testing Types': [
-    'Functional Testing',
-    'Regression Testing',
-    'API Testing',
-    'Integration Testing',
-    'User Acceptance Testing (UAT)',
-    'Smoke Testing',
-  ],
-  'Tools & Frameworks': [
-    'Selenium WebDriver',
-    'TestNG',
-    'Maven',
-    'Page Object Model (POM)',
-    'Data-Driven Testing',
-    'SOAP UI',
-    'HP ALM',
-    'LeanKit',
-    'Extent Reports',
-  ],
-  'Programming & Databases': ['Java', 'SQL', 'Python (Basic)', 'VBScript'],
-  'QA Processes': [
-    'STLC',
-    'Agile/Scrum',
-    'Test Case Design',
-    'Defect Management',
-    'Test Execution',
-    'Requirement Analysis',
-  ],
-}
-
-const certifications = [
-  { name: 'Cognizant Cheers Award', year: '2024' },
-  { name: 'B.Tech in Electronics and Computer Engineering', year: '2022' },
-]
+import { resumeExperience as experience, resumeEducation as education, resumeSkills as skills, resumeCertifications as certifications } from '@/data/portfolio-info'
 
 export default function ResumePage() {
   return (

@@ -16,7 +16,13 @@
   - `src/components/contact/contact-form-section.tsx`
 - Home retains motion-driven interactions.
 
-## 2.1) AI Agent Workflow Integration
+## 2.1) Dynamic Client Interactions
+
+- **Project Details Modal**: Utilizes Framer Motion's `AnimatePresence` to render full-screen overlays with body scroll-locking for exploring project details (Architecture, Testing Scope, Impact).
+- **Resume Preview & Actions**: Features a "View Resume" modal containing a PDF preview via `iframe` (permitted by updated CSP `frame-src 'self'`). Includes a "Download Resume" dropdown with PDF/DOCX multi-format support.
+- **Personalization & Theming**: Integrated `next-themes` for Dark/Light mode detection and toggling. Employs a custom `PersonalizationProvider` (wrapping `localStorage` in `src/lib/personalization.ts`) to track returning user visit counts and display personalized UI components.
+
+## 2.2) AI Agent Workflow Integration
 
 This project is configured to work with the local agent workflow for automated development and maintenance tasks.
 
@@ -77,3 +83,11 @@ This project is configured to work with the local agent workflow for automated d
 
 - Contact rate limiting is process-local (not shared across instances).
 - `public/resume.pdf` may be placeholder content depending on deployment state.
+- Standalone blog removed in favor of external redirect.
+
+## 9) Coding Style & Naming Conventions
+
+- **Language**: TypeScript + React function components.
+- **Formatting**: 2-space indentation.
+- **File naming**: kebab-case for components/utils.
+- **Testing**: Place `*.test.ts/tsx` files alongside source code for unit/component tests. Place E2E tests in `tests/e2e/`.

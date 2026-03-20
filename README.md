@@ -45,20 +45,6 @@ public/
 docs/
 ```
 
-## AI Workflow
-
-This project uses agent-driven workflow automation for maintenance tasks.
-The `AGENT.md` file serves as the primary entry point for the agent,
-outlining the workflow, read order for context files (`agent/agents.md`,
-`agent/user-issues.md`, `agent/work-status.md`, `agent/changelog.md`), and execution notes.
-
-All agent-specific local workflow context, decisions, and progress history
-are maintained within the `agent/` directory, which is intentionally
-ignored from Git commits to keep agent-specific state local.
-
-`agent/user-issues.md` is the canonical tracker for user suggestions, open issues,
-review items, and closed issue history.
-
 ## Prerequisites
 
 - Node.js 18+
@@ -102,12 +88,6 @@ npm run dev
 
 - Blog navigation currently points to `https://portfolio.harshavardhanofficial.com`.
 - Internal blog routes/content are removed from this repository.
-
-## Contact Flow
-
-- Form submits to `POST /api/contact`.
-- API validates payload, applies in-memory rate limiting, and forwards to Formspree.
-- Required environment variable: `FORMSPREE_FORM_ID`.
 
 ## Deployment
 

@@ -225,7 +225,7 @@ export function ProjectsGridClient() {
             key={project.id}
             initial={{ opacity: 0, y: 52, scale: 0.93 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: false, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{
               duration: 0.58,
               delay: index * 0.07,
@@ -240,7 +240,7 @@ export function ProjectsGridClient() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -10 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-                viewport={{ once: false, amount: 0.6 }}
+                viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.5, delay: 0.1 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
                 className="text-6xl opacity-80"
               >

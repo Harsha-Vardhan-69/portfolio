@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
@@ -160,7 +160,7 @@ export default function Home() {
                 key={card.href}
                 initial={{ opacity: 0, y: 56, scale: 0.92 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: 0.18 }}
+                viewport={{ once: true, amount: 0.18 }}
                 transition={{ 
                   duration: 0.6,
                   delay: index * 0.08,
@@ -192,7 +192,7 @@ export default function Home() {
                       <motion.div 
                         initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -8 }}
                         whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-                        viewport={{ once: false, amount: 0.55 }}
+                        viewport={{ once: true, amount: 0.55 }}
                         transition={{ duration: 0.55, delay: 0.08 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
                         className="text-5xl mb-6 transform group-hover:scale-110 transition-transform duration-300"
                         whileHover={{ rotate: [0, -10, 10, 0], transition: { duration: 0.5 } }}

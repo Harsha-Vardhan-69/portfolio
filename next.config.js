@@ -75,7 +75,10 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)',
+        // Exempt PDF files from receiving aggressive security headers.
+        // Chrome disables its internal PDF viewer UI if the static PDF file 
+        // response carries strict CSP headers like object-src 'self'
+        source: '/((?!.*\\.pdf$).*)',
         headers: securityHeaders,
       },
     ]

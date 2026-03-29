@@ -6,8 +6,10 @@ node_modules/
 # Agent Workflow
 agent/
 AGENT.md
+GEMINI.md
 
 # Testing
+tests/
 coverage/
 *.lcov
 tests/reports/

@@ -1,99 +1,114 @@
-# Harsha Portfolio
+# Harsha Vardhan Vallabhaneni - Professional QA Portfolio
 
-Professional Portfolio for **Programmer Analyst at Cognizant**, specializing in Software Quality Assurance.
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Professional Overview
+A professional, high-performance portfolio website for a **Programmer Analyst and Software Quality Assurance Engineer**. This project showcases expertise in manual and automated testing through a modern, interactive web experience.
 
-- **Current Role**: Programmer Analyst @ Cognizant
-- **Experience**: Worked with **Hanover Insurance** on manual and automated testing.
-- **Key Skills**:
-  - **Manual Testing**: Comprehensive test execution and defect reporting.
-  - **Automation Testing**: Selenium, TestNG.
-  - **API Testing**: SoapUI.
-  - **Modern Frameworks**: Next.js, React, Vitest, Playwright.
+## 🚀 Features
 
-## Stack
+- **Responsive Design**: Fully optimized for mobile, tablet, and desktop.
+- **Dynamic Project Showcases**: Interactive modals with detailed architecture and testing insights.
+- **Personalization Engine**: Custom visitor tracking (visit count, name) using `localStorage`.
+- **Advanced Animations**: Smooth page transitions and component-level motion via Framer Motion.
+- **Theme Support**: Seamless Dark/Light mode switching.
+- **Secure Contact Form**: Integrated with Formspree, featuring server-side rate limiting and spam protection.
+- **SEO Optimized**: Strategic metadata, OpenGraph tags, and canonical URL configuration.
 
-- Next.js 15 (App Router)
-- React 19 + TypeScript
-- Tailwind CSS
-- Vitest + Playwright (Testing Suite)
-- Formspree integration through API route
+## 🛠️ Tech Stack
 
-## Project Structure
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Library**: [React 19](https://react.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Forms**: [Formspree](https://formspree.io/)
+
+## 📂 Project Structure
 
 ```text
-AGENT.md           # Agent entry point (start here)
-agent/             # Local agent workflow files and issue tracker (ignored from Git)
 src/
-  app/
-    about/ contact/ projects/ resume/
-    api/contact/route.ts
-    layout.tsx
-    page.tsx
-  components/
-    contact/
-    layout/
-    projects/
-    resume/
-    forms/
-    ui/
-  contexts/
-  lib/
-  styles/
-public/
-docs/
+├── app/            # App Router pages and API routes
+├── components/     # Reusable UI components and page sections
+│   ├── contact/    # Contact-specific components
+│   ├── layout/     # Global layout elements (Header, Footer, Background)
+│   ├── projects/   # Project grid and detail modal logic
+│   ├── resume/     # Resume interaction components
+│   ├── forms/      # Specialized form components
+│   └── ui/         # Primitive, reusable UI atoms
+├── contexts/       # React Context providers (Personalization, Theme)
+├── data/           # Centralized portfolio content (Skills, Experience)
+├── lib/            # Utility functions and core logic
+└── styles/         # Global styles and Tailwind configuration
 ```
 
-## Prerequisites
+## ⚙️ Environment Variables
 
-- Node.js 18+
-- npm
+To run the contact form correctly, create a `.env.local` file in the root directory:
 
-## Quick Start
+| Variable | Description | Required |
+|----------|-------------|----------|
 
-1. Install dependencies:
+| `FORMSPREE_FORM_ID` | Your unique Formspree form identifier | Yes |
 
-```bash
-npm install
-```
+## 🏁 Quick Start
 
-2. Configure environment:
+### Prerequisites
 
-```bash
-cp .env.local.example .env.local
-```
+- Node.js 18.17.0 or later
+- npm (installed with Node.js)
 
-3. Set `FORMSPREE_FORM_ID` in `.env.local`.
+### Setup
 
-4. Run development server:
+1. **Clone and Install**
 
-```bash
-npm run dev
-```
+   ```bash
+   npm install
+   ```
 
-5. Open `http://localhost:3000`.
+2. **Configure Environment**
 
-## Scripts
+   ```bash
+   cp .env.local.example .env.local
+   # Add your FORMSPREE_FORM_ID to .env.local
+   ```
 
-- `npm run dev`: start local dev server
-- `npm run build`: production build
-- `npm run start`: run production server
-- `npm run lint`: run ESLint
-- `npm run clean`: remove `.next` cache/build artifacts
+3. **Launch Development Server**
 
-## External Blog
+   ```bash
+   npm run dev
+   ```
 
-- Blog navigation currently points to `https://portfolio.harshavardhanofficial.com`.
-- Internal blog routes/content are removed from this repository.
+   Visit `http://localhost:3000` to see the site in action.
 
-## Deployment
+## 📜 Available Scripts
 
-- Recommended: Vercel.
-- Ensure `FORMSPREE_FORM_ID` is set in hosting environment.
-- Validate with:
+- `npm run dev` - Start a local development server.
+- `npm run build` - Create an optimized production build.
+- `npm run start` - Run the compiled production server.
+- `npm run lint` - Run ESLint to identify code quality issues.
+- `npm run clean` - Remove the `.next` build artifacts.
 
-```bash
-npm run lint
-npm run build
-```
+## 🌐 External Links
+
+- **Professional Blog**: Navigation points to [Harsha's External Blog](https://portfolio.harshavardhanofficial.com).
+
+## 🛡️ Deployment
+
+This project is optimized for deployment on **Vercel**.
+
+**Pre-deployment checklist:**
+
+1. Run `npm run lint` to check for style/error issues.
+2. Run `npm run build` to verify the production compilation.
+3. Ensure all environment variables are set in your hosting provider's dashboard.
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**. See `LICENSE` (if applicable) for more information.
+
+Developed by **Harsha Vardhan Vallabhaneni**.

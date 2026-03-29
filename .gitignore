@@ -4,7 +4,7 @@ node_modules/
 # Agent Workflow
 agent/
 .agents/
-AGENT.md
+AGENTS.md
 GEMINI.md
 .codex
 

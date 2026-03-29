@@ -1,82 +1,87 @@
-# Technical Doc - Harsha Portfolio
+# Technical Documentation: Harsha Portfolio
 
-## 1) System Overview
+## 📖 System Overview
 
-- Framework: Next.js App Router (v15), React 19, TypeScript.
-- Styling: Tailwind CSS with shared tokens in `src/styles/globals.css`.
-- Root layout: `src/app/layout.tsx` provides fonts, theme provider, personalization provider, header, and footer.
-- Primary routes: `/`, `/about`, `/projects`, `/resume`, `/contact`.
+The Harsha Portfolio is a high-performance, accessible, and secure web application built using the latest **Next.js 15 (App Router)** and **React 19** primitives. It is designed to demonstrate technical proficiency in both software development and quality assurance.
 
-## 2) Architecture Notes
+### Core Stack
 
-- Server-first pages: `about`, `projects`, `resume`, and most of `contact`.
-- Client islands are used only where interaction requires browser APIs:
-  - `src/components/projects/projects-grid-client.tsx`
-  - `src/components/resume/resume-actions.tsx`
-  - `src/components/contact/contact-form-section.tsx`
-- Home retains motion-driven interactions.
+- **Framework**: Next.js 15 (Static and Dynamic Rendering)
+- **Styling**: Tailwind CSS (Utility-first, design-system driven)
+- **State Management**: React Context & Hooks (Personalization layer)
+- **Interactions**: Framer Motion (Declarative animations)
 
-## 2.1) Dynamic Client Interactions
+---
 
-- **Project Details Modal**: Utilizes Framer Motion's `AnimatePresence` to render full-screen overlays with body scroll-locking for exploring project details (Architecture, Testing Scope, Impact).
-- **Resume Preview & Actions**: Features a "View Resume" modal containing a PDF preview via `iframe` (permitted by updated CSP `frame-src 'self'`). Includes a "Download Resume" dropdown with PDF/DOCX multi-format support.
-- **Personalization & Theming**: Integrated `next-themes` for Dark/Light mode detection and toggling. Employs a custom `PersonalizationProvider` (wrapping `localStorage` in `src/lib/personalization.ts`) to track returning user visit counts and display personalized UI components.
+## 🏗️ Architecture & Core Modules
 
-## 2.2) AI Agent Workflow Integration
+### 1. Routing Strategy
 
-This project is configured to work with the local agent workflow for automated development and maintenance tasks.
+The application utilizes Next.js App Router for optimized performance:
 
-- `AGENT.md` at the project root serves as the primary entry point for agent instructions and workflow guidance.
-- The `agent/` directory contains local workflow context, issue tracking, decisions, and historical logs, and is intentionally excluded from version control.
-- `agent/user-issues.md` is the canonical tracker for open user issues, review state, and closed issue history.
+- **Static Rendering**: `/`, `/about`, `/projects`, and `/resume` are pre-rendered for maximum speed.
+- **Dynamic Islands**: Client-side components are used selectively for interactive elements (Contact form, Project filtering, Resume downloads).
+- **Layout Transitions**: A root-level `template.tsx` ensures smooth Framer Motion transitions between all pages.
 
-## 3) Blog Routing
+### 2. Personalization Logic
 
-- Blog links are external and currently target `https://portfolio.harshavardhanofficial.com`.
-- No internal `/blog` routes or blog content files are maintained in this repository.
+A custom personalization engine tracks visitor interactions:
 
-## 4) Contact API Flow
+- **Storage**: Persists data via `localStorage` (logic in `src/lib/personalization.ts`).
+- **Context**: Managed via `PersonalizationProvider` to allow reactive UI updates (e.g., "Welcome back, [Name]").
+- **Metrics**: Tracks visit counts and timestamps for returning users.
 
-- Endpoint: `src/app/api/contact/route.ts`.
-- Request checks:
-  - origin/host verification
-  - `application/json` content type
-  - payload size guard
-  - honeypot spam check
-  - field validation and sanitization
-- Rate limiting: in-memory map with windowing + pruning.
-- Delivery: forwards to Formspree using `FORMSPREE_FORM_ID`.
+### 3. Contact API Pipeline
 
-## 5) Security Baseline
+The contact form features a robust server-side processing layer:
 
-- Global security headers are configured in `next.config.js`:
-  - CSP
-  - HSTS
-  - X-Frame-Options
-  - X-Content-Type-Options
-  - Referrer-Policy
-  - Permissions-Policy
+- **Location**: `src/app/api/contact/route.ts`
+- **Security Guards**:
+  - **Origin Check**: Verifies requests originate from the application host.
+  - **Honeypot**: Silently rejects bots filling hidden form fields.
+  - **Rate Limiting**: Custom in-memory implementation (5 requests/hour per IP).
+  - **Sanitization**: Rigorous field-level cleaning to prevent injection.
+- **Integration**: Securely forwards validated payloads to Formspree.
 
-## 6) Development and Operations
+---
 
-- Key scripts:
-  - `npm run dev`
-  - `npm run lint`
-  - `npm run build`
-  - `npm run start`
-- Recommended pre-deploy check:
-  - `npm run lint && npm run test && npm run build`
-- Required env var:
-  - `FORMSPREE_FORM_ID`
+## 🔒 Security Posture
 
-## 8) Current Limitations
+Security is a foundational pillar of this project, configured via `next.config.js`:
 
-- Contact rate limiting is process-local (not shared across instances).
-- `public/resume.pdf` may be placeholder content depending on deployment state.
-- Standalone blog removed in favor of external redirect.
+| Header | Purpose |
+|--------|---------|
 
-## 9) Coding Style & Naming Conventions
+| `Content-Security-Policy` | Strict control over script, style, and frame sources. |
+| `Strict-Transport-Security` | Enforces HTTPS for a one-year period. |
+| `X-Frame-Options` | Prevents clickjacking by restricting framing to `SAMEORIGIN`. |
+| `X-Content-Type-Options` | Disables MIME type sniffing. |
+| `Referrer-Policy` | Protects user privacy during external navigation. |
 
-- **Language**: TypeScript + React function components.
-- **Formatting**: 2-space indentation.
-- **File naming**: kebab-case for components/utils.
+> **Note**: Static `.pdf` files are exempted from certain CSP headers using a negative lookahead regex to ensure browser-level PDF plugins function correctly in production.
+
+---
+
+## 🛠️ Development & Operations
+
+### Deployment Requirements
+
+- **Hosting**: Optimized for Vercel.
+- **Environment**: `FORMSPREE_FORM_ID` must be configured for the Contact page to function.
+- **Validation**:
+  - Mandatory: `npm run lint && npm run build`
+
+### Coding Standards
+
+- **TypeScript**: Strict mode enabled; no implicit `any`.
+- **Naming**: Kebab-case for file names; PascalCase for React components.
+- **Styling**: Adhere to tokens defined in `tailwind.config.js` (primary/secondary/accent).
+- **Interactivity**: Use the `ScrollReveal` component for scroll-triggered entrance animations.
+
+---
+
+## ⚠️ Known Limitations & Roadmap
+
+- **Rate Limiting**: Current implementation is process-local. Distributed environments would require a Redis-backed store for absolute accuracy.
+- **PDF Previews**: Some browsers may block the iframe preview on mobile devices; the "Download" fallback is provided to ensure accessibility.
+- **Blog Content**: Currently redirected to an external domain to maintain a focused QA portfolio scope.

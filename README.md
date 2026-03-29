@@ -80,8 +80,6 @@ npm run dev
 - `npm run build`: production build
 - `npm run start`: run production server
 - `npm run lint`: run ESLint
-- `npm run test`: run unit and component tests (Vitest)
-- `npm run test:e2e`: run end-to-end tests (Playwright)
 - `npm run clean`: remove `.next` cache/build artifacts
 
 ## External Blog
@@ -97,6 +95,5 @@ npm run dev
 
 ```bash
 npm run lint
-npm run test
 npm run build
 ```

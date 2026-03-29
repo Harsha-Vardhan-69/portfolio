@@ -69,16 +69,6 @@ This project is configured to work with the local agent workflow for automated d
 - Required env var:
   - `FORMSPREE_FORM_ID`
 
-## 7) Testing Suite
-
-- **Unit/Component Testing**: Vitest + React Testing Library + `jsdom`.
-    - Focus: Utility functions (`src/lib/`) and UI components (`src/components/ui/`).
-    - Config: `vitest.config.ts`, `tests/setup.ts`.
-- **E2E Testing**: Playwright.
-    - Focus: Critical user paths (Home, About, Navigation).
-    - Config: `playwright.config.ts`.
-    - Target: Chrome, Firefox, Safari (WebKit).
-
 ## 8) Current Limitations
 
 - Contact rate limiting is process-local (not shared across instances).
@@ -90,4 +80,3 @@ This project is configured to work with the local agent workflow for automated d
 - **Language**: TypeScript + React function components.
 - **Formatting**: 2-space indentation.
 - **File naming**: kebab-case for components/utils.
-- **Testing**: Place `*.test.ts/tsx` files alongside source code for unit/component tests. Place E2E tests in `tests/e2e/`.

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ContactForm } from '@/components/forms/contact-form'
 import { Button } from '@/components/ui/button'
@@ -8,24 +8,57 @@ import { Button } from '@/components/ui/button'
 export function ContactFormSection() {
   const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
   const [isSuccessDialogOpen, setIsSuccessDialogOpen] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const lastFocusedElementRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (!isSuccessDialogOpen) {
       return
     }
 
+    lastFocusedElementRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsSuccessDialogOpen(false)
+        return
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) {
+        return
+      }
+
+      const focusableElements = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+      )
+
+      if (!focusableElements.length) {
+        return
+      }
+
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault()
+        lastElement.focus()
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault()
+        firstElement.focus()
       }
     }
 
     document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', handleKeyDown)
+    window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus()
+    })
 
     return () => {
       document.body.style.overflow = 'unset'
       document.removeEventListener('keydown', handleKeyDown)
+      lastFocusedElementRef.current?.focus()
     }
   }, [isSuccessDialogOpen])
 
@@ -83,6 +116,7 @@ export function ContactFormSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 24 }}
               transition={{ duration: 0.2 }}
+              ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby="contact-success-title"
@@ -107,7 +141,7 @@ export function ContactFormSection() {
               </p>
 
               <div className="mt-8 flex justify-center">
-                <Button onClick={closeSuccessDialog} size="lg" className="px-8">
+                <Button ref={closeButtonRef} onClick={closeSuccessDialog} size="lg" className="px-8">
                   Close
                 </Button>
               </div>

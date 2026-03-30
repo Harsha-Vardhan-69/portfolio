@@ -32,3 +32,4 @@ playwright.config.ts
 test-results/
 tests/
 *.tsbuildinfo
+tsconfig.tsbuildinfo

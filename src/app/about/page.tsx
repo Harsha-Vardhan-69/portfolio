@@ -1,9 +1,26 @@
+import type { Metadata } from 'next'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 import { aboutSkills as skills, aboutTimeline as timeline, aboutCertifications as certifications } from '@/data/portfolio-info'
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Learn about Harsha Vardhan Vallabhaneni, a QA Engineer focused on automation, API testing, insurance-domain workflows, and enterprise quality delivery.',
+  openGraph: {
+    title: 'About | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'Background, skills, certifications, and career journey in QA automation, API testing, and enterprise software quality.',
+  },
+  twitter: {
+    title: 'About | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'Background, skills, certifications, and career journey in QA automation, API testing, and enterprise software quality.',
+  },
+}
 
 export default function AboutPage() {
   return (

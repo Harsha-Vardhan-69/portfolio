@@ -17,14 +17,22 @@ const MoonIcon = () => (
   </svg>
 )
 
+const SystemIcon = () => (
+  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="12" rx="2" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8 20h8M12 16v4" />
+  </svg>
+)
+
 const themes = [
+  { name: 'System', value: 'system', icon: <SystemIcon /> },
   { name: 'Light', value: 'light', icon: <SunIcon /> },
   { name: 'Dark', value: 'dark', icon: <MoonIcon /> },
 ] as const
 
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false)
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme, theme } = useTheme()
 
   useEffect(() => {
     setMounted(true)
@@ -39,6 +47,10 @@ export function ThemeToggle() {
   }
 
   const currentTheme = themes.find((entry) => entry.value === theme) || themes[0]
+  const resolvedThemeLabel =
+    currentTheme.value === 'system' && resolvedTheme
+      ? ` (currently ${resolvedTheme === 'dark' ? 'Dark' : 'Light'})`
+      : ''
 
   const cycleTheme = () => {
     const currentIndex = themes.findIndex((entry) => entry.value === currentTheme.value)
@@ -52,8 +64,8 @@ export function ThemeToggle() {
       size="sm"
       onClick={cycleTheme}
       className="h-9 px-3 hover:bg-gray-100 dark:hover:bg-gray-800"
-      aria-label={`Current theme: ${currentTheme.name}. Click to cycle themes.`}
-      title={`Current theme: ${currentTheme.name}. Click to cycle through Light, Dark.`}
+      aria-label={`Current theme: ${currentTheme.name}${resolvedThemeLabel}. Click to cycle themes.`}
+      title={`Current theme: ${currentTheme.name}${resolvedThemeLabel}. Click to cycle through System, Light, Dark.`}
     >
       <span className="mr-2">{currentTheme.icon}</span>
       <span className="text-xs font-medium hidden sm:inline">{currentTheme.name}</span>

@@ -55,11 +55,6 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
       newErrors.message = 'Message must be under 500 characters'
     }
 
-    // Check honeypot (should be empty)
-    if (formData.honeypot) {
-      newErrors.honeypot = 'Spam detected'
-    }
-
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }

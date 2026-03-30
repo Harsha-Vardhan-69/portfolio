@@ -5,6 +5,8 @@ import { PersonalizationProvider } from '@/contexts/personalization-context'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { AnimatedBackground } from '@/components/layout/animated-background'
+import { ThemeFaviconSync } from '@/components/layout/theme-favicon-sync'
+import { BRAND_ASSETS } from '@/lib/brand-assets'
 import '@/styles/globals.css'
 
 const inter = Inter({
@@ -45,6 +47,11 @@ export const metadata: Metadata = {
     title: 'Harsha Vardhan Vallabhaneni - QA Engineer Portfolio',
     description: 'Professional QA Engineer Portfolio - Automation & API Testing Expert',
   },
+  icons: {
+    icon: BRAND_ASSETS.default,
+    shortcut: BRAND_ASSETS.default,
+    apple: BRAND_ASSETS.default,
+  },
   robots: {
     index: true,
     follow: true,
@@ -73,6 +80,7 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <PersonalizationProvider>
+            <ThemeFaviconSync />
             <AnimatedBackground />
             <div className="relative z-10">
               <Header />

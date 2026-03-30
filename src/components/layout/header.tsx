@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Container } from './container'
+import { SiteLogo } from './site-logo'
 import { ThemeToggle } from '../ui/theme-toggle'
 import { cn } from '@/lib/utils'
 
@@ -70,8 +71,8 @@ export function Header() {
               className="flex items-center space-x-3 group focus-interactive rounded-lg"
               aria-label="Harsha Vardhan Vallabhaneni - QA Engineer Portfolio, go to homepage"
             >
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-r from-primary-600 to-secondary-500 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:shadow-xl transition-all duration-300">
-                <span aria-hidden="true">H</span>
+              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl shadow-lg ring-1 ring-black/5 transition-all duration-300 group-hover:shadow-xl dark:ring-white/10">
+                <SiteLogo priority />
               </div>
               <div className="flex flex-col">
                 <span className="font-bold text-xl text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">

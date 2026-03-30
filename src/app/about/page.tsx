@@ -1,44 +1,158 @@
+import Link from 'next/link'
+import type { Metadata } from 'next'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
+import { SiteLogo } from '@/components/layout/site-logo'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
-import { aboutSkills as skills, aboutTimeline as timeline, aboutCertifications as certifications } from '@/data/portfolio-info'
+import {
+  aboutCertifications as certifications,
+  aboutFocusAreas as focusAreas,
+  aboutHighlights as highlights,
+  aboutSkills as skills,
+  aboutTimeline as timeline,
+} from '@/data/portfolio-info'
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Learn about Harsha Vardhan Vallabhaneni, a QA Engineer focused on automation, API testing, insurance-domain workflows, and enterprise quality delivery.',
+  openGraph: {
+    title: 'About | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'Background, skills, certifications, and career journey in QA automation, API testing, and enterprise software quality.',
+  },
+  twitter: {
+    title: 'About | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'Background, skills, certifications, and career journey in QA automation, API testing, and enterprise software quality.',
+  },
+}
 
 export default function AboutPage() {
   return (
     <main className="min-h-screen" id="main-content">
       <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 font-serif">
-                About Me
-              </h1>
-              <div className="space-y-4 text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div className="space-y-8">
+              <div className="space-y-4">
+                <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary-600 dark:text-primary-400">
+                  QA Snapshot
+                </p>
+                <h1 className="font-serif text-4xl font-bold text-gray-900 dark:text-gray-100 md:text-5xl">
+                  Quality engineering for release-critical enterprise systems
+                </h1>
+              </div>
+
+              <div className="space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
                 <p>
-                  I am a QA Engineer with 2.5+ years of experience in the insurance domain at Cognizant. 
-                  My expertise lies in manual testing, API testing, and test automation using Selenium WebDriver, Java, and SQL.
+                  I am a QA Engineer with 2.5+ years of experience in the insurance domain at Cognizant, working across enterprise policy workflows, authentication systems, and integration-heavy releases.
                 </p>
                 <p>
-                  Throughout my career, I have executed end-to-end validation of complex insurance policy lifecycle modules, 
-                  vendor integration APIs, and authentication systems. I am proficient in automating regression suites 
-                  that significantly reduce testing execution time.
+                  My work combines manual testing, API validation, backend data checks, and Selenium automation so teams can ship with stronger evidence and less release risk.
                 </p>
                 <p>
-                  I hold a Bachelor of Technology in Electronics and Computer Engineering and I am committed to maintaining 
-                  high testing quality and delivering robust software solutions through Agile methodologies.
+                  I focus on building reliable regression coverage, catching defects early, and communicating QA status clearly to stakeholders during fast-moving delivery cycles.
                 </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                {highlights.map((item, index) => (
+                  <ScrollReveal key={item.label} delay={index * 0.05} y={26} scale={0.96}>
+                    <article className="rounded-2xl border border-gray-200 bg-white p-5 shadow-soft dark:border-gray-800 dark:bg-gray-900">
+                      <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
+                      <p className="mt-2 text-sm font-medium leading-relaxed text-gray-600 dark:text-gray-400">{item.label}</p>
+                    </article>
+                  </ScrollReveal>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700 focus-interactive"
+                >
+                  View case studies
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-full border border-primary-200 bg-primary-50 px-6 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50 focus-interactive"
+                >
+                  Contact me
+                </Link>
               </div>
             </div>
 
-            <div className="flex justify-center">
-              <ScrollReveal className="relative" y={36}>
-                <div className="w-80 h-80 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl flex items-center justify-center text-white text-8xl font-bold shadow-2xl">
-                  H
-                </div>
-                <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-white dark:bg-gray-800 rounded-xl flex items-center justify-center shadow-lg">
-                  <span className="text-2xl">QA</span>
+            <div className="flex justify-center lg:justify-end">
+              <ScrollReveal className="w-full max-w-2xl" y={36}>
+                <div className="overflow-hidden rounded-[2rem] border border-white/30 bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 p-6 text-white shadow-2xl">
+                  <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+                    <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-6 backdrop-blur-sm">
+                      <div className="flex items-center justify-between gap-4">
+                        <div>
+                          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-200">
+                            Current Role
+                          </p>
+                          <p className="mt-3 text-xl font-bold">Programmer Analyst</p>
+                        </div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/95 p-3 shadow-lg">
+                          <SiteLogo size={44} priority className="h-full w-full object-contain" />
+                        </div>
+                      </div>
+
+                      <div className="mt-6 space-y-4 text-sm text-slate-300">
+                        <div>
+                          <p className="font-semibold text-white">Cognizant Technology Solutions</p>
+                          <p className="mt-1">Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.</p>
+                        </div>
+
+                        <div className="rounded-2xl border border-white/10 bg-black/10 p-4">
+                          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
+                            Delivery Focus
+                          </p>
+                          <p className="mt-2 leading-relaxed">
+                            Enterprise insurance platforms with a mix of UI, API, and backend validation across agile release cycles.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-5 rounded-[1.75rem] border border-white/10 bg-white/8 p-6 backdrop-blur-sm">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-200">
+                          Core Strengths
+                        </p>
+                        <h2 className="mt-3 text-2xl font-bold">What I bring to QA teams</h2>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        {highlights.map((item) => (
+                          <div key={item.label} className="rounded-2xl border border-white/10 bg-black/10 p-4">
+                            <p className="text-2xl font-bold text-white">{item.value}</p>
+                            <p className="mt-2 text-xs leading-relaxed text-slate-300">{item.label}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
+                          Focus Areas
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {focusAreas.map((item) => (
+                            <span
+                              key={item}
+                              className="rounded-full border border-white/12 bg-white/10 px-3 py-1 text-xs font-medium text-white/90"
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </ScrollReveal>
             </div>
@@ -46,7 +160,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section className="py-16 bg-gray-50 dark:bg-gray-900/50">
+      <Section className="bg-gray-50 py-16 dark:bg-gray-900/50">
         <Container>
           <SectionHeading
             title="Skills and Expertise"
@@ -55,33 +169,33 @@ export default function AboutPage() {
             className="mb-12"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {skills.map((category, index) => (
               <ScrollReveal key={category.category} delay={index * 0.06} y={34} scale={0.92}>
-                <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
-                  {category.category}
-                </h3>
-                <div className="space-y-4">
-                  {category.items.map((skill) => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                          {skill.name}
-                        </span>
-                        <span className="text-sm text-gray-500 dark:text-gray-400">{skill.level}%</span>
+                <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
+                  <h3 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+                    {category.category}
+                  </h3>
+                  <div className="space-y-4">
+                    {category.items.map((skill) => (
+                      <div key={skill.name}>
+                        <div className="mb-2 flex justify-between">
+                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {skill.name}
+                          </span>
+                          <span className="text-sm text-gray-500 dark:text-gray-400">{skill.level}%</span>
+                        </div>
+                        <div className="h-2 w-full rounded-full bg-gray-200 dark:bg-gray-700">
+                          <div
+                            className="h-2 rounded-full bg-primary-600"
+                            style={{ width: `${skill.level}%` }}
+                            aria-hidden="true"
+                          />
+                        </div>
                       </div>
-                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                        <div
-                          className="bg-primary-600 h-2 rounded-full"
-                          style={{ width: `${skill.level}%` }}
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
               </ScrollReveal>
             ))}
           </div>
@@ -97,34 +211,34 @@ export default function AboutPage() {
             className="mb-12"
           />
 
-          <div className="max-w-4xl mx-auto space-y-8">
+          <div className="mx-auto max-w-4xl space-y-8">
             {timeline.map((item, index) => (
               <ScrollReveal key={item.year} delay={index * 0.08} y={36} scale={0.93}>
-                <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="bg-primary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                    {item.year}
-                  </span>
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{item.title}</h3>
+                <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="rounded-full bg-primary-600 px-3 py-1 text-sm font-medium text-white">
+                      {item.year}
+                    </span>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{item.title}</h3>
+                  </div>
+                  <p className="mb-3 font-medium text-primary-600 dark:text-primary-400">{item.company}</p>
+                  <p className="mb-4 text-gray-600 dark:text-gray-400">{item.description}</p>
+                  <ul className="space-y-2">
+                    {item.achievements.map((achievement) => (
+                      <li key={achievement} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
+                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-green-500" aria-hidden="true"></span>
+                        {achievement}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="text-primary-600 dark:text-primary-400 font-medium mb-3">{item.company}</p>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">{item.description}</p>
-                <ul className="space-y-2">
-                  {item.achievements.map((achievement) => (
-                    <li key={achievement} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" aria-hidden="true"></span>
-                      {achievement}
-                    </li>
-                  ))}
-                </ul>
-              </div>
               </ScrollReveal>
             ))}
           </div>
         </Container>
       </Section>
 
-      <Section className="py-16 bg-gray-50 dark:bg-gray-900/50">
+      <Section className="bg-gray-50 py-16 dark:bg-gray-900/50">
         <Container>
           <SectionHeading
             title="Certifications"
@@ -133,16 +247,16 @@ export default function AboutPage() {
             className="mb-12"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
             {certifications.map((cert, index) => (
               <ScrollReveal key={cert} delay={index * 0.06} y={28} scale={0.94}>
-                <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg flex items-center gap-4">
+                <div className="flex items-center gap-4 rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800">
                   <ScrollReveal delay={0.04}>
-                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary-100 dark:bg-primary-900">
                       <span className="text-lg font-semibold">QA</span>
                     </div>
                   </ScrollReveal>
-                  <span className="text-gray-900 dark:text-gray-100 font-medium">{cert}</span>
+                  <span className="font-medium text-gray-900 dark:text-gray-100">{cert}</span>
                 </div>
               </ScrollReveal>
             ))}

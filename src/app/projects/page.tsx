@@ -1,9 +1,26 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { Button } from '@/components/ui/button'
 import { ProjectsGridClient } from '@/components/projects/projects-grid-client'
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description:
+    'Explore QA case studies covering automation, API integration, modernization testing, and policy management validation delivered by Harsha Vardhan Vallabhaneni.',
+  openGraph: {
+    title: 'Projects | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'QA project work across Selenium automation, API testing, enterprise modernization, and insurance platform validation.',
+  },
+  twitter: {
+    title: 'Projects | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'QA project work across Selenium automation, API testing, enterprise modernization, and insurance platform validation.',
+  },
+}
 
 export default function ProjectsPage() {
   return (

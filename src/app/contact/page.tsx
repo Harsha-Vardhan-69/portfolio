@@ -1,8 +1,25 @@
+import type { Metadata } from 'next'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ContactFormSection } from '@/components/contact/contact-form-section'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Contact Harsha Vardhan Vallabhaneni to discuss QA automation, API testing, regression strategy, and software quality improvement initiatives.',
+  openGraph: {
+    title: 'Contact | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'Reach out to discuss testing strategy, automation frameworks, API validation, and consulting opportunities.',
+  },
+  twitter: {
+    title: 'Contact | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'Reach out to discuss testing strategy, automation frameworks, API validation, and consulting opportunities.',
+  },
+}
 
 const contactMethods = [
   {

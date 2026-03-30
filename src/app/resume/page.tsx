@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
@@ -5,6 +6,22 @@ import { ResumeActions } from '@/components/resume/resume-actions'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 import { resumeExperience as experience, resumeEducation as education, resumeSkills as skills, resumeCertifications as certifications } from '@/data/portfolio-info'
+
+export const metadata: Metadata = {
+  title: 'Resume',
+  description:
+    'Review the resume of Harsha Vardhan Vallabhaneni, including QA experience, technical skills, certifications, and insurance-domain delivery background.',
+  openGraph: {
+    title: 'Resume | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'Professional experience, technical skills, education, and certifications for QA and automation engineering roles.',
+  },
+  twitter: {
+    title: 'Resume | Harsha Vardhan Vallabhaneni - QA Engineer',
+    description:
+      'Professional experience, technical skills, education, and certifications for QA and automation engineering roles.',
+  },
+}
 
 export default function ResumePage() {
   return (

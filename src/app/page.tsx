@@ -3,6 +3,7 @@ import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { HomeHeroSummary } from '@/components/home/home-hero-summary'
+import { HomeProofSections } from '@/components/home/home-proof-sections'
 
 const IconUser = () => (
   <svg className="w-12 h-12 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -22,6 +23,13 @@ const IconResume = () => (
   <svg className="w-12 h-12 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
     <path strokeLinecap="round" strokeLinejoin="round" d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
     <path strokeLinecap="round" strokeLinejoin="round" d="M14 3v4h4M9 13h6M9 17h3M9 9h2" />
+  </svg>
+)
+
+const IconContact = () => (
+  <svg className="w-12 h-12 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M7 10h10M7 14h6" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
   </svg>
 )
 
@@ -46,6 +54,13 @@ const navigationCards = [
     href: '/resume',
     icon: <IconResume />,
     color: 'from-orange-500 to-orange-600',
+  },
+  {
+    title: 'Contact',
+    description: 'Start a conversation about QA roles, consulting work, or project collaboration',
+    href: '/contact',
+    icon: <IconContact />,
+    color: 'from-rose-500 to-rose-600',
   },
 ] as const
 
@@ -93,6 +108,8 @@ export default function Home() {
         </Container>
       </Section>
 
+      <HomeProofSections />
+
       <Section className="py-16" aria-labelledby="explore-heading">
         <Container>
           <ScrollReveal y={30} scale={0.98} className="text-center mb-12">
@@ -100,10 +117,10 @@ export default function Home() {
               id="explore-heading"
               className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4"
             >
-              Explore My Work
+              Explore The Full Portfolio
             </h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Discover my experience, projects, and insights in software testing
+              Go deeper into my background, projects, resume, and ways to get in touch.
             </p>
           </ScrollReveal>
 

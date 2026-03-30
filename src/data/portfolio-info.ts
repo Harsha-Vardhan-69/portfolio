@@ -62,6 +62,20 @@ export const aboutCertifications = [
   'Bachelor of Technology (ECE)',
 ]
 
+export const aboutHighlights = [
+  { value: '2.5+', label: 'years in insurance-domain QA' },
+  { value: '300+', label: 'defects identified before release' },
+  { value: '70%', label: 'regression execution time reduced' },
+  { value: '6-8', label: 'production releases supported' },
+]
+
+export const aboutFocusAreas = [
+  'Enterprise insurance workflows',
+  'Selenium automation',
+  'API and data validation',
+  'Release-readiness communication',
+]
+
 // ==========================================
 // RESUME PAGE DATA
 // ==========================================

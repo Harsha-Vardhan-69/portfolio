@@ -49,6 +49,12 @@ export function Footer() {
                 >
                   Resume
                 </Link>
+                <Link
+                  href="/contact"
+                  className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-interactive rounded"
+                >
+                  Contact
+                </Link>
               </nav>
             </section>
 

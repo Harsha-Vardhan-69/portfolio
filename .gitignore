@@ -28,4 +28,6 @@ next-env.d.ts
 # Playwright and other test reports
 playwright-report/
 tests/
+playwright.config.ts
+test-results/
 

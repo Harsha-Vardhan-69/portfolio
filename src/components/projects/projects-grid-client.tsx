@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState, useEffect } from 'react'
+import { useMemo, useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 
@@ -171,28 +171,65 @@ const projects: Project[] = [
   },
 ]
 
-const categories = ['All', 'Automation', 'Manual', 'API', 'Performance', 'Security']
-
 export function ProjectsGridClient() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const lastFocusedElementRef = useRef<HTMLElement | null>(null)
 
-  // Prevent scrolling and handle Escape key when modal is open
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(projects.map((project) => project.category)))],
+    []
+  )
+
   useEffect(() => {
     if (!selectedProject) {
       return
     }
 
+    lastFocusedElementRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProject(null)
+      if (e.key === 'Escape') {
+        setSelectedProject(null)
+        return
+      }
+
+      if (e.key !== 'Tab' || !dialogRef.current) {
+        return
+      }
+
+      const focusableElements = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+      )
+
+      if (!focusableElements.length) {
+        return
+      }
+
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+
+      if (e.shiftKey && document.activeElement === firstElement) {
+        e.preventDefault()
+        lastElement.focus()
+      } else if (!e.shiftKey && document.activeElement === lastElement) {
+        e.preventDefault()
+        firstElement.focus()
+      }
     }
 
     document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', handleKeyDown)
+    window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus()
+    })
 
     return () => {
       document.body.style.overflow = 'unset'
       document.removeEventListener('keydown', handleKeyDown)
+      lastFocusedElementRef.current?.focus()
     }
   }, [selectedProject])
 
@@ -221,8 +258,9 @@ export function ProjectsGridClient() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredProjects.map((project, index) => (
-          <motion.article
+          <motion.button
             key={project.id}
+            type="button"
             initial={{ opacity: 0, y: 52, scale: 0.93 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -234,7 +272,9 @@ export function ProjectsGridClient() {
               damping: 16,
             }}
             onClick={() => setSelectedProject(project)}
-            className="group h-full rounded-xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:-translate-y-1 flex flex-col cursor-pointer"
+            className="group h-full rounded-xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:-translate-y-1 flex flex-col cursor-pointer text-left focus-interactive"
+            aria-haspopup="dialog"
+            aria-label={`${project.title}. ${project.description}. Open project details.`}
           >
             <div className={`relative h-32 bg-gradient-to-br ${project.color} flex items-center justify-center rounded-t-xl`}>
               <motion.div
@@ -299,7 +339,7 @@ export function ProjectsGridClient() {
                 </ul>
               </div>
             </div>
-          </motion.article>
+          </motion.button>
         ))}
       </div>
 
@@ -323,6 +363,11 @@ export function ProjectsGridClient() {
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-detail-title"
+              aria-describedby="project-detail-summary"
               className="relative w-full max-w-3xl max-h-full bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
               {/* Modal Header/Hero */}
@@ -337,6 +382,7 @@ export function ProjectsGridClient() {
                 </motion.div>
                 
                 <button
+                  ref={closeButtonRef}
                   onClick={() => setSelectedProject(null)}
                   className="absolute top-4 right-4 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full transition-colors backdrop-blur-md"
                   aria-label="Close project details"
@@ -363,13 +409,16 @@ export function ProjectsGridClient() {
               <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 text-left">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100">
+                    <h3 id="project-detail-title" className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100">
                       {selectedProject.title}
                     </h3>
                     <p className="text-sm font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-3 py-1 rounded-lg">
                       {selectedProject.duration} | {selectedProject.category}
                     </p>
                   </div>
+                  <p id="project-detail-summary" className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {selectedProject.description}
+                  </p>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.tags.map((tag) => (
                       <span

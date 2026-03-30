@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
+import { SiteLogo } from '@/components/layout/site-logo'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 import { aboutSkills as skills, aboutTimeline as timeline, aboutCertifications as certifications } from '@/data/portfolio-info'
@@ -51,8 +52,13 @@ export default function AboutPage() {
 
             <div className="flex justify-center">
               <ScrollReveal className="relative" y={36}>
-                <div className="w-80 h-80 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl flex items-center justify-center text-white text-8xl font-bold shadow-2xl">
-                  H
+                <div className="relative flex h-80 w-80 items-center justify-center overflow-hidden rounded-[2rem] border border-white/30 bg-gradient-to-br from-primary-500 via-primary-600 to-secondary-500 shadow-2xl">
+                  <div className="absolute inset-6 rounded-[1.75rem] bg-white/12 backdrop-blur-sm" aria-hidden="true"></div>
+                  <div className="absolute -left-10 top-10 h-24 w-24 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
+                  <div className="absolute bottom-8 right-6 h-20 w-20 rounded-full bg-secondary-300/30 blur-2xl" aria-hidden="true"></div>
+                  <div className="relative flex h-40 w-40 items-center justify-center rounded-[2rem] bg-white/95 p-8 shadow-xl dark:bg-gray-950/90">
+                    <SiteLogo size={96} priority className="h-full w-full object-contain" />
+                  </div>
                 </div>
                 <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-white dark:bg-gray-800 rounded-xl flex items-center justify-center shadow-lg">
                   <span className="text-2xl">QA</span>

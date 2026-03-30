@@ -44,6 +44,12 @@ export function Footer() {
                   Projects
                 </Link>
                 <Link
+                  href="/services"
+                  className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-interactive rounded"
+                >
+                  Services
+                </Link>
+                <Link
                   href="/resume"
                   className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-interactive rounded"
                 >

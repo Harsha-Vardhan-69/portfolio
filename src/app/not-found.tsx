@@ -15,6 +15,11 @@ const recoveryLinks = [
     description: 'Review QA case studies, automation work, and release outcomes.',
   },
   {
+    href: '/services',
+    title: 'View Services',
+    description: 'See the kinds of QA support, automation work, and delivery help I offer.',
+  },
+  {
     href: '/resume',
     title: 'Open Resume',
     description: 'Jump straight to experience, skills, and downloadable resume files.',
@@ -85,11 +90,11 @@ export default function NotFound() {
                       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-200">
                         Available Now
                       </p>
-                      <p className="mt-2 text-sm text-slate-200">Home, About, Projects, Resume, Contact</p>
+                      <p className="mt-2 text-sm text-slate-200">Home, About, Projects, Services, Resume, Contact</p>
                     </div>
                   </div>
 
-                  <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                  <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {recoveryLinks.map((link) => (
                       <Link
                         key={link.href}

@@ -40,8 +40,19 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="sm" className="h-9 px-3" disabled>
-        <span className="text-xs">...</span>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-9 px-3 text-gray-500 dark:text-gray-400"
+        aria-label="Theme toggle loading"
+        title="Theme toggle loading"
+        disabled
+      >
+        <span className="mr-2" aria-hidden="true">
+          <SystemIcon />
+        </span>
+        <span className="hidden text-xs font-medium sm:inline">Theme</span>
+        <span className="sr-only">Theme toggle loading</span>
       </Button>
     )
   }

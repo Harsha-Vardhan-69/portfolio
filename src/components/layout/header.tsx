@@ -72,7 +72,7 @@ export function Header() {
               className="flex items-center space-x-3 group focus-interactive rounded-lg"
               aria-label="Harsha Vardhan Vallabhaneni - QA Engineer Portfolio, go to homepage"
             >
-              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl shadow-lg ring-1 ring-black/5 transition-all duration-300 group-hover:shadow-xl dark:ring-white/10">
+              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl shadow-lg transition-all duration-300 group-hover:shadow-xl">
                 <SiteLogo priority />
               </div>
               <div className="flex flex-col">

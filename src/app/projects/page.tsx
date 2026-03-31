@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
-import { SectionHeading } from '@/components/layout/section-heading'
-import { Button } from '@/components/ui/button'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { ProjectsGridClient } from '@/components/projects/projects-grid-client'
 
 export const metadata: Metadata = {
@@ -25,47 +24,44 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
+      <Section className="pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
-          <div className="text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 font-serif">
-              My Projects
-            </h1>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-              A showcase of QA work across automation, API, manual, performance, and security testing.
-            </p>
+          <div className="text-center space-y-10 max-w-4xl mx-auto">
+            <ScrollReveal y={24} scale={0.97} className="space-y-8">
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400">
+                Project Library
+              </p>
+              <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
+                Proof of quality across workflows
+              </h1>
+              <p className="text-xl leading-relaxed text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                A showcase of QA work across automation, API, manual, performance, and security testing.
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal y={20} scale={0.98} delay={0.08}>
+              <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-full bg-primary-600 px-10 py-4 text-lg font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow focus-interactive w-full sm:w-auto"
+                >
+                  Discuss a project
+                </Link>
+                <Link
+                  href="/resume"
+                  className="inline-flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border-2 border-primary-600 px-10 py-4 text-lg font-bold text-primary-700 transition-all duration-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:scale-105 focus-interactive w-full sm:w-auto"
+                >
+                  View full resume
+                </Link>
+              </div>
+            </ScrollReveal>
           </div>
         </Container>
       </Section>
 
-      <Section className="pt-0 pb-12 md:pt-0 md:pb-14 lg:pt-0 lg:pb-16">
+      <Section className="py-20 md:py-32 bg-gray-50 dark:bg-gray-900/50">
         <Container>
           <ProjectsGridClient />
-        </Container>
-      </Section>
-
-      <Section className="py-16 bg-gray-50 dark:bg-gray-900/50">
-        <Container>
-          <div className="text-center space-y-6">
-            <SectionHeading
-              title="Interested in My Work?"
-              description="Let's discuss how these QA practices can be applied to your product."
-              titleClassName="text-3xl md:text-4xl mb-0"
-              descriptionClassName="text-lg"
-            />
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact">
-                <Button size="lg" className="px-8">
-                  Get In Touch
-                </Button>
-              </Link>
-              <Link href="/resume">
-                <Button variant="outline" size="lg" className="px-8">
-                  View Resume
-                </Button>
-              </Link>
-            </div>
-          </div>
         </Container>
       </Section>
     </main>

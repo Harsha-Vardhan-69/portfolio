@@ -85,7 +85,7 @@ export function ContactFormSection() {
 
   return (
     <>
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg border border-gray-200 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-soft">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Send a Message</h2>
         {status?.type === 'error' && (
           <div

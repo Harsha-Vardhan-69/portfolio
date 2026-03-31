@@ -4,6 +4,7 @@ import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ContactFormSection } from '@/components/contact/contact-form-section'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
+import { FAQAccordion } from '@/components/ui/faq-accordion'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -76,20 +77,23 @@ const faqs = [
 export default function ContactPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
+      <Section className="pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
-          <div className="text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 font-serif">
-              Get in Touch
+          <div className="text-center space-y-10 max-w-4xl mx-auto">
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400">
+              Get In Touch
+            </p>
+            <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
+              Let&apos;s build better software
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-              Let&apos;s discuss how testing strategy and automation can improve your product quality.
+            <p className="max-w-2xl text-xl leading-relaxed text-gray-600 dark:text-gray-400">
+              Whether you need automation framework design, API validation, or end-to-end QA support, I am here to help teams ship with confidence.
             </p>
           </div>
         </Container>
       </Section>
 
-      <Section className="py-12">
+      <Section className="py-20 md:py-32">
         <Container>
           <SectionHeading
             title="Ways to Connect"
@@ -98,13 +102,38 @@ export default function ContactPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             {contactMethods.map((method, index) => (
               <ScrollReveal key={method.title} delay={index * 0.07} y={34} scale={0.93}>
                 <a
                   href={method.action}
                   target={method.action.startsWith('http') ? '_blank' : undefined}
                   rel={method.action.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="rounded-xl bg-white dark:bg-gray-800 p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow block"
+                  className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft hover:shadow-medium hover:scale-[1.02] transition-all duration-300 block"
                 >
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{method.title}</h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium mt-2 text-sm">{method.value}</p>
@@ -150,7 +179,7 @@ export default function ContactPage() {
         </Container>
       </Section>
 
-      <Section className="py-16">
+      <Section className="py-20 md:py-32">
         <Container>
           <SectionHeading
             title="Frequently Asked Questions"
@@ -158,18 +187,10 @@ export default function ContactPage() {
             className="mb-12"
           />
 
-          <div className="max-w-3xl mx-auto space-y-6">
-            {faqs.map((faq, index) => (
-              <ScrollReveal key={faq.question} delay={index * 0.06} y={28} scale={0.94}>
-                <article className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">{faq.question}</h3>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{faq.answer}</p>
-                </article>
-              </ScrollReveal>
-            ))}
-          </div>
+          <FAQAccordion faqs={faqs} />
         </Container>
       </Section>
+
     </main>
   )
 }

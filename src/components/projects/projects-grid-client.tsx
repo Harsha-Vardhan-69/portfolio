@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
+import { projectsData } from '@/data/portfolio-info'
 
 const IconChip = () => (
   <svg className="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -32,144 +33,14 @@ const IconShield = () => (
   </svg>
 )
 
-type Project = {
-  id: number
-  title: string
-  description: string
-  category: string
-  tags: string[]
-  icon: React.ReactNode
-  color: string
-  status: string
-  duration: string
-  highlights: string[]
-  architecture?: string
-  testingScope?: string[]
-  impact?: string[]
+const iconMap: Record<string, React.ReactNode> = {
+  Shield: <IconShield />,
+  Cloud: <IconCloud />,
+  Chip: <IconChip />,
+  Mobile: <IconMobile />,
 }
 
-const projects: Project[] = [
-  {
-    id: 1,
-    title: 'MFA Implementation Testing',
-    description:
-      'Led QA activities for the Identity Access Management rollout across Hanover agent login systems, strengthening authentication security.',
-    category: 'Automation',
-    tags: ['Selenium', 'Java', 'TestNG', 'MFA', 'OTP Automation'],
-    icon: <IconShield />,
-    color: 'from-blue-500 to-blue-600',
-    status: 'Completed',
-    duration: '6 months',
-    highlights: [
-      'Led QA as sole tester for MFA rollout',
-      'Designed and executed 500+ test cases',
-      'Automated OTP retrieval using Power Automate',
-      'Reduced regression time by ~70%',
-    ],
-    architecture: 'username + password → MFA challenge → OTP verification → access granted. Implemented email-based OTP and TOTP (authenticator apps).',
-    testingScope: [
-      'Login success flow & MFA challenge generation',
-      'OTP verification & session establishment',
-      'Negative testing: invalid/expired OTP, failed attempts',
-      'Session timeout behavior validation',
-    ],
-    impact: [
-      'Identified 100+ defects before production release',
-      'Reduced regression execution time by ~70%',
-      'Handled all client communication as the sole QA tester',
-    ],
-  },
-  {
-    id: 2,
-    title: 'Insurance API Integration',
-    description:
-      'SOAP API testing for insurance quotability integrations, validating data mapping between vendor systems and internal APIs.',
-    category: 'API',
-    tags: ['SOAP UI', 'XML', 'SQL', 'API Testing'],
-    icon: <IconCloud />,
-    color: 'from-green-500 to-green-600',
-    status: 'Completed',
-    duration: '4 months',
-    highlights: [
-      'Validated XML request/response payloads',
-      'Developed regression suites in SOAP UI',
-      'Backend database validation using SQL',
-      'Supported 6-8 production releases',
-    ],
-    architecture: 'Vendor UI → Vendor Request → Hanover Internal API → Quote Response → Vendor UI display.',
-    testingScope: [
-      'Request/Response XML structure & payload correctness',
-      'Vendor data mapping & error handling scenarios',
-      'Database verification for quote numbers and premiums',
-      'Bi-monthly production release regression testing',
-    ],
-    impact: [
-      'Supported 6-8 production releases successfully',
-      'Identified 5-10 API defects per release',
-      'Built maintained SOAP UI regression suites',
-    ],
-  },
-  {
-    id: 3,
-    title: 'Lynx App Modernization',
-    description:
-      'Functional testing of a full enterprise application rewrite from legacy VBScript to a modern Java-based platform.',
-    category: 'Automation',
-    tags: ['Selenium', 'Java', 'TestNG', 'POM', 'Migration'],
-    icon: <IconChip />,
-    color: 'from-purple-500 to-purple-600',
-    status: 'Completed',
-    duration: '8 months',
-    highlights: [
-      'Verified parity between legacy and modernized app',
-      'Designed 1000+ functional test cases',
-      'Developed POM-based Selenium framework',
-      'Identified 300+ defects during testing',
-    ],
-    architecture: 'Migration of legacy VBScript enterprise system managing producer/agent codes and licensing to a modern Java architecture.',
-    testingScope: [
-      'Feature parity validation: Legacy behavior == New Java app',
-      '10+ complex UI screens for producer/agent management',
-      'Agent licensing management workflows',
-      'Repeatable regression testing via Selenium framework',
-    ],
-    impact: [
-      'Detected 300+ defects (250+ confirmed issues)',
-      'Ensured 100% accurate behavior after system rewrite',
-      'Delivered stable modernization validation prior to deployment',
-    ],
-  },
-  {
-    id: 4,
-    title: 'WCA Policy Center Testing',
-    description:
-      'Functional and integration testing for a new Workers Compensation (WCA) Line of Business within the policy management platform.',
-    category: 'Manual',
-    tags: ['HP ALM', 'Agile', 'Integration', 'Policy Management'],
-    icon: <IconMobile />,
-    color: 'from-orange-500 to-orange-600',
-    status: 'Completed',
-    duration: '12 months',
-    highlights: [
-      'Designed 5000+ test cases across 15+ sprints',
-      'Validated complex rating and premium logic',
-      'Coordinated activities within a 7-member QA team',
-      'Managed defects through HP ALM lifecycle',
-    ],
-    architecture: 'Enterprise web-based policy management portal supporting issuance, coverage, premiums, and transactions.',
-    testingScope: [
-      'Functional testing of new WCA features in integration',
-      'Policy lifecycle operations & integration between modules',
-      'Premium calculation logic & rating rules validation',
-      'Testing across 15+ Agile sprints',
-    ],
-    impact: [
-      '500+ defects identified during integration testing',
-      'Successful resolution of all defects prior to UAT',
-      'Assisted with sprint testing leadership',
-    ],
-  },
-]
+type Project = (typeof projectsData)[0]
 
 export function ProjectsGridClient() {
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -179,7 +50,7 @@ export function ProjectsGridClient() {
   const lastFocusedElementRef = useRef<HTMLElement | null>(null)
 
   const categories = useMemo(
-    () => ['All', ...Array.from(new Set(projects.map((project) => project.category)))],
+    () => ['All', ...Array.from(new Set(projectsData.map((project) => project.category)))],
     []
   )
 
@@ -234,8 +105,8 @@ export function ProjectsGridClient() {
   }, [selectedProject])
 
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All') return projects
-    return projects.filter((project) => project.category === selectedCategory)
+    if (selectedCategory === 'All') return projectsData
+    return projectsData.filter((project) => project.category === selectedCategory)
   }, [selectedCategory])
 
   return (
@@ -256,7 +127,7 @@ export function ProjectsGridClient() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {filteredProjects.map((project, index) => (
           <motion.button
             key={project.id}
@@ -272,25 +143,25 @@ export function ProjectsGridClient() {
               damping: 16,
             }}
             onClick={() => setSelectedProject(project)}
-            className="group h-full rounded-xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:-translate-y-1 flex flex-col cursor-pointer text-left focus-interactive"
+            className="group h-full rounded-2xl bg-white dark:bg-gray-900 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col cursor-pointer text-left focus-interactive"
             aria-haspopup="dialog"
             aria-label={`${project.title}. ${project.description}. Open project details.`}
           >
-            <div className={`relative h-32 bg-gradient-to-br ${project.color} flex items-center justify-center rounded-t-xl`}>
+            <div className={`relative h-36 bg-gradient-to-br ${project.color} flex items-center justify-center rounded-t-[calc(1rem-1px)]`}>
               <motion.div
                 initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -10 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
                 viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.5, delay: 0.1 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
-                className="text-6xl opacity-80"
+                className="text-6xl opacity-90"
               >
-                {project.icon}
+                {iconMap[project.icon]}
               </motion.div>
               <div className="absolute top-4 right-4 z-10">
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-medium ${
+                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                     project.status === 'Completed'
-                      ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+                      ? 'bg-white/20 text-white backdrop-blur-md'
                       : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
                   }`}
                 >
@@ -300,43 +171,34 @@ export function ProjectsGridClient() {
             </div>
 
             <div className="p-6 space-y-4 flex-1 flex flex-col">
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">{project.title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                  {project.duration} | {project.category}
+              <div className="space-y-1">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
+                  {project.category}
+                </p>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{project.title}</h3>
+                <p className="text-xs font-semibold text-gray-400 dark:text-gray-500">
+                  {project.duration}
                 </p>
               </div>
 
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3 flex-1">
                 {project.description}
               </p>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 pt-2">
                 {project.tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs rounded-md"
+                    className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-wider rounded shadow-sm"
                   >
                     {tag}
                   </span>
                 ))}
                 {project.tags.length > 3 && (
-                  <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs rounded-md">
+                  <span className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-wider rounded shadow-sm">
                     +{project.tags.length - 3}
                   </span>
                 )}
-              </div>
-
-              <div className="space-y-2 pt-2 border-t border-gray-200 dark:border-gray-700 mt-auto">
-                <h4 className="font-semibold text-gray-900 dark:text-gray-100 text-sm">Key Highlights</h4>
-                <ul className="space-y-1">
-                  {project.highlights.slice(0, 2).map((highlight) => (
-                    <li key={highlight} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-400">
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" aria-hidden="true"></span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </motion.button>
@@ -378,7 +240,7 @@ export function ProjectsGridClient() {
                   transition={{ delay: 0.2, type: 'spring' }}
                   className="text-8xl md:text-9xl text-white opacity-90"
                 >
-                  {selectedProject.icon}
+                  {iconMap[selectedProject.icon]}
                 </motion.div>
                 
                 <button
@@ -412,7 +274,7 @@ export function ProjectsGridClient() {
                     <h3 id="project-detail-title" className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100">
                       {selectedProject.title}
                     </h3>
-                    <p className="text-sm font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-3 py-1 rounded-lg">
+                    <p className="text-sm font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-3 py-1 rounded-lg shadow-sm">
                       {selectedProject.duration} | {selectedProject.category}
                     </p>
                   </div>
@@ -423,7 +285,7 @@ export function ProjectsGridClient() {
                     {selectedProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-medium rounded-full border border-gray-200 dark:border-gray-700"
+                        className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-medium rounded-full shadow-sm"
                       >
                         {tag}
                       </span>
@@ -478,7 +340,7 @@ export function ProjectsGridClient() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 + (idx * 0.1) }}
                         key={highlight}
-                        className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700/50"
+                        className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50 shadow-sm"
                       >
                         <span className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-600 dark:text-green-400">
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -501,7 +363,7 @@ export function ProjectsGridClient() {
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {selectedProject.impact.map((item, idx) => (
-                        <div key={idx} className="p-4 rounded-xl bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800/50">
+                        <div key={idx} className="p-4 rounded-xl bg-primary-50 dark:bg-primary-900/20 shadow-sm">
                           <p className="text-primary-700 dark:text-primary-300 text-sm font-medium leading-tight">
                             {item}
                           </p>

@@ -33,20 +33,20 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
+      <Section className="pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary-600 dark:text-primary-400">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div className="space-y-10">
+              <div className="space-y-6">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                   QA Snapshot
                 </p>
-                <h1 className="font-serif text-4xl font-bold text-gray-900 dark:text-gray-100 md:text-5xl">
-                  Quality engineering for release-critical enterprise systems
+                <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
+                  Quality Engineer 
                 </h1>
               </div>
 
-              <div className="space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+              <div className="space-y-6 text-lg leading-relaxed text-gray-600 dark:text-gray-400 max-w-2xl">
                 <p>
                   I am a QA Engineer with 2.5+ years of experience in the insurance domain at Cognizant, working across enterprise policy workflows, authentication systems, and integration-heavy releases.
                 </p>
@@ -58,27 +58,29 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-6">
                 {highlights.map((item, index) => (
                   <ScrollReveal key={item.label} delay={index * 0.05} y={26} scale={0.96}>
-                    <article className="rounded-2xl border border-gray-200 bg-white p-5 shadow-soft dark:border-gray-800 dark:bg-gray-900">
-                      <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                      <p className="mt-2 text-sm font-medium leading-relaxed text-gray-600 dark:text-gray-400">{item.label}</p>
+                    <article className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft hover:shadow-medium hover:scale-[1.02] transition-all duration-300 flex flex-col justify-center min-h-[140px]">
+                      <p className="text-4xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
+                      <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 leading-relaxed">
+                        {item.label}
+                      </p>
                     </article>
                   </ScrollReveal>
                 ))}
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex flex-col gap-4 sm:flex-row pt-4">
                 <Link
                   href="/projects"
-                  className="inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700 focus-interactive"
+                  className="inline-flex items-center justify-center rounded-full bg-primary-600 px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow focus-interactive"
                 >
                   View case studies
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full border border-primary-200 bg-primary-50 px-6 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50 focus-interactive"
+                  className="inline-flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border-2 border-primary-600 px-8 py-4 text-sm font-bold text-primary-700 transition-all duration-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:scale-105 focus-interactive"
                 >
                   Contact me
                 </Link>
@@ -87,64 +89,66 @@ export default function AboutPage() {
 
             <div className="flex justify-center lg:justify-end">
               <ScrollReveal className="w-full max-w-2xl" y={36}>
-                <div className="overflow-hidden rounded-[2rem] border border-white/30 bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 p-6 text-white shadow-2xl">
+                <div className="overflow-hidden rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-                    <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-6 backdrop-blur-sm">
+                    <div className="rounded-2xl bg-gray-50 dark:bg-gray-800/40 p-6">
                       <div className="flex items-center justify-between gap-4">
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-200">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                             Current Role
                           </p>
-                          <p className="mt-3 text-xl font-bold">Programmer Analyst</p>
+                          <p className="mt-3 text-xl font-bold text-gray-900 dark:text-gray-100">Programmer Analyst</p>
                         </div>
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/95 p-3 shadow-lg">
-                          <SiteLogo size={44} priority className="h-full w-full object-contain" />
+                        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white dark:bg-gray-900 p-2 shadow-sm">
+                          <SiteLogo size={36} priority className="h-full w-full object-contain" />
                         </div>
                       </div>
 
-                      <div className="mt-6 space-y-4 text-sm text-slate-300">
+                      <div className="mt-6 space-y-4 text-sm">
                         <div>
-                          <p className="font-semibold text-white">Cognizant Technology Solutions</p>
-                          <p className="mt-1">Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.</p>
+                          <p className="font-bold text-gray-900 dark:text-gray-100">Cognizant Technology Solutions</p>
+                          <p className="mt-1 text-gray-600 dark:text-gray-400 leading-relaxed">Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.</p>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-black/10 p-4">
-                          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
+                        <div className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                             Delivery Focus
                           </p>
-                          <p className="mt-2 leading-relaxed">
+                          <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
                             Enterprise insurance platforms with a mix of UI, API, and backend validation across agile release cycles.
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="space-y-5 rounded-[1.75rem] border border-white/10 bg-white/8 p-6 backdrop-blur-sm">
+                    <div className="space-y-5 rounded-2xl bg-gray-50 dark:bg-gray-800/40 p-6">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-200">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                           Core Strengths
                         </p>
-                        <h2 className="mt-3 text-2xl font-bold">What I bring to QA teams</h2>
+                        <h2 className="mt-3 text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">What I bring to QA teams</h2>
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">
-                        {highlights.map((item) => (
-                          <div key={item.label} className="rounded-2xl border border-white/10 bg-black/10 p-4">
-                            <p className="text-2xl font-bold text-white">{item.value}</p>
-                            <p className="mt-2 text-xs leading-relaxed text-slate-300">{item.label}</p>
+                        {highlights.slice(0, 4).map((item) => (
+                          <div key={item.label} className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
+                            <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
+                            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider break-words text-gray-400 dark:text-gray-500 leading-tight">
+                              {item.label}
+                            </p>
                           </div>
                         ))}
                       </div>
 
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                           Focus Areas
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {focusAreas.map((item) => (
                             <span
                               key={item}
-                              className="rounded-full border border-white/12 bg-white/10 px-3 py-1 text-xs font-medium text-white/90"
+                              className="rounded-lg bg-white dark:bg-gray-900 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 shadow-sm"
                             >
                               {item}
                             </span>
@@ -172,22 +176,22 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {skills.map((category, index) => (
               <ScrollReveal key={category.category} delay={index * 0.06} y={34} scale={0.92}>
-                <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
-                  <h3 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+                <div className="rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
+                  <h3 className="mb-6 text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">
                     {category.category}
                   </h3>
                   <div className="space-y-4">
                     {category.items.map((skill) => (
                       <div key={skill.name}>
                         <div className="mb-2 flex justify-between">
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                          <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                             {skill.name}
                           </span>
-                          <span className="text-sm text-gray-500 dark:text-gray-400">{skill.level}%</span>
+                          <span className="text-xs font-bold text-gray-400 dark:text-gray-500">{skill.level}%</span>
                         </div>
-                        <div className="h-2 w-full rounded-full bg-gray-200 dark:bg-gray-700">
+                        <div className="h-2 w-full rounded-full bg-gray-100 dark:bg-gray-800">
                           <div
-                            className="h-2 rounded-full bg-primary-600"
+                            className="h-2 rounded-full bg-primary-600 dark:bg-primary-500"
                             style={{ width: `${skill.level}%` }}
                             aria-hidden="true"
                           />
@@ -214,20 +218,20 @@ export default function AboutPage() {
           <div className="mx-auto max-w-4xl space-y-8">
             {timeline.map((item, index) => (
               <ScrollReveal key={item.year} delay={index * 0.08} y={36} scale={0.93}>
-                <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
-                  <div className="mb-3 flex items-center gap-3">
-                    <span className="rounded-full bg-primary-600 px-3 py-1 text-sm font-medium text-white">
+                <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft">
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="rounded-lg bg-primary-50 dark:bg-primary-900/30 px-3 py-1 text-xs font-bold text-primary-700 dark:text-primary-300">
                       {item.year}
                     </span>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{item.title}</h3>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{item.title}</h3>
                   </div>
-                  <p className="mb-3 font-medium text-primary-600 dark:text-primary-400">{item.company}</p>
-                  <p className="mb-4 text-gray-600 dark:text-gray-400">{item.description}</p>
-                  <ul className="space-y-2">
+                  <p className="mb-4 text-primary-600 dark:text-primary-400 font-bold uppercase tracking-wider text-xs">{item.company}</p>
+                  <p className="mb-6 text-gray-600 dark:text-gray-400 leading-relaxed">{item.description}</p>
+                  <ul className="space-y-3">
                     {item.achievements.map((achievement) => (
-                      <li key={achievement} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
+                      <li key={achievement} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-400">
                         <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-green-500" aria-hidden="true"></span>
-                        {achievement}
+                        <span className="leading-relaxed">{achievement}</span>
                       </li>
                     ))}
                   </ul>
@@ -250,13 +254,13 @@ export default function AboutPage() {
           <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
             {certifications.map((cert, index) => (
               <ScrollReveal key={cert} delay={index * 0.06} y={28} scale={0.94}>
-                <div className="flex items-center gap-4 rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800">
+                <div className="flex items-center gap-4 rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <ScrollReveal delay={0.04}>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary-100 dark:bg-primary-900">
-                      <span className="text-lg font-semibold">QA</span>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">
+                      <span className="text-xs font-bold uppercase tracking-wider">QA</span>
                     </div>
                   </ScrollReveal>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">{cert}</span>
+                  <span className="font-bold text-gray-900 dark:text-gray-100 leading-tight">{cert}</span>
                 </div>
               </ScrollReveal>
             ))}

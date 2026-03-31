@@ -121,7 +121,7 @@ export function ResumeActions() {
               animate={{ opacity: 1, y: 5, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
               transition={{ duration: 0.15 }}
-              className="absolute z-50 mt-2 w-full sm:w-48 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+              className="absolute z-50 mt-2 w-full sm:w-48 bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden"
             >
               <div className="py-1" role="menu" aria-orientation="vertical">
                 <a

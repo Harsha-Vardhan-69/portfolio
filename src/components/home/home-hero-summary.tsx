@@ -11,7 +11,7 @@ export function HomeHeroSummary() {
       aria-describedby="hero-heading"
     >
       {visitorName ? `Welcome back, ${visitorName}! ` : ''}
-      I specialize in delivering high-quality software through robust automation frameworks, API testing, and comprehensive QA strategies for enterprise insurance platforms.
+      I specialize in delivering high-quality software through robust automation frameworks, API testing, and comprehensive QA strategies for automation-heavy, API-rich enterprise applications.
     </p>
   )
 }

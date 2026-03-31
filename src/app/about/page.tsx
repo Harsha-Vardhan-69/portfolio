@@ -87,64 +87,64 @@ export default function AboutPage() {
 
             <div className="flex justify-center lg:justify-end">
               <ScrollReveal className="w-full max-w-2xl" y={36}>
-                <div className="overflow-hidden rounded-[2rem] border border-white/30 bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 p-6 text-white shadow-2xl">
+                <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-                    <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-6 backdrop-blur-sm">
+                    <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/40 p-6">
                       <div className="flex items-center justify-between gap-4">
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-200">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                             Current Role
                           </p>
-                          <p className="mt-3 text-xl font-bold">Programmer Analyst</p>
+                          <p className="mt-3 text-xl font-bold text-gray-900 dark:text-gray-100">Programmer Analyst</p>
                         </div>
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/95 p-3 shadow-lg">
-                          <SiteLogo size={44} priority className="h-full w-full object-contain" />
+                        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white dark:bg-gray-900 p-2 shadow-sm border border-gray-100 dark:border-gray-800">
+                          <SiteLogo size={36} priority className="h-full w-full object-contain" />
                         </div>
                       </div>
 
-                      <div className="mt-6 space-y-4 text-sm text-slate-300">
+                      <div className="mt-6 space-y-4 text-sm">
                         <div>
-                          <p className="font-semibold text-white">Cognizant Technology Solutions</p>
-                          <p className="mt-1">Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.</p>
+                          <p className="font-bold text-gray-900 dark:text-gray-100">Cognizant Technology Solutions</p>
+                          <p className="mt-1 text-gray-600 dark:text-gray-400 leading-relaxed">Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.</p>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-black/10 p-4">
-                          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
+                        <div className="rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">
                             Delivery Focus
                           </p>
-                          <p className="mt-2 leading-relaxed">
+                          <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
                             Enterprise insurance platforms with a mix of UI, API, and backend validation across agile release cycles.
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="space-y-5 rounded-[1.75rem] border border-white/10 bg-white/8 p-6 backdrop-blur-sm">
+                    <div className="space-y-5 rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/40 p-6">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-200">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                           Core Strengths
                         </p>
-                        <h2 className="mt-3 text-2xl font-bold">What I bring to QA teams</h2>
+                        <h2 className="mt-3 text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">What I bring to QA teams</h2>
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">
-                        {highlights.map((item) => (
-                          <div key={item.label} className="rounded-2xl border border-white/10 bg-black/10 p-4">
-                            <p className="text-2xl font-bold text-white">{item.value}</p>
-                            <p className="mt-2 text-xs leading-relaxed text-slate-300">{item.label}</p>
+                        {highlights.slice(0, 4).map((item) => (
+                          <div key={item.label} className="rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+                            <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
+                            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 leading-tight">{item.label}</p>
                           </div>
                         ))}
                       </div>
 
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">
                           Focus Areas
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {focusAreas.map((item) => (
                             <span
                               key={item}
-                              className="rounded-full border border-white/12 bg-white/10 px-3 py-1 text-xs font-medium text-white/90"
+                              className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400"
                             >
                               {item}
                             </span>

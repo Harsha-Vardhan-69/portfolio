@@ -67,15 +67,15 @@ const navigationCards = [
 export default function Home() {
   return (
     <main className="min-h-screen" id="main-content" role="main">
-      <Section className="pb-16 relative overflow-hidden" aria-labelledby="hero-heading">
+      <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden" aria-labelledby="hero-heading">
         <Container>
-          <div className="text-center space-y-8">
-            <ScrollReveal y={24} scale={0.97} className="space-y-6">
+          <div className="text-center space-y-10">
+            <ScrollReveal y={24} scale={0.97} className="space-y-8">
               <h1
                 id="hero-heading"
-                className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-gray-100 font-serif"
+                className="text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 dark:text-gray-100 font-serif tracking-tight"
               >
-                QA & Automation
+                QE & Automation
                 <span className="block text-primary-600 dark:text-primary-400">Engineer</span>
               </h1>
 
@@ -84,20 +84,20 @@ export default function Home() {
 
             <ScrollReveal y={20} scale={0.98} delay={0.08}>
               <div
-                className="flex flex-col sm:flex-row gap-4 justify-center"
+                className="flex flex-col sm:flex-row gap-5 justify-center items-center"
                 role="group"
                 aria-label="Primary actions"
               >
                 <Link
                   href="/contact"
-                  className="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 focus-interactive"
+                  className="bg-primary-600 hover:bg-primary-700 text-white px-10 py-4 text-lg font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-glow hover:shadow-glow-lg focus-interactive w-full sm:w-auto"
                   aria-label="Contact Harsha for software testing services"
                 >
                   Get In Touch
                 </Link>
                 <Link
                   href="/resume"
-                  className="border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 focus-interactive"
+                  className="bg-white dark:bg-gray-900 border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-10 py-4 text-lg font-bold rounded-full transition-all duration-300 transform hover:scale-105 focus-interactive w-full sm:w-auto"
                   aria-label="View Harsha's resume"
                 >
                   View Resume
@@ -110,22 +110,22 @@ export default function Home() {
 
       <HomeProofSections />
 
-      <Section className="py-16" aria-labelledby="explore-heading">
+      <Section className="py-20 md:py-32" aria-labelledby="explore-heading">
         <Container>
-          <ScrollReveal y={30} scale={0.98} className="text-center mb-12">
+          <ScrollReveal y={30} scale={0.98} className="text-center mb-16">
             <h2
               id="explore-heading"
-              className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4"
+              className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6 font-serif"
             >
               Explore The Full Portfolio
             </h2>
-            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
               Go deeper into my background, projects, resume, and ways to get in touch.
             </p>
           </ScrollReveal>
 
           <nav
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
             role="navigation"
             aria-labelledby="explore-heading"
           >
@@ -136,7 +136,7 @@ export default function Home() {
                   className="block h-full focus-interactive rounded-2xl"
                   aria-label={`Navigate to ${card.title}: ${card.description}`}
                 >
-                  <div className="relative overflow-hidden rounded-2xl glass-effect p-8 shadow-soft hover:shadow-large transition-all duration-500 group-hover:bg-white/[0.02] h-full card-hover">
+                  <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft hover:shadow-medium transition-all duration-500 group-hover:-translate-y-2 h-full">
                     <div
                       className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${card.color} opacity-5 group-hover:opacity-10 rounded-bl-full transition-opacity duration-500`}
                       aria-hidden="true"
@@ -151,34 +151,55 @@ export default function Home() {
                       </div>
 
                       <div className="space-y-3">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-primary-600 group-hover:to-secondary-500 group-hover:bg-clip-text transition-all duration-300">
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight">
                           {card.title}
                         </h3>
-                        <p className="text-gray-600 dark:text-gray-400 leading-relaxed group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors duration-300">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed transition-colors duration-300">
                           {card.description}
                         </p>
                       </div>
                     </div>
 
                     <div
-                      className="absolute bottom-6 right-6 transform opacity-0 group-hover:opacity-100 transition-all duration-300"
+                      className="absolute bottom-6 right-6 transform translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300"
                       aria-hidden="true"
                     >
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 flex items-center justify-center shadow-lg">
+                      <div className="w-10 h-10 rounded-full bg-primary-600 flex items-center justify-center shadow-glow">
                         <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
                       </div>
-                    </div>
-
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
                     </div>
                   </div>
                 </Link>
               </ScrollReveal>
             ))}
           </nav>
+        </Container>
+      </Section>
+      <Section className="py-24 bg-gray-50 dark:bg-gray-900/50 text-center relative overflow-hidden" aria-labelledby="cta-heading">
+        <Container>
+          <ScrollReveal y={24} scale={0.97} className="relative z-10">
+            <h2
+              id="cta-heading"
+              className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6 font-serif"
+            >
+              Ready to improve your release confidence?
+            </h2>
+            <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+              Let&apos;s discuss how robust QA strategies and automation can accelerate your software delivery.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-full bg-primary-600 px-10 py-5 text-lg font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow hover:shadow-glow-lg focus-interactive"
+              aria-label="Get in touch to discuss QA services"
+            >
+              Get in touch
+              <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </Link>
+          </ScrollReveal>
         </Container>
       </Section>
     </main>

@@ -218,7 +218,7 @@ export default function AboutPage() {
               <ScrollReveal key={item.year} delay={index * 0.08} y={36} scale={0.93}>
                 <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft">
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="rounded-lg bg-primary-50 dark:bg-primary-900/30 px-3 py-1 text-xs font-bold text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800/50">
+                    <span className="rounded-lg bg-primary-50 dark:bg-primary-900/30 px-3 py-1 text-xs font-bold text-primary-700 dark:text-primary-300">
                       {item.year}
                     </span>
                     <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{item.title}</h3>
@@ -254,7 +254,7 @@ export default function AboutPage() {
               <ScrollReveal key={cert} delay={index * 0.06} y={28} scale={0.94}>
                 <div className="flex items-center gap-4 rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <ScrollReveal delay={0.04}>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800/50">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">
                       <span className="text-xs font-bold uppercase tracking-wider">QA</span>
                     </div>
                   </ScrollReveal>

@@ -16,7 +16,7 @@ export function Footer() {
           <div className="grid gap-8 md:grid-cols-3">
             <section className="space-y-4" aria-labelledby="footer-about">
               <div className="flex items-center space-x-2">
-                <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg shadow-sm ring-1 ring-black/5 dark:ring-white/10" aria-hidden="true">
+                <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg shadow-sm" aria-hidden="true">
                   <SiteLogo size={32} className="h-full w-full object-contain" />
                 </div>
                 <span className="font-semibold text-gray-900 dark:text-gray-100">Harsha Vardhan Vallabhaneni</span>

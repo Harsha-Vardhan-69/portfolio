@@ -151,7 +151,8 @@ export default function ResumePage() {
                   <ScrollReveal key={cert.name} delay={index * 0.06} y={24} scale={0.94}>
                     <div className="bg-white dark:bg-gray-900 rounded-2xl p-5 shadow-soft flex items-center gap-4">
                       <ScrollReveal delay={0.04} y={14} scale={0.9}>
-                        <div className="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center border border-primary-100 dark:border-primary-800/50">
+                        <div className="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center">
+
                           <span className="text-xs font-bold text-primary-700 dark:text-primary-300">QA</span>
                         </div>
                       </ScrollReveal>

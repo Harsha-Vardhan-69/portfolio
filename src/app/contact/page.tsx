@@ -104,7 +104,7 @@ export default function ContactPage() {
                   href={method.action}
                   target={method.action.startsWith('http') ? '_blank' : undefined}
                   rel={method.action.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="rounded-xl bg-white dark:bg-gray-800 p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow block"
+                  className="rounded-2xl bg-white dark:bg-gray-800 p-6 shadow-soft hover:shadow-lg transition-shadow block"
                 >
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{method.title}</h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium mt-2 text-sm">{method.value}</p>
@@ -161,7 +161,7 @@ export default function ContactPage() {
           <div className="max-w-3xl mx-auto space-y-6">
             {faqs.map((faq, index) => (
               <ScrollReveal key={faq.question} delay={index * 0.06} y={28} scale={0.94}>
-                <article className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+                <article className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-soft">
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">{faq.question}</h3>
                   <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{faq.answer}</p>
                 </article>

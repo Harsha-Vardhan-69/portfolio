@@ -49,7 +49,7 @@ export function HomeProofSections() {
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             {featuredCaseStudies.map((study, index) => (
               <ScrollReveal key={study.title} delay={index * 0.08} y={34} scale={0.94} className="h-full">
-                <article className="h-full rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft flex flex-col">
+                <article className="h-full rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft flex flex-col">
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex rounded-full bg-primary-50 dark:bg-primary-900/30 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-primary-700 dark:text-primary-300">
                       {study.eyebrow}
@@ -60,7 +60,7 @@ export function HomeProofSections() {
                   <h3 className="mt-6 text-2xl font-bold text-gray-900 dark:text-gray-100">{study.title}</h3>
                   <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400 flex-1">{study.summary}</p>
 
-                  <div className="mt-8 rounded-xl bg-gray-50 dark:bg-gray-800/50 p-5 border border-gray-100 dark:border-gray-700/50">
+                  <div className="mt-8 rounded-xl bg-gray-50 dark:bg-gray-800/50 p-5 shadow-sm">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">
                       Result
                     </p>
@@ -73,7 +73,7 @@ export function HomeProofSections() {
                     {study.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-md bg-gray-100 dark:bg-gray-800 px-2.5 py-1 text-[11px] font-semibold text-gray-600 dark:text-gray-400 border border-gray-200/50 dark:border-gray-700/50"
+                        className="rounded-md bg-gray-100 dark:bg-gray-800 px-2.5 py-1 text-[11px] font-semibold text-gray-600 dark:text-gray-400 shadow-sm"
                       >
                         {tool}
                       </span>
@@ -109,10 +109,10 @@ export function HomeProofSections() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {coreCapabilities.map((capability, index) => (
               <ScrollReveal key={capability.title} delay={index * 0.07} y={32} scale={0.95}>
-                <article className="rounded-[1.75rem] border border-white/70 bg-white p-7 shadow-soft dark:border-gray-800 dark:bg-gray-900">
+                <article className="rounded-2xl bg-white dark:bg-gray-900 p-7 shadow-soft">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                         Capability {index + 1}
                       </p>
                       <h3 className="mt-3 text-2xl font-bold text-gray-900 dark:text-gray-100">{capability.title}</h3>
@@ -128,7 +128,7 @@ export function HomeProofSections() {
                     {capability.stack.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                        className="rounded-full bg-gray-100 dark:bg-gray-800 px-3 py-1 text-xs font-medium text-gray-700 dark:text-gray-300"
                       >
                         {item}
                       </span>
@@ -144,12 +144,12 @@ export function HomeProofSections() {
       <Section className="pt-16 pb-20" aria-labelledby="availability-heading">
         <Container>
           <ScrollReveal y={34} scale={0.96}>
-            <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 px-6 py-10 text-white shadow-2xl md:px-10">
+            <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 px-6 py-10 text-white shadow-2xl md:px-10">
               <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_0.8fr] gap-10 items-center">
                 <div>
                   <p
                     id="availability-heading"
-                    className="text-sm font-semibold uppercase tracking-[0.22em] text-primary-200"
+                    className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary-200"
                   >
                     Open To Opportunities
                   </p>
@@ -172,8 +172,8 @@ export function HomeProofSections() {
                   </div>
                 </div>
 
-                <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-6 backdrop-blur-sm">
-                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-200">Best fit</p>
+                <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-200">Best fit</p>
                   <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-200">
                     <li>Teams modernizing legacy enterprise workflows</li>
                     <li>Products that need stronger release-readiness checks</li>

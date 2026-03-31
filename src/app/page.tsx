@@ -136,7 +136,7 @@ export default function Home() {
                   className="block h-full focus-interactive rounded-2xl"
                   aria-label={`Navigate to ${card.title}: ${card.description}`}
                 >
-                  <div className="relative overflow-hidden rounded-2xl glass-effect p-8 shadow-soft hover:shadow-large transition-all duration-500 border border-white/20 dark:border-gray-700/30 group-hover:border-primary-300/50 dark:group-hover:border-primary-500/50 h-full card-hover">
+                  <div className="relative overflow-hidden rounded-2xl glass-effect p-8 shadow-soft hover:shadow-large transition-all duration-500 group-hover:bg-white/[0.02] h-full card-hover">
                     <div
                       className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${card.color} opacity-5 group-hover:opacity-10 rounded-bl-full transition-opacity duration-500`}
                       aria-hidden="true"

@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useEffect, useRef } from 'react'
+import { useActionState, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { usePersonalization } from '@/contexts/personalization-context'
 import { Button } from '@/components/ui/button'
@@ -21,6 +21,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
   const { visitorName } = usePersonalization()
   const [state, formAction, isPending] = useActionState(sendContactMessage, initialState)
   const formRef = useRef<HTMLFormElement>(null)
+  const [messageLength, setMessageLength] = useState(0)
 
   useEffect(() => {
     if (state.success) {
@@ -110,14 +111,21 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
 
       {/* Message Field */}
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Message *
-        </label>
+        <div className="flex justify-between items-end mb-2">
+          <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Message *
+          </label>
+          <span className={`text-xs font-mono font-medium ${messageLength > 450 ? 'text-amber-600 dark:text-amber-400' : 'text-gray-400 dark:text-gray-500'}`}>
+            {messageLength}/500
+          </span>
+        </div>
         <textarea
           id="message"
           name="message"
           required
+          maxLength={500}
           rows={6}
+          onChange={(e) => setMessageLength(e.target.value.length)}
           className={`w-full px-4 py-3 border rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 resize-vertical ${
             state.errors?.message 
               ? 'border-red-500 dark:border-red-400' 
@@ -156,8 +164,8 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           ) : (
             <div className="flex items-center gap-2">
               <span>Send Message</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              <svg className="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </div>
           )}

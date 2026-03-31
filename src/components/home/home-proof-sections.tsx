@@ -19,18 +19,18 @@ export function HomeProofSections() {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
             {impactMetrics.map((metric, index) => (
               <ScrollReveal key={metric.label} delay={index * 0.06} y={30} scale={0.94}>
                 <article
-                  className={`h-full rounded-3xl border ${metric.border} bg-gradient-to-br ${metric.surface} p-6 shadow-soft backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-lg`}
+                  className={`h-full rounded-2xl border ${metric.border} bg-white dark:bg-gray-900 p-6 shadow-soft transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex flex-col`}
                 >
                   <p className={`text-4xl md:text-5xl font-bold ${metric.accent}`}>{metric.value}</p>
-                  <p className="mt-4 text-sm font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-gray-400">
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">
                     Outcome
                   </p>
-                  <p className="mt-3 text-lg font-semibold text-gray-900 dark:text-gray-100">{metric.label}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{metric.context}</p>
+                  <p className="mt-3 text-lg font-bold text-gray-900 dark:text-gray-100 leading-tight">{metric.label}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400 flex-1">{metric.context}</p>
                 </article>
               </ScrollReveal>
             ))}
@@ -49,22 +49,22 @@ export function HomeProofSections() {
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             {featuredCaseStudies.map((study, index) => (
               <ScrollReveal key={study.title} delay={index * 0.08} y={34} scale={0.94} className="h-full">
-                <article className="h-full rounded-[2rem] border border-gray-200/80 bg-white p-7 shadow-soft dark:border-gray-800 dark:bg-gray-900">
+                <article className="h-full rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft flex flex-col">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
+                    <span className="inline-flex rounded-full bg-primary-50 dark:bg-primary-900/30 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-primary-700 dark:text-primary-300">
                       {study.eyebrow}
                     </span>
-                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Case Study</span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400">Case Study</span>
                   </div>
 
                   <h3 className="mt-6 text-2xl font-bold text-gray-900 dark:text-gray-100">{study.title}</h3>
-                  <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">{study.summary}</p>
+                  <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400 flex-1">{study.summary}</p>
 
-                  <div className="mt-6 rounded-2xl bg-gray-50 p-4 dark:bg-gray-800/70">
-                    <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">
+                  <div className="mt-8 rounded-xl bg-gray-50 dark:bg-gray-800/50 p-5 border border-gray-100 dark:border-gray-700/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">
                       Result
                     </p>
-                    <p className="mt-2 text-base font-medium leading-relaxed text-gray-900 dark:text-gray-100">
+                    <p className="mt-3 text-base font-semibold leading-relaxed text-gray-900 dark:text-gray-100">
                       {study.outcome}
                     </p>
                   </div>
@@ -73,7 +73,7 @@ export function HomeProofSections() {
                     {study.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-full border border-gray-200 px-3 py-1 text-xs font-medium text-gray-700 dark:border-gray-700 dark:text-gray-300"
+                        className="rounded-md bg-gray-100 dark:bg-gray-800 px-2.5 py-1 text-[11px] font-semibold text-gray-600 dark:text-gray-400 border border-gray-200/50 dark:border-gray-700/50"
                       >
                         {tool}
                       </span>

@@ -143,25 +143,25 @@ export function ProjectsGridClient() {
               damping: 16,
             }}
             onClick={() => setSelectedProject(project)}
-            className="group h-full rounded-xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:-translate-y-1 flex flex-col cursor-pointer text-left focus-interactive"
+            className="group h-full rounded-2xl bg-white dark:bg-gray-900 shadow-soft hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-800 hover:-translate-y-1 flex flex-col cursor-pointer text-left focus-interactive"
             aria-haspopup="dialog"
             aria-label={`${project.title}. ${project.description}. Open project details.`}
           >
-            <div className={`relative h-32 bg-gradient-to-br ${project.color} flex items-center justify-center rounded-t-xl`}>
+            <div className={`relative h-36 bg-gradient-to-br ${project.color} flex items-center justify-center rounded-t-[calc(1rem-1px)]`}>
               <motion.div
                 initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -10 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
                 viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.5, delay: 0.1 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
-                className="text-6xl opacity-80"
+                className="text-6xl opacity-90"
               >
                 {iconMap[project.icon]}
               </motion.div>
               <div className="absolute top-4 right-4 z-10">
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-medium ${
+                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                     project.status === 'Completed'
-                      ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+                      ? 'bg-white/20 text-white backdrop-blur-md border border-white/20'
                       : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
                   }`}
                 >
@@ -171,43 +171,34 @@ export function ProjectsGridClient() {
             </div>
 
             <div className="p-6 space-y-4 flex-1 flex flex-col">
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">{project.title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                  {project.duration} | {project.category}
+              <div className="space-y-1">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
+                  {project.category}
+                </p>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{project.title}</h3>
+                <p className="text-xs font-semibold text-gray-400 dark:text-gray-500">
+                  {project.duration}
                 </p>
               </div>
 
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3 flex-1">
                 {project.description}
               </p>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 pt-2">
                 {project.tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs rounded-md"
+                    className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-wider rounded border border-gray-100 dark:border-gray-700/50"
                   >
                     {tag}
                   </span>
                 ))}
                 {project.tags.length > 3 && (
-                  <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs rounded-md">
+                  <span className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-wider rounded border border-gray-100 dark:border-gray-700/50">
                     +{project.tags.length - 3}
                   </span>
                 )}
-              </div>
-
-              <div className="space-y-2 pt-2 border-t border-gray-200 dark:border-gray-700 mt-auto">
-                <h4 className="font-semibold text-gray-900 dark:text-gray-100 text-sm">Key Highlights</h4>
-                <ul className="space-y-1">
-                  {project.highlights.slice(0, 2).map((highlight) => (
-                    <li key={highlight} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-400">
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-500 flex-shrink-0" aria-hidden="true"></span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </motion.button>

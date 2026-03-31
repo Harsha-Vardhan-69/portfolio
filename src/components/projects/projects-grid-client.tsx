@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
+import { projectsData } from '@/data/portfolio-info'
 
 const IconChip = () => (
   <svg className="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -32,144 +33,14 @@ const IconShield = () => (
   </svg>
 )
 
-type Project = {
-  id: number
-  title: string
-  description: string
-  category: string
-  tags: string[]
-  icon: React.ReactNode
-  color: string
-  status: string
-  duration: string
-  highlights: string[]
-  architecture?: string
-  testingScope?: string[]
-  impact?: string[]
+const iconMap: Record<string, React.ReactNode> = {
+  Shield: <IconShield />,
+  Cloud: <IconCloud />,
+  Chip: <IconChip />,
+  Mobile: <IconMobile />,
 }
 
-const projects: Project[] = [
-  {
-    id: 1,
-    title: 'MFA Implementation Testing',
-    description:
-      'Led QA activities for the Identity Access Management rollout across Hanover agent login systems, strengthening authentication security.',
-    category: 'Automation',
-    tags: ['Selenium', 'Java', 'TestNG', 'MFA', 'OTP Automation'],
-    icon: <IconShield />,
-    color: 'from-blue-500 to-blue-600',
-    status: 'Completed',
-    duration: '6 months',
-    highlights: [
-      'Led QA as sole tester for MFA rollout',
-      'Designed and executed 500+ test cases',
-      'Automated OTP retrieval using Power Automate',
-      'Reduced regression time by ~70%',
-    ],
-    architecture: 'username + password → MFA challenge → OTP verification → access granted. Implemented email-based OTP and TOTP (authenticator apps).',
-    testingScope: [
-      'Login success flow & MFA challenge generation',
-      'OTP verification & session establishment',
-      'Negative testing: invalid/expired OTP, failed attempts',
-      'Session timeout behavior validation',
-    ],
-    impact: [
-      'Identified 100+ defects before production release',
-      'Reduced regression execution time by ~70%',
-      'Handled all client communication as the sole QA tester',
-    ],
-  },
-  {
-    id: 2,
-    title: 'Insurance API Integration',
-    description:
-      'SOAP API testing for insurance quotability integrations, validating data mapping between vendor systems and internal APIs.',
-    category: 'API',
-    tags: ['SOAP UI', 'XML', 'SQL', 'API Testing'],
-    icon: <IconCloud />,
-    color: 'from-green-500 to-green-600',
-    status: 'Completed',
-    duration: '4 months',
-    highlights: [
-      'Validated XML request/response payloads',
-      'Developed regression suites in SOAP UI',
-      'Backend database validation using SQL',
-      'Supported 6-8 production releases',
-    ],
-    architecture: 'Vendor UI → Vendor Request → Hanover Internal API → Quote Response → Vendor UI display.',
-    testingScope: [
-      'Request/Response XML structure & payload correctness',
-      'Vendor data mapping & error handling scenarios',
-      'Database verification for quote numbers and premiums',
-      'Bi-monthly production release regression testing',
-    ],
-    impact: [
-      'Supported 6-8 production releases successfully',
-      'Identified 5-10 API defects per release',
-      'Built maintained SOAP UI regression suites',
-    ],
-  },
-  {
-    id: 3,
-    title: 'Lynx App Modernization',
-    description:
-      'Functional testing of a full enterprise application rewrite from legacy VBScript to a modern Java-based platform.',
-    category: 'Automation',
-    tags: ['Selenium', 'Java', 'TestNG', 'POM', 'Migration'],
-    icon: <IconChip />,
-    color: 'from-purple-500 to-purple-600',
-    status: 'Completed',
-    duration: '8 months',
-    highlights: [
-      'Verified parity between legacy and modernized app',
-      'Designed 1000+ functional test cases',
-      'Developed POM-based Selenium framework',
-      'Identified 300+ defects during testing',
-    ],
-    architecture: 'Migration of legacy VBScript enterprise system managing producer/agent codes and licensing to a modern Java architecture.',
-    testingScope: [
-      'Feature parity validation: Legacy behavior == New Java app',
-      '10+ complex UI screens for producer/agent management',
-      'Agent licensing management workflows',
-      'Repeatable regression testing via Selenium framework',
-    ],
-    impact: [
-      'Detected 300+ defects (250+ confirmed issues)',
-      'Ensured 100% accurate behavior after system rewrite',
-      'Delivered stable modernization validation prior to deployment',
-    ],
-  },
-  {
-    id: 4,
-    title: 'WCA Policy Center Testing',
-    description:
-      'Functional and integration testing for a new Workers Compensation (WCA) Line of Business within the policy management platform.',
-    category: 'Manual',
-    tags: ['HP ALM', 'Agile', 'Integration', 'Policy Management'],
-    icon: <IconMobile />,
-    color: 'from-orange-500 to-orange-600',
-    status: 'Completed',
-    duration: '12 months',
-    highlights: [
-      'Designed 5000+ test cases across 15+ sprints',
-      'Validated complex rating and premium logic',
-      'Coordinated activities within a 7-member QA team',
-      'Managed defects through HP ALM lifecycle',
-    ],
-    architecture: 'Enterprise web-based policy management portal supporting issuance, coverage, premiums, and transactions.',
-    testingScope: [
-      'Functional testing of new WCA features in integration',
-      'Policy lifecycle operations & integration between modules',
-      'Premium calculation logic & rating rules validation',
-      'Testing across 15+ Agile sprints',
-    ],
-    impact: [
-      '500+ defects identified during integration testing',
-      'Successful resolution of all defects prior to UAT',
-      'Assisted with sprint testing leadership',
-    ],
-  },
-]
+type Project = (typeof projectsData)[0]
 
 export function ProjectsGridClient() {
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -179,7 +50,7 @@ export function ProjectsGridClient() {
   const lastFocusedElementRef = useRef<HTMLElement | null>(null)
 
   const categories = useMemo(
-    () => ['All', ...Array.from(new Set(projects.map((project) => project.category)))],
+    () => ['All', ...Array.from(new Set(projectsData.map((project) => project.category)))],
     []
   )
 
@@ -234,8 +105,8 @@ export function ProjectsGridClient() {
   }, [selectedProject])
 
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All') return projects
-    return projects.filter((project) => project.category === selectedCategory)
+    if (selectedCategory === 'All') return projectsData
+    return projectsData.filter((project) => project.category === selectedCategory)
   }, [selectedCategory])
 
   return (
@@ -284,7 +155,7 @@ export function ProjectsGridClient() {
                 transition={{ duration: 0.5, delay: 0.1 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
                 className="text-6xl opacity-80"
               >
-                {project.icon}
+                {iconMap[project.icon]}
               </motion.div>
               <div className="absolute top-4 right-4 z-10">
                 <span
@@ -378,7 +249,7 @@ export function ProjectsGridClient() {
                   transition={{ delay: 0.2, type: 'spring' }}
                   className="text-8xl md:text-9xl text-white opacity-90"
                 >
-                  {selectedProject.icon}
+                  {iconMap[selectedProject.icon]}
                 </motion.div>
                 
                 <button

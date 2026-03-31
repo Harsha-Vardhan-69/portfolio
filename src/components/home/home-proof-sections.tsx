@@ -3,95 +3,7 @@ import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
-
-const impactMetrics = [
-  {
-    value: '300+',
-    label: 'confirmed defects identified before release',
-    context: 'across enterprise modernization and workflow validation',
-    accent: 'text-emerald-600 dark:text-emerald-300',
-    surface: 'from-emerald-500/15 to-emerald-100/70 dark:from-emerald-500/15 dark:to-emerald-950/40',
-    border: 'border-emerald-200/80 dark:border-emerald-500/30',
-  },
-  {
-    value: '70%',
-    label: 'regression time reduced with Selenium automation',
-    context: 'through reusable regression coverage for repeatable releases',
-    accent: 'text-sky-600 dark:text-sky-300',
-    surface: 'from-sky-500/15 to-sky-100/70 dark:from-sky-500/15 dark:to-sky-950/40',
-    border: 'border-sky-200/80 dark:border-sky-500/30',
-  },
-  {
-    value: '6-8',
-    label: 'production releases supported on API integrations',
-    context: 'with SOAP validation, SQL checks, and regression readiness',
-    accent: 'text-amber-600 dark:text-amber-300',
-    surface: 'from-amber-500/15 to-amber-100/70 dark:from-amber-500/15 dark:to-amber-950/40',
-    border: 'border-amber-200/80 dark:border-amber-500/30',
-  },
-  {
-    value: '5000+',
-    label: 'test cases designed across sprint delivery',
-    context: 'covering premium logic, policy workflows, and integrations',
-    accent: 'text-rose-600 dark:text-rose-300',
-    surface: 'from-rose-500/15 to-rose-100/70 dark:from-rose-500/15 dark:to-rose-950/40',
-    border: 'border-rose-200/80 dark:border-rose-500/30',
-  },
-] as const
-
-const featuredCaseStudies = [
-  {
-    eyebrow: 'Authentication QA',
-    title: 'MFA rollout for Hanover agent login',
-    summary:
-      'Owned QA for a multi-factor authentication rollout spanning email OTP and authenticator-app flows across enterprise agent access.',
-    outcome: 'Found 100+ issues before release and shortened regression cycles by roughly 70%.',
-    tools: ['Selenium', 'Java', 'TestNG', 'Power Automate'],
-  },
-  {
-    eyebrow: 'API Validation',
-    title: 'Insurance quotability integration testing',
-    summary:
-      'Validated SOAP request and response mapping between vendor systems and internal Hanover APIs, backed by SQL verification.',
-    outcome: 'Supported 6-8 production releases with stable regression coverage and release-ready integrations.',
-    tools: ['SOAP UI', 'XML', 'SQL', 'API Testing'],
-  },
-  {
-    eyebrow: 'Enterprise Modernization',
-    title: 'Legacy-to-Java application rewrite',
-    summary:
-      'Tested a major enterprise rewrite for producer and agent workflows, ensuring parity between the legacy VBScript product and the new Java platform.',
-    outcome: 'Detected 300+ defects and protected behavior fidelity before deployment.',
-    tools: ['Selenium', 'POM', 'Regression Testing', 'Migration QA'],
-  },
-] as const
-
-const coreCapabilities = [
-  {
-    title: 'Automation That Cuts Cycle Time',
-    description:
-      'Selenium and Java frameworks built for repeatable regression, maintainable page objects, and faster validation on enterprise UI flows.',
-    stack: ['Selenium WebDriver', 'Java', 'TestNG', 'Maven'],
-  },
-  {
-    title: 'API and Data Validation',
-    description:
-      'Structured API coverage that checks payload mapping, backend correctness, and release risk across vendor and internal systems.',
-    stack: ['SOAP UI', 'XML', 'SQL', 'Backend Verification'],
-  },
-  {
-    title: 'Insurance Workflow QA',
-    description:
-      'Hands-on validation of policy lifecycle modules, premium logic, role-based access, and integration-heavy business workflows.',
-    stack: ['Functional Testing', 'Integration Testing', 'UAT', 'Smoke Testing'],
-  },
-  {
-    title: 'Release Readiness Communication',
-    description:
-      'Defect triage, stakeholder updates, and QA reporting that keeps sprint delivery aligned and decisions grounded in evidence.',
-    stack: ['HP ALM', 'Agile QA', 'Defect Lifecycle', 'Client Updates'],
-  },
-] as const
+import { impactMetrics, featuredCaseStudies, coreCapabilities } from '@/data/portfolio-info'
 
 export function HomeProofSections() {
   return (
@@ -111,7 +23,7 @@ export function HomeProofSections() {
             {impactMetrics.map((metric, index) => (
               <ScrollReveal key={metric.label} delay={index * 0.06} y={30} scale={0.94}>
                 <article
-                  className={`h-full rounded-3xl border ${metric.border} bg-gradient-to-br ${metric.surface} p-6 shadow-soft backdrop-blur-sm`}
+                  className={`h-full rounded-3xl border ${metric.border} bg-gradient-to-br ${metric.surface} p-6 shadow-soft backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-lg`}
                 >
                   <p className={`text-4xl md:text-5xl font-bold ${metric.accent}`}>{metric.value}</p>
                   <p className="mt-4 text-sm font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-gray-400">

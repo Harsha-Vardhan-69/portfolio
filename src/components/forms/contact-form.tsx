@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { usePersonalization } from '@/contexts/personalization-context'
 import { Button } from '@/components/ui/button'
+import { sendContactMessage, FormState } from '@/app/api/contact/actions'
 
 interface ContactFormProps {
   onSuccess?: () => void
@@ -11,132 +12,35 @@ interface ContactFormProps {
   className?: string
 }
 
-interface FormData {
-  name: string
-  email: string
-  company: string
-  role: string
-  message: string
-  honeypot: string // Anti-spam field
+const initialState: FormState = {
+  success: false,
+  message: '',
 }
 
 export function ContactForm({ onSuccess, onError, className = '' }: ContactFormProps) {
   const { visitorName } = usePersonalization()
-  const [formData, setFormData] = useState<FormData>({
-    name: visitorName || '',
-    email: '',
-    company: '',
-    role: '',
-    message: '',
-    honeypot: '',
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [errors, setErrors] = useState<Partial<FormData>>({})
+  const [state, formAction, isPending] = useActionState(sendContactMessage, initialState)
+  const formRef = useRef<HTMLFormElement>(null)
 
-  const validateForm = (): boolean => {
-    const newErrors: Partial<FormData> = {}
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required'
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address'
-    }
-
-    const messageLength = formData.message.trim().length
-    if (!messageLength) {
-      newErrors.message = 'Message is required'
-    } else if (messageLength < 10) {
-      newErrors.message = 'Message must be at least 10 characters long'
-    } else if (messageLength > 500) {
-      newErrors.message = 'Message must be under 500 characters'
-    }
-
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
-    
-    // Clear error when user starts typing
-    if (errors[name as keyof FormData]) {
-      setErrors(prev => ({ ...prev, [name]: undefined }))
-    }
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-
-    if (!validateForm()) {
-      return
-    }
-
-    setIsSubmitting(true)
-
-    try {
-      // Check honeypot field for spam
-      if (formData.honeypot) {
-        throw new Error('Spam detected')
-      }
-
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => null)
-        throw new Error(errorData?.error || `Server error: ${response.status}`)
-      }
-
-      // Success!
+  useEffect(() => {
+    if (state.success) {
       onSuccess?.()
-      
-      // Reset form
-      setFormData({
-        name: visitorName || '',
-        email: '',
-        company: '',
-        role: '',
-        message: '',
-        honeypot: '',
-      })
-    } catch (error) {
-      onError?.(error instanceof Error ? error.message : 'An unexpected error occurred')
-    } finally {
-      setIsSubmitting(false)
+      formRef.current?.reset()
+    } else if (state.message && !state.success) {
+      onError?.(state.message)
     }
-  }
+  }, [state, onSuccess, onError])
 
   return (
     <motion.form
+      ref={formRef}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      onSubmit={handleSubmit}
+      action={formAction}
       className={`space-y-6 ${className}`}
       noValidate
     >
-      {/* Honeypot field - hidden from users */}
-      <input
-        type="text"
-        name="honeypot"
-        value={formData.honeypot}
-        onChange={handleInputChange}
-        style={{ display: 'none' }}
-        tabIndex={-1}
-        autoComplete="off"
-        placeholder="Enter your full name"
-      />
-
       {/* Name Field */}
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -147,17 +51,16 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           name="name"
           type="text"
           required
-          value={formData.name}
-          onChange={handleInputChange}
+          defaultValue={visitorName || ''}
           className={`w-full px-4 py-3 border rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 ${
-            errors.name 
+            state.errors?.name 
               ? 'border-red-500 dark:border-red-400' 
               : 'border-gray-300 dark:border-gray-600'
           }`}
           placeholder="Enter your full name"
         />
-        {errors.name && (
-          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.name}</p>
+        {state.errors?.name && (
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{state.errors.name[0]}</p>
         )}
       </div>
 
@@ -171,51 +74,38 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           name="email"
           type="email"
           required
-          value={formData.email}
-          onChange={handleInputChange}
           className={`w-full px-4 py-3 border rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 ${
-            errors.email 
+            state.errors?.email 
               ? 'border-red-500 dark:border-red-400' 
               : 'border-gray-300 dark:border-gray-600'
           }`}
           placeholder="Enter your email address"
         />
-        {errors.email && (
-          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.email}</p>
+        {state.errors?.email && (
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{state.errors.email[0]}</p>
         )}
       </div>
 
-      {/* Company and Role Fields */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="company" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-            Company
-          </label>
-          <input
-            id="company"
-            name="company"
-            type="text"
-            value={formData.company}
-            onChange={handleInputChange}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
-            placeholder="Your company name"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="role" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-            Role
-          </label>
-          <input
-            id="role"
-            name="role"
-            type="text"
-            value={formData.role}
-            onChange={handleInputChange}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
-            placeholder="Your job title"
-          />
-        </div>
+      {/* Subject Field */}
+      <div>
+        <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          Subject *
+        </label>
+        <input
+          id="subject"
+          name="subject"
+          type="text"
+          required
+          className={`w-full px-4 py-3 border rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 ${
+            state.errors?.subject 
+              ? 'border-red-500 dark:border-red-400' 
+              : 'border-gray-300 dark:border-gray-600'
+          }`}
+          placeholder="What is this regarding?"
+        />
+        {state.errors?.subject && (
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{state.errors.subject[0]}</p>
+        )}
       </div>
 
       {/* Message Field */}
@@ -228,32 +118,33 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           name="message"
           required
           rows={6}
-          value={formData.message}
-          onChange={handleInputChange}
           className={`w-full px-4 py-3 border rounded-lg focus-field transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 resize-vertical ${
-            errors.message 
+            state.errors?.message 
               ? 'border-red-500 dark:border-red-400' 
               : 'border-gray-300 dark:border-gray-600'
           }`}
           placeholder="Tell me about your project, questions, or how I can help you..."
         />
-        {errors.message && (
-          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.message}</p>
+        {state.errors?.message && (
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{state.errors.message[0]}</p>
         )}
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          {formData.message.length}/500 characters
-        </p>
       </div>
+
+      {state.message && state.success && (
+        <p className="p-4 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg text-sm">
+          {state.message}
+        </p>
+      )}
 
       {/* Submit Button */}
       <div className="flex justify-end">
         <Button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isPending}
           className="px-8 py-3"
           size="lg"
         >
-          {isSubmitting ? (
+          {isPending ? (
             <div className="flex items-center gap-2">
               <motion.div
                 animate={{ rotate: 360 }}

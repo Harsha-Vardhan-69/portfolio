@@ -61,9 +61,11 @@ export default function AboutPage() {
               <div className="grid grid-cols-2 gap-4">
                 {highlights.map((item, index) => (
                   <ScrollReveal key={item.label} delay={index * 0.05} y={26} scale={0.96}>
-                    <article className="rounded-2xl border border-gray-200 bg-white p-5 shadow-soft dark:border-gray-800 dark:bg-gray-900">
+                    <article className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft flex flex-col justify-center min-h-[120px]">
                       <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                      <p className="mt-2 text-sm font-medium leading-relaxed text-gray-600 dark:text-gray-400">{item.label}</p>
+                      <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 leading-relaxed">
+                        {item.label}
+                      </p>
                     </article>
                   </ScrollReveal>
                 ))}
@@ -131,7 +133,7 @@ export default function AboutPage() {
                         {highlights.slice(0, 4).map((item) => (
                           <div key={item.label} className="rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
                             <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 leading-tight">{item.label}</p>
+                            <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400 dark:text-gray-500 leading-tight">{item.label}</p>
                           </div>
                         ))}
                       </div>
@@ -144,7 +146,7 @@ export default function AboutPage() {
                           {focusAreas.map((item) => (
                             <span
                               key={item}
-                              className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400"
+                              className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400"
                             >
                               {item}
                             </span>

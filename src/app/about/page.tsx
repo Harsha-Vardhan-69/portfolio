@@ -33,20 +33,20 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
+      <Section className="pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div className="space-y-10">
+              <div className="space-y-6">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                   QA Snapshot
                 </p>
-                <h1 className="font-serif text-4xl font-bold text-gray-900 dark:text-gray-100 md:text-5xl">
-                  Quality engineering for release-critical enterprise systems
+                <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
+                  Quality Engineer 
                 </h1>
               </div>
 
-              <div className="space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+              <div className="space-y-6 text-lg leading-relaxed text-gray-600 dark:text-gray-400 max-w-2xl">
                 <p>
                   I am a QA Engineer with 2.5+ years of experience in the insurance domain at Cognizant, working across enterprise policy workflows, authentication systems, and integration-heavy releases.
                 </p>
@@ -58,11 +58,11 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-6">
                 {highlights.map((item, index) => (
                   <ScrollReveal key={item.label} delay={index * 0.05} y={26} scale={0.96}>
-                    <article className="rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft flex flex-col justify-center min-h-[120px]">
-                      <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
+                    <article className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft hover:shadow-medium hover:scale-[1.02] transition-all duration-300 flex flex-col justify-center min-h-[140px]">
+                      <p className="text-4xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
                       <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 leading-relaxed">
                         {item.label}
                       </p>
@@ -71,16 +71,16 @@ export default function AboutPage() {
                 ))}
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex flex-col gap-4 sm:flex-row pt-4">
                 <Link
                   href="/projects"
-                  className="inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700 focus-interactive"
+                  className="inline-flex items-center justify-center rounded-full bg-primary-600 px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow focus-interactive"
                 >
                   View case studies
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full border border-primary-200 bg-primary-50 px-6 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50 focus-interactive"
+                  className="inline-flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border-2 border-primary-600 px-8 py-4 text-sm font-bold text-primary-700 transition-all duration-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:scale-105 focus-interactive"
                 >
                   Contact me
                 </Link>
@@ -133,7 +133,9 @@ export default function AboutPage() {
                         {highlights.slice(0, 4).map((item) => (
                           <div key={item.label} className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
                             <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                            <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 leading-tight">{item.label}</p>
+                            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider break-words text-gray-400 dark:text-gray-500 leading-tight">
+                              {item.label}
+                            </p>
                           </div>
                         ))}
                       </div>

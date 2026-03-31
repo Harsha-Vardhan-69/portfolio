@@ -141,15 +141,15 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             {serviceAreas.map((service, index) => (
               <ScrollReveal key={service.title} delay={index * 0.07} y={32} scale={0.95}>
-                <article className="rounded-[1.75rem] border border-gray-200 bg-white p-7 shadow-soft dark:border-gray-800 dark:bg-gray-900">
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{service.title}</h2>
-                  <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">{service.description}</p>
+                <article className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft flex flex-col">
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{service.title}</h2>
+                  <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400 flex-1">{service.description}</p>
 
-                  <div className="mt-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">
+                  <div className="mt-8">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                       Typical Deliverables
                     </p>
-                    <ul className="mt-4 space-y-3">
+                    <ul className="mt-4 space-y-4">
                       {service.deliverables.map((item) => (
                         <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                           <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-500" aria-hidden="true"></span>
@@ -169,12 +169,12 @@ export default function ServicesPage() {
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <ScrollReveal y={30} scale={0.95}>
-              <div className="rounded-[1.75rem] border border-gray-200 bg-white p-7 shadow-soft dark:border-gray-800 dark:bg-gray-900">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Best Fit</h2>
-                <p className="mt-3 text-gray-600 dark:text-gray-400">
+              <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">Best Fit</h2>
+                <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
                   The work is usually most effective when QA needs to influence delivery decisions, not just execute test scripts at the end.
                 </p>
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-8 space-y-4">
                   {engagementFits.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                       <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-green-500" aria-hidden="true"></span>
@@ -186,12 +186,12 @@ export default function ServicesPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.06} y={30} scale={0.95}>
-              <div className="rounded-[1.75rem] border border-gray-200 bg-white p-7 shadow-soft dark:border-gray-800 dark:bg-gray-900">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Engagement Models</h2>
-                <p className="mt-3 text-gray-600 dark:text-gray-400">
+              <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">Engagement Models</h2>
+                <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
                   I can contribute to defined release scopes, ongoing sprint support, or focused QA improvement work depending on the delivery problem.
                 </p>
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-8 space-y-4">
                   {engagementModel.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                       <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-amber-500" aria-hidden="true"></span>

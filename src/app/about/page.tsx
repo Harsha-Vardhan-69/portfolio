@@ -172,22 +172,22 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {skills.map((category, index) => (
               <ScrollReveal key={category.category} delay={index * 0.06} y={34} scale={0.92}>
-                <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
-                  <h3 className="mb-6 text-xl font-semibold text-gray-900 dark:text-gray-100">
+                <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft">
+                  <h3 className="mb-6 text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">
                     {category.category}
                   </h3>
                   <div className="space-y-4">
                     {category.items.map((skill) => (
                       <div key={skill.name}>
                         <div className="mb-2 flex justify-between">
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                          <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                             {skill.name}
                           </span>
-                          <span className="text-sm text-gray-500 dark:text-gray-400">{skill.level}%</span>
+                          <span className="text-xs font-bold text-gray-400 dark:text-gray-500">{skill.level}%</span>
                         </div>
-                        <div className="h-2 w-full rounded-full bg-gray-200 dark:bg-gray-700">
+                        <div className="h-2 w-full rounded-full bg-gray-100 dark:bg-gray-800">
                           <div
-                            className="h-2 rounded-full bg-primary-600"
+                            className="h-2 rounded-full bg-primary-600 dark:bg-primary-500"
                             style={{ width: `${skill.level}%` }}
                             aria-hidden="true"
                           />
@@ -214,20 +214,20 @@ export default function AboutPage() {
           <div className="mx-auto max-w-4xl space-y-8">
             {timeline.map((item, index) => (
               <ScrollReveal key={item.year} delay={index * 0.08} y={36} scale={0.93}>
-                <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
-                  <div className="mb-3 flex items-center gap-3">
-                    <span className="rounded-full bg-primary-600 px-3 py-1 text-sm font-medium text-white">
+                <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft">
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="rounded-lg bg-primary-50 dark:bg-primary-900/30 px-3 py-1 text-xs font-bold text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800/50">
                       {item.year}
                     </span>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{item.title}</h3>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{item.title}</h3>
                   </div>
-                  <p className="mb-3 font-medium text-primary-600 dark:text-primary-400">{item.company}</p>
-                  <p className="mb-4 text-gray-600 dark:text-gray-400">{item.description}</p>
-                  <ul className="space-y-2">
+                  <p className="mb-4 text-primary-600 dark:text-primary-400 font-bold uppercase tracking-wider text-xs">{item.company}</p>
+                  <p className="mb-6 text-gray-600 dark:text-gray-400 leading-relaxed">{item.description}</p>
+                  <ul className="space-y-3">
                     {item.achievements.map((achievement) => (
-                      <li key={achievement} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
+                      <li key={achievement} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-400">
                         <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-green-500" aria-hidden="true"></span>
-                        {achievement}
+                        <span className="leading-relaxed">{achievement}</span>
                       </li>
                     ))}
                   </ul>
@@ -250,13 +250,13 @@ export default function AboutPage() {
           <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
             {certifications.map((cert, index) => (
               <ScrollReveal key={cert} delay={index * 0.06} y={28} scale={0.94}>
-                <div className="flex items-center gap-4 rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800">
+                <div className="flex items-center gap-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <ScrollReveal delay={0.04}>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary-100 dark:bg-primary-900">
-                      <span className="text-lg font-semibold">QA</span>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800/50">
+                      <span className="text-xs font-bold uppercase tracking-wider">QA</span>
                     </div>
                   </ScrollReveal>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">{cert}</span>
+                  <span className="font-bold text-gray-900 dark:text-gray-100 leading-tight">{cert}</span>
                 </div>
               </ScrollReveal>
             ))}

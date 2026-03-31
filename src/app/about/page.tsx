@@ -38,7 +38,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div className="space-y-8">
               <div className="space-y-4">
-                <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary-600 dark:text-primary-400">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary-600 dark:text-primary-400">
                   QA Snapshot
                 </p>
                 <h1 className="font-serif text-4xl font-bold text-gray-900 dark:text-gray-100 md:text-5xl">
@@ -61,9 +61,9 @@ export default function AboutPage() {
               <div className="grid grid-cols-2 gap-4">
                 {highlights.map((item, index) => (
                   <ScrollReveal key={item.label} delay={index * 0.05} y={26} scale={0.96}>
-                    <article className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft flex flex-col justify-center min-h-[120px]">
+                    <article className="rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft flex flex-col justify-center min-h-[120px]">
                       <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                      <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 leading-relaxed">
+                      <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 leading-relaxed">
                         {item.label}
                       </p>
                     </article>
@@ -91,7 +91,7 @@ export default function AboutPage() {
               <ScrollReveal className="w-full max-w-2xl" y={36}>
                 <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-                    <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/40 p-6">
+                    <div className="rounded-2xl bg-gray-50 dark:bg-gray-800/40 p-6">
                       <div className="flex items-center justify-between gap-4">
                         <div>
                           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
@@ -99,7 +99,7 @@ export default function AboutPage() {
                           </p>
                           <p className="mt-3 text-xl font-bold text-gray-900 dark:text-gray-100">Programmer Analyst</p>
                         </div>
-                        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white dark:bg-gray-900 p-2 shadow-sm border border-gray-100 dark:border-gray-800">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white dark:bg-gray-900 p-2 shadow-sm">
                           <SiteLogo size={36} priority className="h-full w-full object-contain" />
                         </div>
                       </div>
@@ -110,7 +110,7 @@ export default function AboutPage() {
                           <p className="mt-1 text-gray-600 dark:text-gray-400 leading-relaxed">Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.</p>
                         </div>
 
-                        <div className="rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+                        <div className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
                           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">
                             Delivery Focus
                           </p>
@@ -121,7 +121,7 @@ export default function AboutPage() {
                       </div>
                     </div>
 
-                    <div className="space-y-5 rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/40 p-6">
+                    <div className="space-y-5 rounded-2xl bg-gray-50 dark:bg-gray-800/40 p-6">
                       <div>
                         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                           Core Strengths
@@ -131,7 +131,7 @@ export default function AboutPage() {
 
                       <div className="grid grid-cols-2 gap-3">
                         {highlights.slice(0, 4).map((item) => (
-                          <div key={item.label} className="rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+                          <div key={item.label} className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
                             <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
                             <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400 dark:text-gray-500 leading-tight">{item.label}</p>
                           </div>
@@ -146,7 +146,7 @@ export default function AboutPage() {
                           {focusAreas.map((item) => (
                             <span
                               key={item}
-                              className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400"
+                              className="rounded-lg bg-white dark:bg-gray-900 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 shadow-sm"
                             >
                               {item}
                             </span>

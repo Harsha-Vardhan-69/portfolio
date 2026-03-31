@@ -310,7 +310,7 @@ export const projectsData = [
     category: 'Automation',
     tags: ['Selenium', 'Java', 'TestNG', 'POM', 'Migration'],
     icon: 'Chip',
-    color: 'from-purple-500 to-purple-600',
+    color: 'from-accent-500 to-accent-600',
     status: 'Completed',
     duration: '8 months',
     highlights: [

@@ -75,7 +75,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${merriweather.variable} ${jetbrainsMono.variable} antialiased min-h-screen overflow-x-hidden`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange={false}
         >

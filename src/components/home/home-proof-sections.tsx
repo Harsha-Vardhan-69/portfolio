@@ -13,7 +13,7 @@ export function HomeProofSections() {
           <ScrollReveal y={26} scale={0.98} className="mb-8 text-center">
             <p
               id="impact-heading"
-              className="text-sm font-semibold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400"
+              className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400"
             >
               Evidence First
             </p>
@@ -23,10 +23,10 @@ export function HomeProofSections() {
             {impactMetrics.map((metric, index) => (
               <ScrollReveal key={metric.label} delay={index * 0.06} y={30} scale={0.94}>
                 <article
-                  className={`h-full rounded-2xl border ${metric.border} bg-white dark:bg-gray-900 p-6 shadow-soft transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex flex-col`}
+                  className={`h-full rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex flex-col`}
                 >
                   <p className={`text-4xl md:text-5xl font-bold ${metric.accent}`}>{metric.value}</p>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">
+                  <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">
                     Outcome
                   </p>
                   <p className="mt-3 text-lg font-bold text-gray-900 dark:text-gray-100 leading-tight">{metric.label}</p>

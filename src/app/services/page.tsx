@@ -85,7 +85,7 @@ export default function ServicesPage() {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div className="space-y-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                 How I Can Help
               </p>
               <h1 className="font-serif text-4xl font-bold text-gray-900 dark:text-gray-100 md:text-5xl">
@@ -111,7 +111,7 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="rounded-[2rem] border border-white/30 bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 p-6 text-white shadow-2xl">
+            <div className="rounded-[2rem] bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 p-6 text-white shadow-2xl">
               <div className="grid gap-4 sm:grid-cols-2">
                 {[
                   { value: 'Automation', label: 'for high-value regression paths' },
@@ -119,7 +119,7 @@ export default function ServicesPage() {
                   { value: 'Sprint Support', label: 'for testing, triage, and release updates' },
                   { value: 'Enterprise', label: 'workflow validation for complex systems' },
                 ].map((item) => (
-                  <div key={item.value} className="rounded-[1.5rem] border border-white/10 bg-white/10 p-5 backdrop-blur-sm">
+                  <div key={item.value} className="rounded-[1.5rem] bg-white/10 p-5 backdrop-blur-sm">
                     <p className="text-2xl font-bold">{item.value}</p>
                     <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.label}</p>
                   </div>
@@ -141,7 +141,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             {serviceAreas.map((service, index) => (
               <ScrollReveal key={service.title} delay={index * 0.07} y={32} scale={0.95}>
-                <article className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft flex flex-col">
+                <article className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft flex flex-col">
                   <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{service.title}</h2>
                   <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400 flex-1">{service.description}</p>
 
@@ -169,7 +169,7 @@ export default function ServicesPage() {
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <ScrollReveal y={30} scale={0.95}>
-              <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft">
+              <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">Best Fit</h2>
                 <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
                   The work is usually most effective when QA needs to influence delivery decisions, not just execute test scripts at the end.
@@ -186,7 +186,7 @@ export default function ServicesPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.06} y={30} scale={0.95}>
-              <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft">
+              <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">Engagement Models</h2>
                 <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
                   I can contribute to defined release scopes, ongoing sprint support, or focused QA improvement work depending on the delivery problem.
@@ -210,7 +210,7 @@ export default function ServicesPage() {
           <div className="rounded-[2rem] bg-gradient-to-br from-primary-600 via-primary-700 to-secondary-600 px-6 py-10 text-white shadow-2xl md:px-10">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary-100">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-100">
                   Next Step
                 </p>
                 <h2 className="mt-4 text-3xl font-bold leading-tight md:text-4xl">

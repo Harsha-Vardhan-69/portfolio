@@ -38,7 +38,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div className="space-y-8">
               <div className="space-y-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary-600 dark:text-primary-400">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                   QA Snapshot
                 </p>
                 <h1 className="font-serif text-4xl font-bold text-gray-900 dark:text-gray-100 md:text-5xl">
@@ -89,7 +89,7 @@ export default function AboutPage() {
 
             <div className="flex justify-center lg:justify-end">
               <ScrollReveal className="w-full max-w-2xl" y={36}>
-                <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft">
+                <div className="overflow-hidden rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
                     <div className="rounded-2xl bg-gray-50 dark:bg-gray-800/40 p-6">
                       <div className="flex items-center justify-between gap-4">
@@ -111,7 +111,7 @@ export default function AboutPage() {
                         </div>
 
                         <div className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                             Delivery Focus
                           </p>
                           <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -133,20 +133,20 @@ export default function AboutPage() {
                         {highlights.slice(0, 4).map((item) => (
                           <div key={item.label} className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
                             <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                            <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400 dark:text-gray-500 leading-tight">{item.label}</p>
+                            <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 leading-tight">{item.label}</p>
                           </div>
                         ))}
                       </div>
 
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                           Focus Areas
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {focusAreas.map((item) => (
                             <span
                               key={item}
-                              className="rounded-lg bg-white dark:bg-gray-900 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 shadow-sm"
+                              className="rounded-lg bg-white dark:bg-gray-900 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 shadow-sm"
                             >
                               {item}
                             </span>
@@ -174,7 +174,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {skills.map((category, index) => (
               <ScrollReveal key={category.category} delay={index * 0.06} y={34} scale={0.92}>
-                <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft">
+                <div className="rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <h3 className="mb-6 text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">
                     {category.category}
                   </h3>
@@ -216,7 +216,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-4xl space-y-8">
             {timeline.map((item, index) => (
               <ScrollReveal key={item.year} delay={index * 0.08} y={36} scale={0.93}>
-                <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-soft">
+                <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft">
                   <div className="mb-4 flex items-center gap-3">
                     <span className="rounded-lg bg-primary-50 dark:bg-primary-900/30 px-3 py-1 text-xs font-bold text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800/50">
                       {item.year}
@@ -252,7 +252,7 @@ export default function AboutPage() {
           <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
             {certifications.map((cert, index) => (
               <ScrollReveal key={cert} delay={index * 0.06} y={28} scale={0.94}>
-                <div className="flex items-center gap-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-soft">
+                <div className="flex items-center gap-4 rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <ScrollReveal delay={0.04}>
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800/50">
                       <span className="text-xs font-bold uppercase tracking-wider">QA</span>

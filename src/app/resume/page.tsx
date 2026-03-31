@@ -26,29 +26,29 @@ export const metadata: Metadata = {
 export default function ResumePage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-10 pb-6 md:pt-12 md:pb-8 lg:pt-14 lg:pb-8">
+      <Section className="pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
-          <div className="text-center space-y-6">
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 font-serif mb-4">
+          <div className="text-center space-y-10 max-w-4xl mx-auto">
+            <ScrollReveal y={24} scale={0.97} className="space-y-8">
+              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-gray-100 font-serif tracking-tight leading-tight">
                 Resume
               </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
                 QA Engineer with 2.5+ years of experience in the insurance domain, specializing in 
                 Automation & API Testing with Selenium and Java.
               </p>
-            </div>
+            </ScrollReveal>
             <ResumeActions />
           </div>
         </Container>
       </Section>
 
-      <Section className="py-12 bg-gray-50 dark:bg-gray-900/50">
+      <Section className="py-20 md:py-32 bg-gray-50 dark:bg-gray-900/50">
         <Container>
           <div className="max-w-4xl mx-auto">
-            <SectionHeading title="Professional Summary" align="left" className="mb-6" />
+            <SectionHeading title="Professional Summary" align="left" className="mb-10" />
             <ScrollReveal y={30} scale={0.95}>
-              <div className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-soft">
+              <div className="bg-white dark:bg-gray-900 rounded-2xl p-10 shadow-soft hover:shadow-medium transition-all duration-300">
                 <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
                   Software QA Engineer with 2.5+ years of experience in the insurance domain at Cognizant. 
                   Experienced in manual testing, API testing, and test automation using Selenium WebDriver, 

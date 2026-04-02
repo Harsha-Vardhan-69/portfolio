@@ -362,4 +362,4 @@ export const projectsData = [
       'Assisted with sprint testing leadership',
     ],
   },
-]
+] as const

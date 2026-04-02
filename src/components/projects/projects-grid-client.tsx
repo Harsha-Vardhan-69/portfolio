@@ -40,7 +40,7 @@ const iconMap: Record<(typeof projectsData)[number]['icon'], React.ReactNode> = 
   Mobile: <IconMobile />,
 }
 
-type Project = (typeof projectsData)[0]
+type Project = (typeof projectsData)[number]
 
 export function ProjectsGridClient() {
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -143,7 +143,7 @@ export function ProjectsGridClient() {
               damping: 16,
             }}
             onClick={() => setSelectedProject(project)}
-            className="group h-full rounded-2xl bg-white dark:bg-gray-900 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col cursor-pointer text-left focus-interactive"
+            className="group h-full rounded-2xl bg-white dark:bg-gray-900 shadow-soft hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 transition-all duration-500 hover:-translate-y-2 flex flex-col cursor-pointer text-left focus-interactive"
             aria-haspopup="dialog"
             aria-label={`${project.title}. ${project.description}. Open project details.`}
           >
@@ -159,11 +159,10 @@ export function ProjectsGridClient() {
               </motion.div>
               <div className="absolute top-4 right-4 z-10">
                 <span
-                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                    project.status === 'Completed'
+                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${project.status === 'Completed'
                       ? 'bg-white/20 text-white backdrop-blur-md'
                       : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-                  }`}
+                    }`}
                 >
                   {project.status}
                 </span>
@@ -220,7 +219,7 @@ export function ProjectsGridClient() {
               onClick={() => setSelectedProject(null)}
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             />
-            
+
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -242,7 +241,7 @@ export function ProjectsGridClient() {
                 >
                   {iconMap[selectedProject.icon]}
                 </motion.div>
-                
+
                 <button
                   ref={closeButtonRef}
                   onClick={() => setSelectedProject(null)}
@@ -256,11 +255,10 @@ export function ProjectsGridClient() {
 
                 <div className="absolute bottom-4 left-6">
                   <span
-                    className={`px-4 py-1 rounded-full text-sm font-semibold shadow-lg ${
-                      selectedProject.status === 'Completed'
+                    className={`px-4 py-1 rounded-full text-sm font-semibold shadow-lg ${selectedProject.status === 'Completed'
                         ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100'
                         : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100'
-                    }`}
+                      }`}
                   >
                     {selectedProject.status}
                   </span>

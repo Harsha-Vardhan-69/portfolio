@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Container } from './container'
 import { SiteLogo } from './site-logo'
 import { ThemeToggle } from '../ui/theme-toggle'
@@ -93,20 +94,21 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'relative py-2 px-3 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
+                    'relative py-2 px-3 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive group-nav',
                     pathname === item.href
                       ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20'
                       : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
                   )}
                   aria-current={pathname === item.href ? 'page' : undefined}
                 >
-                  {item.name}
-                  {pathname === item.href && (
-                    <div 
-                      className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary-600 rounded-full"
-                      aria-hidden="true"
-                    ></div>
-                  )}
+                  <span className="relative z-10 transition-colors duration-300">{item.name}</span>
+                  <div 
+                    className={cn(
+                      'absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 dark:bg-primary-400 transition-all duration-300 group-nav-hover:w-full',
+                      pathname === item.href ? 'w-full' : ''
+                    )}
+                    aria-hidden="true"
+                  ></div>
                 </Link>
               ))}
             </nav>
@@ -138,33 +140,45 @@ export function Header() {
       </header>
 
       {/* Mobile Navigation Menu */}
-      {isMobileMenuOpen && (
-        <div
-          id="mobile-nav"
-          className="md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-lg"
-        >
-          <Container>
-            <nav className="py-4 space-y-2" role="navigation" aria-label="Mobile navigation">
-              {navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeMobileMenu}
-                  className={cn(
-                    'block py-3 px-4 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
-                    pathname === item.href
-                      ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 font-semibold'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
-                  )}
-                  aria-current={pathname === item.href ? 'page' : undefined}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-          </Container>
-        </div>
-      )}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            id="mobile-nav"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden relative z-[45]"
+          >
+            <Container>
+              <nav className="py-6 space-y-3" role="navigation" aria-label="Mobile navigation">
+                {navigation.map((item, index) => (
+                  <motion.div
+                    key={item.href}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={closeMobileMenu}
+                      className={cn(
+                        'block py-4 px-5 rounded-xl transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
+                        pathname === item.href
+                          ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 font-bold border-l-4 border-primary-600 dark:border-primary-400 pl-4'
+                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                      )}
+                      aria-current={pathname === item.href ? 'page' : undefined}
+                    >
+                      {item.name}
+                    </Link>
+                  </motion.div>
+                ))}
+              </nav>
+            </Container>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }

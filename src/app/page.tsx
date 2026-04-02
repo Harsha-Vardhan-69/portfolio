@@ -4,6 +4,7 @@ import { Section } from '@/components/layout/section'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { HomeHeroSummary } from '@/components/home/home-hero-summary'
 import { HomeProofSections } from '@/components/home/home-proof-sections'
+import { GridBackground, FloatingShapes } from '@/components/ui/backgrounds'
 
 const IconUser = () => (
   <svg className="w-12 h-12 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -68,6 +69,8 @@ export default function Home() {
   return (
     <main className="min-h-screen" id="main-content" role="main">
       <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden" aria-labelledby="hero-heading">
+        <GridBackground />
+        <FloatingShapes />
         <Container>
           <div className="text-center space-y-10">
             <ScrollReveal y={24} scale={0.97} className="space-y-8">

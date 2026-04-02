@@ -98,9 +98,9 @@ export function ResumeActions() {
       {/* Download Resume Button with Dropdown */}
       <div className="relative" ref={dropdownRef}>
         <Button 
-          variant="outline" 
+          variant="primary" 
           size="lg" 
-          className="px-8 flex items-center gap-2 w-full sm:w-auto"
+          className="px-8 flex items-center gap-2 w-full sm:w-auto shadow-glow hover:shadow-glow-lg transition-all duration-300"
           onClick={toggleDropdown}
           aria-expanded={isDropdownOpen}
           aria-haspopup="true"

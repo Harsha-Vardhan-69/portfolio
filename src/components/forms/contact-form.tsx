@@ -21,14 +21,19 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
   const { visitorName } = usePersonalization()
   const [state, formAction, isPending] = useActionState(sendContactMessage, initialState)
   const formRef = useRef<HTMLFormElement>(null)
+  const lastProcessedStateRef = useRef<FormState>(initialState)
   const [messageLength, setMessageLength] = useState(0)
 
   useEffect(() => {
-    if (state.success) {
-      onSuccess?.()
-      formRef.current?.reset()
-    } else if (state.message && !state.success) {
-      onError?.(state.message)
+    // Only process if the state object is actually different from what we last handled
+    if (state !== lastProcessedStateRef.current) {
+      if (state.success) {
+        onSuccess?.()
+        formRef.current?.reset()
+      } else if (state.message && !state.success) {
+        onError?.(state.message)
+      }
+      lastProcessedStateRef.current = state
     }
   }, [state, onSuccess, onError])
 
@@ -42,6 +47,16 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
       className={`space-y-6 ${className}`}
       noValidate
     >
+      {/* Honeypot field for bot protection */}
+      <div className="hidden" aria-hidden="true">
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       {/* Name Field */}
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">

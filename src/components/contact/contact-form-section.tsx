@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ContactForm } from '@/components/forms/contact-form'
 import { Button } from '@/components/ui/button'
@@ -62,21 +62,21 @@ export function ContactFormSection() {
     }
   }, [isSuccessDialogOpen])
 
-  const handleSuccess = () => {
+  const handleSuccess = useCallback(() => {
     setStatus({
       type: 'success',
       message: 'Thanks for sharing your information and contacting me. I have received your message and will get back to you soon.',
     })
     setIsSuccessDialogOpen(true)
-  }
+  }, [])
 
-  const handleError = (error: string) => {
+  const handleError = useCallback((error: string) => {
     setStatus({
       type: 'error',
       message: error,
     })
     setIsSuccessDialogOpen(false)
-  }
+  }, [])
 
   const closeSuccessDialog = () => {
     setIsSuccessDialogOpen(false)

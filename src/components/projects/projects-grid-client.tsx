@@ -33,7 +33,7 @@ const IconShield = () => (
   </svg>
 )
 
-const iconMap: Record<string, React.ReactNode> = {
+const iconMap: Record<(typeof projectsData)[number]['icon'], React.ReactNode> = {
   Shield: <IconShield />,
   Cloud: <IconCloud />,
   Chip: <IconChip />,

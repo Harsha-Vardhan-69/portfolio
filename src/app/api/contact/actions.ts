@@ -6,7 +6,7 @@ const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Invalid email address'),
   subject: z.string().min(5, 'Subject must be at least 5 characters'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  message: z.string().min(10, 'Message must be at least 10 characters').max(500, 'Message must be 500 characters or less'),
 })
 
 export type FormState = {
@@ -38,7 +38,7 @@ export async function sendContactMessage(
 
   // Simulate API delay or Formspree integration
   try {
-    const response = await fetch('https://formspree.io/f/mqakevve', {
+    const response = await fetch(process.env.FORMSPREE_URL!, {
       method: 'POST',
       body: JSON.stringify(validated.data),
       headers: {
@@ -58,7 +58,8 @@ export async function sendContactMessage(
         message: 'Something went wrong. Please try again later.',
       }
     }
-  } catch {
+  } catch (error) {
+    console.error('Failed to send contact message:', error)
     return {
       success: false,
       message: 'Network error. Please try again later.',

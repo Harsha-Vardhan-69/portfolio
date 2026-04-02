@@ -7,7 +7,7 @@ const contactSchema = z.object({
   email: z.string().email('Invalid email address'),
   subject: z.string().min(5, 'Subject must be at least 5 characters'),
   message: z.string().min(10, 'Message must be at least 10 characters').max(500, 'Message must be 500 characters or less'),
-  website: z.string().optional(), // Honeypot field
+  website: z.string().max(100).optional(), // Honeypot field
 })
 
 export type FormState = {
@@ -25,7 +25,7 @@ export async function sendContactMessage(
     email: formData.get('email'),
     subject: formData.get('subject'),
     message: formData.get('message'),
-    website: formData.get('website'),
+    website: formData.get('website') || '',
   }
 
   const validated = contactSchema.safeParse(rawData)

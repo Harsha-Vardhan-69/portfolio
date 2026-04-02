@@ -7,6 +7,7 @@ const contactSchema = z.object({
   email: z.string().email('Invalid email address'),
   subject: z.string().min(5, 'Subject must be at least 5 characters'),
   message: z.string().min(10, 'Message must be at least 10 characters').max(500, 'Message must be 500 characters or less'),
+  website: z.string().optional(), // Honeypot field
 })
 
 export type FormState = {
@@ -24,6 +25,7 @@ export async function sendContactMessage(
     email: formData.get('email'),
     subject: formData.get('subject'),
     message: formData.get('message'),
+    website: formData.get('website'),
   }
 
   const validated = contactSchema.safeParse(rawData)
@@ -33,6 +35,15 @@ export async function sendContactMessage(
       success: false,
       message: 'Please check the form for errors.',
       errors: validated.error.flatten().fieldErrors,
+    }
+  }
+
+  // Honeypot check: if 'website' field is filled, it's likely a bot
+  if (validated.data.website) {
+    console.warn('Bot detected: Honeypot field filled.')
+    return {
+      success: true, // Return success to deceive the bot
+      message: 'Thank you! Your message has been sent successfully.',
     }
   }
 
@@ -46,10 +57,12 @@ export async function sendContactMessage(
       }
     }
 
+    const { website, ...formDataToSubmit } = validated.data;
+
     const response = await fetch(`https://formspree.io/f/${formId}`, {
       method: 'POST',
       body: JSON.stringify({
-        ...validated.data,
+        ...formDataToSubmit,
         _subject: `New Portfolio Message: ${validated.data.subject}`,
         _replyto: validated.data.email,
       }),

@@ -42,6 +42,16 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
       className={`space-y-6 ${className}`}
       noValidate
     >
+      {/* Honeypot field for bot protection */}
+      <div className="hidden" aria-hidden="true">
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       {/* Name Field */}
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">

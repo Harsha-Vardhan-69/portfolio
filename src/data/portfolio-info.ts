@@ -63,10 +63,10 @@ export const aboutCertifications = [
 ]
 
 export const aboutHighlights = [
-  { value: '2.5+', label: 'years in insurance-domain QA' },
-  { value: '300+', label: 'defects identified before release' },
-  { value: '70%', label: 'regression execution time reduced' },
-  { value: '6-8', label: 'production releases supported' },
+  { value: '2.5+', label: 'Years in Insurance QA' },
+  { value: '300+', label: 'Defects Pre-Release' },
+  { value: '70%', label: 'Regression Time Reduced' },
+  { value: '6-8', label: 'Production Releases' },
 ]
 
 export const aboutFocusAreas = [
@@ -310,7 +310,7 @@ export const projectsData = [
     category: 'Automation',
     tags: ['Selenium', 'Java', 'TestNG', 'POM', 'Migration'],
     icon: 'Chip',
-    color: 'from-accent-500 to-accent-600',
+    color: 'from-purple-500 to-purple-600',
     status: 'Completed',
     duration: '8 months',
     highlights: [

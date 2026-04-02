@@ -13,6 +13,7 @@ import {
   aboutSkills as skills,
   aboutTimeline as timeline,
 } from '@/data/portfolio-info'
+import { GridBackground, FloatingShapes } from '@/components/ui/backgrounds'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -33,9 +34,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-12 pb-20 md:pt-20 md:pb-32">
+      <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden">
+        <GridBackground />
+        <FloatingShapes />
         <Container>
-          <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center relative z-10">
             <div className="space-y-10">
               <div className="space-y-6">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
@@ -90,7 +93,7 @@ export default function AboutPage() {
             <div className="flex justify-center lg:justify-end">
               <ScrollReveal className="w-full max-w-2xl" y={36}>
                 <div className="overflow-hidden rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
-                  <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+                  <div className="grid gap-6">
                     <div className="rounded-2xl bg-gray-50 dark:bg-gray-800/40 p-6">
                       <div className="flex items-center justify-between gap-4">
                         <div>
@@ -107,7 +110,17 @@ export default function AboutPage() {
                       <div className="mt-6 space-y-4 text-sm">
                         <div>
                           <p className="font-bold text-gray-900 dark:text-gray-100">Cognizant Technology Solutions</p>
-                          <p className="mt-1 text-gray-600 dark:text-gray-400 leading-relaxed">Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.</p>
+                          <p className="mt-1 text-gray-600 dark:text-gray-400 leading-relaxed">
+                            Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.
+                          </p>
+                          <ul className="mt-4 space-y-2">
+                            {timeline[0].achievements.slice(0, 3).map((item, idx) => (
+                              <li key={idx} className="text-xs text-gray-500 dark:text-gray-400 flex items-start gap-2">
+                                <span className="mt-1.5 h-1 w-1 rounded-full bg-primary-500 flex-shrink-0" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
 
                         <div className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
@@ -129,11 +142,11 @@ export default function AboutPage() {
                         <h2 className="mt-3 text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">What I bring to QA teams</h2>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-2 gap-4">
                         {highlights.slice(0, 4).map((item) => (
                           <div key={item.label} className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
                             <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider break-words text-gray-400 dark:text-gray-500 leading-tight">
+                            <p className="mt-1 text-[10px] font-bold uppercase tracking-tight text-gray-400 dark:text-gray-500 leading-normal">
                               {item.label}
                             </p>
                           </div>

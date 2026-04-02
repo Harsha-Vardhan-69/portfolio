@@ -38,9 +38,21 @@ export async function sendContactMessage(
 
   // Simulate API delay or Formspree integration
   try {
-    const response = await fetch(process.env.FORMSPREE_URL!, {
+    const formId = process.env.FORMSPREE_FORM_ID
+    if (!formId) {
+      return {
+        success: false,
+        message: 'Contact form is not configured. Please set FORMSPREE_FORM_ID.',
+      }
+    }
+
+    const response = await fetch(`https://formspree.io/f/${formId}`, {
       method: 'POST',
-      body: JSON.stringify(validated.data),
+      body: JSON.stringify({
+        ...validated.data,
+        _subject: `New Portfolio Message: ${validated.data.subject}`,
+        _replyto: validated.data.email,
+      }),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
@@ -53,9 +65,24 @@ export async function sendContactMessage(
         message: 'Thank you! Your message has been sent successfully.',
       }
     } else {
+      const errorData = await response.json().catch(() => ({}))
+      console.error('Formspree submission failed:', {
+        status: response.status,
+        statusText: response.statusText,
+        errorData
+      })
+      
+      // Handle common Formspree errors
+      if (response.status === 422) {
+        return {
+          success: false,
+          message: 'The email address could not be verified by Formspree. Please check your email.',
+        }
+      }
+
       return {
         success: false,
-        message: 'Something went wrong. Please try again later.',
+        message: 'Message could not be sent. Please check your FORMSPREE_FORM_ID or try again later.',
       }
     }
   } catch (error) {

@@ -151,7 +151,10 @@ export async function POST(request: Request) {
   try {
     const forwarded = await fetch(`https://formspree.io/f/${formId}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
       signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         name,
@@ -165,10 +168,22 @@ export async function POST(request: Request) {
     })
 
     if (!forwarded.ok) {
-      const detail = await forwarded.text().catch(() => '')
-      console.error('Formspree request failed', { status: forwarded.status, detail })
+      const detail = await forwarded.json().catch(() => ({}))
+      console.error('Formspree request failed', { 
+        status: forwarded.status, 
+        statusText: forwarded.statusText,
+        detail 
+      })
+
+      if (forwarded.status === 422) {
+        return NextResponse.json(
+          { error: 'The email address could not be verified by Formspree. Please check your email.' },
+          { status: 422 }
+        )
+      }
+
       return NextResponse.json(
-        { error: 'Message could not be sent right now. Please try again later.' },
+        { error: 'Message could not be sent. Please check your FORMSPREE_FORM_ID or try again later.' },
         { status: 502 }
       )
     }

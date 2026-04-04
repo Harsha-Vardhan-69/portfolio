@@ -97,7 +97,7 @@ export default function Home() {
             >
               Explore The Full Portfolio
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
               Go deeper into my background, projects, resume, and ways to get in touch.
             </p>
           </ScrollReveal>
@@ -108,7 +108,7 @@ export default function Home() {
             aria-labelledby="explore-heading"
           >
             {navigationCards.map((card, index) => (
-              <ScrollReveal key={card.href} delay={index * 0.08} y={38} scale={0.95} className="group h-full">
+              <ScrollReveal key={card.href} className="group h-full" y={26} delay={index * 0.05} scale={0.96}>
                 <Link
                   href={card.href}
                   className="block h-full focus-interactive rounded-2xl"
@@ -142,7 +142,7 @@ export default function Home() {
                         <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight">
                           {card.title}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed transition-colors duration-300">
+                        <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed transition-colors duration-300">
                           {card.description}
                         </p>
                       </div>
@@ -177,7 +177,7 @@ export default function Home() {
             >
               {homeCTA.title}
             </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
               {homeCTA.description}
             </p>
             <Link

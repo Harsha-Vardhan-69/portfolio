@@ -7,7 +7,7 @@ import { SiteLogo } from '@/components/layout/site-logo'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 import {
-  aboutCertifications as certifications,
+  aboutAccomplishments as accomplishments,
   aboutFocusAreas as focusAreas,
   aboutHighlights as highlights,
   aboutSkills as skills,
@@ -46,15 +46,15 @@ export default function AboutPage() {
                 </h1>
               </div>
 
-              <div className="space-y-6 text-lg leading-relaxed text-gray-600 dark:text-gray-400 max-w-2xl">
+              <div className="space-y-6 text-lg leading-relaxed text-gray-600 dark:text-gray-300 max-w-2xl">
                 <p>
-                  I am a QA Engineer with 2.5+ years of experience in the insurance domain at Cognizant, working across enterprise policy workflows, authentication systems, and integration-heavy releases.
+                  I am a Software QA Engineer working in the insurance domain at Cognizant since September 2023, with hands-on experience across policy lifecycle workflows, vendor integration APIs, and authentication systems.
                 </p>
                 <p>
-                  My work combines manual testing, API validation, backend data checks, and Selenium automation so teams can ship with stronger evidence and less release risk.
+                  My work spans manual testing, API validation, backend data checks, and Selenium automation using Selenium WebDriver, Java, TestNG, SOAP UI, and SQL.
                 </p>
                 <p>
-                  I focus on building reliable regression coverage, catching defects early, and communicating QA status clearly to stakeholders during fast-moving delivery cycles.
+                  I focus on end-to-end validation, reliable regression coverage, defect lifecycle management, and clear release-readiness communication during Agile delivery cycles.
                 </p>
               </div>
 
@@ -63,7 +63,7 @@ export default function AboutPage() {
                   <ScrollReveal key={item.label} delay={index * 0.05} y={26} scale={0.96}>
                     <article className="flex min-h-[140px] flex-col justify-center rounded-2xl bg-white p-8 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
                       <p className="text-4xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                      <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 leading-relaxed">
+                      <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-300 leading-relaxed">
                         {item.label}
                       </p>
                     </article>
@@ -107,12 +107,12 @@ export default function AboutPage() {
                       <div className="mt-6 space-y-4 text-sm">
                         <div>
                           <p className="font-bold text-gray-900 dark:text-gray-100">Cognizant Technology Solutions</p>
-                          <p className="mt-1 text-gray-600 dark:text-gray-400 leading-relaxed">
+                          <p className="mt-1 text-gray-600 dark:text-gray-300 leading-relaxed">
                             Supporting The Hanover Insurance Group on workflow quality, API validation, and release confidence.
                           </p>
                           <ul className="mt-4 space-y-2">
                             {timeline[0].achievements.slice(0, 3).map((item, idx) => (
-                              <li key={idx} className="text-xs text-gray-500 dark:text-gray-400 flex items-start gap-2">
+                              <li key={idx} className="text-xs text-gray-500 dark:text-gray-300 flex items-start gap-2">
                                 <span className="mt-1.5 h-1 w-1 rounded-full bg-primary-500 flex-shrink-0" />
                                 <span>{item}</span>
                               </li>
@@ -124,10 +124,11 @@ export default function AboutPage() {
                           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                             Delivery Focus
                           </p>
-                          <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
+                          <p className="mt-2 text-gray-600 dark:text-gray-300 leading-relaxed">
                             Enterprise insurance platforms with a mix of UI, API, and backend validation across agile release cycles.
                           </p>
                         </div>
+
                       </div>
                     </div>
 
@@ -143,7 +144,7 @@ export default function AboutPage() {
                         {highlights.slice(0, 4).map((item) => (
                           <div key={item.label} className="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
                             <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
-                            <p className="mt-1 text-xs font-bold uppercase tracking-tight text-gray-400 dark:text-gray-500 leading-normal">
+                            <p className="mt-1 text-xs font-bold uppercase tracking-tight text-gray-500 dark:text-gray-300 leading-normal">
                               {item.label}
                             </p>
                           </div>
@@ -158,7 +159,7 @@ export default function AboutPage() {
                           {focusAreas.map((item) => (
                             <span
                               key={item}
-                              className="rounded-lg bg-white dark:bg-gray-900 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 shadow-sm"
+                              className="rounded-lg bg-white dark:bg-gray-900 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-300 shadow-sm"
                             >
                               {item}
                             </span>
@@ -197,7 +198,7 @@ export default function AboutPage() {
                           <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                             {skill.name}
                           </span>
-                          <span className="text-xs font-bold text-gray-400 dark:text-gray-500">{skill.level}%</span>
+                          <span className="text-xs font-bold text-gray-500 dark:text-gray-300">{skill.level}%</span>
                         </div>
                         <div className="h-2 w-full rounded-full bg-gray-100 dark:bg-gray-800">
                           <div
@@ -236,10 +237,10 @@ export default function AboutPage() {
                     <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{item.title}</h3>
                   </div>
                   <p className="mb-4 text-primary-600 dark:text-primary-400 font-bold uppercase tracking-wider text-xs">{item.company}</p>
-                  <p className="mb-6 text-gray-600 dark:text-gray-400 leading-relaxed">{item.description}</p>
+                  <p className="mb-6 text-gray-600 dark:text-gray-300 leading-relaxed">{item.description}</p>
                   <ul className="space-y-3">
                     {item.achievements.map((achievement) => (
-                      <li key={achievement} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-400">
+                      <li key={achievement} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
                         <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-green-500" aria-hidden="true"></span>
                         <span className="leading-relaxed">{achievement}</span>
                       </li>
@@ -255,22 +256,22 @@ export default function AboutPage() {
       <Section className="bg-gray-50 py-16 dark:bg-gray-900/50">
         <Container>
           <SectionHeading
-            title="Certifications"
-            description="Certifications that support current QA practice."
+            title="Accomplishments"
+            description="Resume-backed recognition and delivery outcomes from recent QA work."
             titleClassName="text-3xl md:text-4xl"
             className="mb-12"
           />
 
           <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
-            {certifications.map((cert, index) => (
+            {accomplishments.map((cert, index) => (
               <ScrollReveal key={cert} delay={index * 0.06} y={28} scale={0.94}>
-                <div className="flex items-center gap-4 rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
+                <div className="flex items-start gap-4 rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-soft">
                   <ScrollReveal delay={0.04}>
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">
-                      <span className="text-xs font-bold uppercase tracking-wider">QA</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider">QA</span>
                     </div>
                   </ScrollReveal>
-                  <span className="font-bold text-gray-900 dark:text-gray-100 leading-tight">{cert}</span>
+                  <span className="font-bold text-gray-900 dark:text-gray-100 leading-relaxed">{cert}</span>
                 </div>
               </ScrollReveal>
             ))}

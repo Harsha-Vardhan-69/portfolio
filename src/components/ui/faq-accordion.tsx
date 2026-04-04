@@ -6,7 +6,7 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 interface FAQ {
   question: string
-  answer: string
+  answer: React.ReactNode
 }
 
 interface FAQAccordionProps {
@@ -52,7 +52,7 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: 'easeInOut' }}
                   >
-                    <div className="px-6 pb-6 pt-0 text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                    <div className="px-6 pb-6 pt-0 text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
                       {faq.answer}
                     </div>
                   </motion.div>

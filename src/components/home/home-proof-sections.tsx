@@ -21,20 +21,20 @@ export function HomeProofSections() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {impactMetrics.map((metric, index) => (
-              <ScrollReveal key={metric.label} delay={index * 0.06} y={30} scale={0.94}>
+              <ScrollReveal key={metric.label} y={22} delay={index * 0.05} scale={0.96}>
                 <article
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-6 shadow-soft transition-all duration-500 hover:scale-[1.03] hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-6 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25"
                 >
                   <div className={`absolute inset-0 bg-gradient-to-br ${metric.surface} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} aria-hidden="true" />
                   <div className={`absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r ${metric.surface} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} aria-hidden="true" />
 
                   <div className="relative z-10 flex flex-col h-full">
                     <p className={`text-4xl md:text-5xl font-bold transition-transform duration-500 group-hover:scale-110 origin-left ${metric.accent}`}>{metric.value}</p>
-                    <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
+                    <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-300">
                       Outcome
                     </p>
                     <p className="mt-3 text-lg font-bold text-gray-900 dark:text-gray-100 leading-tight group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">{metric.label}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400 flex-1">{metric.context}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300 flex-1">{metric.context}</p>
                   </div>
                 </article>
               </ScrollReveal>
@@ -53,19 +53,19 @@ export function HomeProofSections() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredCaseStudies.map((study, index) => (
-              <ScrollReveal key={study.title} delay={index * 0.08} y={34} scale={0.94} className="h-full">
+              <ScrollReveal key={study.title} className="h-full" y={24} delay={index * 0.06} scale={0.96}>
                 <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-8 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
                   <div className={`absolute inset-0 bg-gradient-to-br ${study.surface} opacity-80 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true" />
                   <div className="flex items-center justify-between gap-3">
                     <span className={`relative z-10 inline-flex rounded-full border border-white/60 bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 ${study.accent}`}>
                       {study.eyebrow}
                     </span>
-                    <span className="relative z-10 text-xs font-bold uppercase tracking-[0.1em] text-gray-500 dark:text-gray-400">Case Study</span>
+                    <span className="relative z-10 text-xs font-bold uppercase tracking-[0.1em] text-gray-500 dark:text-gray-300">Case Study</span>
                   </div>
 
                   <div className="relative z-10">
                     <h3 className="mt-6 text-2xl font-bold text-gray-900 dark:text-gray-100">{study.title}</h3>
-                    <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400 flex-1">{study.summary}</p>
+                    <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-300 flex-1">{study.summary}</p>
                   </div>
 
                   <div className="relative z-10 mt-8 rounded-2xl border border-white/70 bg-white/80 p-5 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5">
@@ -116,7 +116,7 @@ export function HomeProofSections() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {coreCapabilities.map((capability, index) => (
-              <ScrollReveal key={capability.title} delay={index * 0.07} y={32} scale={0.95}>
+              <ScrollReveal key={capability.title} y={24} delay={index * 0.06} scale={0.96}>
                 <article className="group relative overflow-hidden rounded-[1.75rem] bg-white p-7 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
                   <div className={`absolute inset-0 bg-gradient-to-br ${capability.surface} opacity-80 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true" />
                   <div className="flex items-start justify-between gap-4">
@@ -131,7 +131,7 @@ export function HomeProofSections() {
                     </div>
                   </div>
 
-                  <p className="relative z-10 mt-4 leading-relaxed text-gray-600 dark:text-gray-400">{capability.description}</p>
+                  <p className="relative z-10 mt-4 leading-relaxed text-gray-600 dark:text-gray-300">{capability.description}</p>
 
                   <div className="relative z-10 mt-6 flex flex-wrap gap-2">
                     {capability.stack.map((item) => (
@@ -201,7 +201,7 @@ export function HomeProofSections() {
                     </Link>
                     <Link
                       href="/resume"
-                      className="premium-press inline-flex items-center justify-center rounded-full border border-gray-200 dark:border-white/20 px-5 py-3 text-sm font-semibold text-gray-700 dark:text-white transition-colors hover:bg-gray-50 dark:hover:bg-white/10 focus-interactive"
+                      className="premium-press inline-flex items-center justify-center rounded-full border border-gray-200 dark:border-white/20 px-5 py-3 text-sm font-semibold text-gray-800 dark:text-white transition-colors hover:bg-gray-50 dark:hover:bg-white/10 focus-interactive"
                     >
                       {availabilityData.resumeText}
                     </Link>

@@ -38,11 +38,8 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
   }, [state, onSuccess, onError])
 
   return (
-    <motion.form
+    <form
       ref={formRef}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
       action={formAction}
       className={`space-y-6 ${className}`}
       noValidate
@@ -130,7 +127,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
             Message *
           </label>
-          <span className={`text-xs font-mono font-medium ${messageLength > 450 ? 'text-amber-600 dark:text-amber-400' : 'text-gray-400 dark:text-gray-500'}`}>
+          <span className={`text-xs font-mono font-medium ${messageLength > 450 ? 'text-amber-600 dark:text-amber-400' : 'text-gray-500 dark:text-gray-300'}`}>
             {messageLength}/500
           </span>
         </div>
@@ -186,6 +183,6 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
           )}
         </Button>
       </div>
-    </motion.form>
+    </form>
   )
 }

@@ -58,10 +58,10 @@ export function Header() {
 
   return (
     <>
-      {/* Skip to main content link for screen readers */}
+      {/* Skip to main content link for keyboard accessibility */}
       <a
         href="#main-content"
-        className="premium-press sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 px-4 py-2 bg-primary-600 text-white rounded-md font-medium transition-all duration-200 focus-interactive"
+        className="absolute -top-20 left-4 z-[100] px-4 py-2 bg-primary-600 text-white rounded-md font-medium transition-all duration-300 focus:top-4 focus-interactive"
       >
         Skip to main content
       </a>
@@ -104,7 +104,7 @@ export function Header() {
                       'premium-press relative py-2 px-3 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive group-nav',
                       active
                         ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20'
-                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                        : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100'
                     )}
                     aria-current={active ? 'page' : undefined}
                   >
@@ -128,7 +128,7 @@ export function Header() {
               {/* Mobile menu button */}
               <button
                 onClick={toggleMobileMenu}
-                className="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
+                className="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
                 aria-label="Toggle mobile navigation menu"
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-nav"
@@ -151,10 +151,10 @@ export function Header() {
           {isMobileMenuOpen && (
             <motion.div
               id="mobile-nav"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
+              initial={{ height: 0 }}
+              animate={{ height: 'auto' }}
+              exit={{ height: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden z-[45]"
             >
               <div className="max-h-[calc(100vh-4rem)] overflow-y-auto">
@@ -165,9 +165,9 @@ export function Header() {
                       return (
                         <motion.div
                           key={item.href}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.05 }}
+                          initial={{ y: 14, scale: 0.98 }}
+                          animate={{ y: 0, scale: 1 }}
+                          transition={{ delay: index * 0.04, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         >
                           <Link
                             href={item.href}
@@ -176,7 +176,7 @@ export function Header() {
                               'premium-press block py-4 px-5 rounded-xl transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
                               active
                                 ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 font-bold border-l-4 border-primary-600 dark:border-primary-400 pl-4'
-                                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                                : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100'
                             )}
                             aria-current={active ? 'page' : undefined}
                           >

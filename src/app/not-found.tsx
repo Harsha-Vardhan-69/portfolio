@@ -52,7 +52,7 @@ export default function NotFound() {
                 <h1 className="font-serif text-5xl font-bold leading-tight text-gray-900 dark:text-gray-100 md:text-6xl">
                   This route does not exist in the portfolio.
                 </h1>
-                <p className="max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                <p className="max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                   The link may be outdated, incomplete, or pointing to a page that has been removed. Use one of the routes below to get back to active portfolio content.
                 </p>
               </div>

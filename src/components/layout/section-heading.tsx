@@ -23,7 +23,7 @@ export function SectionHeading({
         {title}
       </h2>
       {description && (
-        <p className={cn('text-gray-600 dark:text-gray-400 max-w-2xl mx-auto', align === 'left' && 'mx-0', descriptionClassName)}>
+        <p className={cn('text-gray-600 dark:text-gray-300 max-w-2xl mx-auto', align === 'left' && 'mx-0', descriptionClassName)}>
           {description}
         </p>
       )}

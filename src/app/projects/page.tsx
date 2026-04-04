@@ -34,8 +34,8 @@ export default function ProjectsPage() {
               <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
                 Proof of quality across workflows
               </h1>
-              <p className="text-xl leading-relaxed text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                A showcase of QA work across automation, API, manual, performance, and security testing.
+              <p className="text-xl leading-relaxed text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Resume-backed QA case studies across authentication testing, vendor API validation, enterprise modernization, and policy workflow quality.
               </p>
             </ScrollReveal>
 

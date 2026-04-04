@@ -86,7 +86,7 @@ export default function ContactPage() {
             <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
               Let&apos;s build better software
             </h1>
-            <p className="max-w-2xl text-xl leading-relaxed text-gray-600 dark:text-gray-400">
+            <p className="max-w-2xl text-xl leading-relaxed text-gray-600 dark:text-gray-300">
               Whether you need automation framework design, API validation, or end-to-end QA support, I am here to help teams ship with confidence.
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                 >
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{method.title}</h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium mt-2 text-sm">{method.value}</p>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mt-3">
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mt-3">
                     {method.description}
                   </p>
                 </a>
@@ -169,7 +169,7 @@ export default function ContactPage() {
                   {services.map((service) => (
                     <li key={service} className="flex items-start gap-3">
                       <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary-600 dark:bg-primary-400 flex-shrink-0" aria-hidden="true"></span>
-                      <span className="text-gray-600 dark:text-gray-400">{service}</span>
+                      <span className="text-gray-600 dark:text-gray-300">{service}</span>
                     </li>
                   ))}
                 </ul>

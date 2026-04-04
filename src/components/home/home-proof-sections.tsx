@@ -3,7 +3,7 @@ import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
-import { impactMetrics, featuredCaseStudies, coreCapabilities } from '@/data/portfolio-info'
+import { impactMetrics, featuredCaseStudies, coreCapabilities, availabilityData } from '@/data/portfolio-info'
 
 export function HomeProofSections() {
   return (
@@ -151,17 +151,17 @@ export function HomeProofSections() {
                     id="availability-heading"
                     className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary-200"
                   >
-                    Open To Opportunities
+                    {availabilityData.title}
                   </p>
                   <h2 className="mt-4 max-w-2xl text-3xl font-bold leading-tight md:text-4xl">
-                    Looking for a QA engineer who can strengthen both delivery confidence and automation maturity?
+                    {availabilityData.headline}
                   </h2>
                   <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
-                    I am available for QA automation, API validation, enterprise regression strategy, and insurance-domain testing engagements.
+                    {availabilityData.description}
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {['QA Automation', 'API Testing', 'Regression Strategy', 'Insurance Domain QA'].map((item) => (
+                    {availabilityData.skills.map((item) => (
                       <span
                         key={item}
                         className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90"
@@ -173,12 +173,11 @@ export function HomeProofSections() {
                 </div>
 
                 <div className="rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-200">Best fit</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-200">{availabilityData.bestFitTitle}</p>
                   <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-200">
-                    <li>Teams modernizing legacy enterprise workflows</li>
-                    <li>Products that need stronger release-readiness checks</li>
-                    <li>Projects where UI, API, and data validation must align</li>
-                    <li>Organizations that want faster regression without weaker coverage</li>
+                    {availabilityData.bestFitItems.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
                   </ul>
 
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -186,13 +185,13 @@ export function HomeProofSections() {
                       href="/contact"
                       className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-slate-100 focus-interactive"
                     >
-                      Start a conversation
+                      {availabilityData.ctaText}
                     </Link>
                     <Link
                       href="/resume"
                       className="inline-flex items-center justify-center rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-interactive"
                     >
-                      Review resume
+                      {availabilityData.resumeText}
                     </Link>
                   </div>
                 </div>

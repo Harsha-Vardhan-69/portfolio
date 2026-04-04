@@ -148,6 +148,65 @@ export const resumeCertifications = [
 // HOME PAGE DATA
 // ==========================================
 
+export const homeHero = {
+  title: 'QE & Automation',
+  subtitle: 'Engineer',
+  summary: 'I specialize in delivering high-quality software through robust automation frameworks, API testing, and comprehensive QA strategies for automation-heavy, API-rich enterprise applications.',
+}
+
+export const navigationCards = [
+  {
+    title: 'About Me',
+    description: 'Learn about my background, skills, and experience in software testing',
+    href: '/about',
+    icon: 'User',
+    color: 'from-blue-500 to-blue-600',
+  },
+  {
+    title: 'Projects',
+    description: 'Explore my testing projects, automation frameworks, and case studies',
+    href: '/projects',
+    icon: 'Rocket',
+    color: 'from-green-500 to-green-600',
+  },
+  {
+    title: 'Resume',
+    description: 'View my professional experience and download my resume',
+    href: '/resume',
+    icon: 'Resume',
+    color: 'from-orange-500 to-orange-600',
+  },
+  {
+    title: 'Contact',
+    description: 'Start a conversation about QA roles, consulting work, or project collaboration',
+    href: '/contact',
+    icon: 'Contact',
+    color: 'from-rose-500 to-rose-600',
+  },
+] as const
+
+export const availabilityData = {
+  title: 'Open To Opportunities',
+  headline: 'Looking for a QA engineer who can strengthen both delivery confidence and automation maturity?',
+  description: 'I am available for QA automation, API validation, enterprise regression strategy, and insurance-domain testing engagements.',
+  skills: ['QA Automation', 'API Testing', 'Regression Strategy', 'Insurance Domain QA'],
+  bestFitTitle: 'Best fit',
+  bestFitItems: [
+    'Teams modernizing legacy enterprise workflows',
+    'Products that need stronger release-readiness checks',
+    'Projects where UI, API, and data validation must align',
+    'Organizations that want faster regression without weaker coverage',
+  ],
+  ctaText: 'Start a conversation',
+  resumeText: 'Review resume',
+}
+
+export const homeCTA = {
+  title: 'Ready to improve your release confidence?',
+  description: "Let's discuss how robust QA strategies and automation can accelerate your software delivery.",
+  buttonText: 'Get in touch',
+}
+
 export const impactMetrics = [
   {
     value: '300+',

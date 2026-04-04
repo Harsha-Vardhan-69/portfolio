@@ -33,3 +33,7 @@ test-results/
 tests/
 *.tsbuildinfo
 tsconfig.tsbuildinfo
+
+# temp files
+docs/review-*.md
+TODO.md

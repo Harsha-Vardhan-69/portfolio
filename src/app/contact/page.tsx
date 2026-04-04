@@ -5,7 +5,6 @@ import { SectionHeading } from '@/components/layout/section-heading'
 import { ContactFormSection } from '@/components/contact/contact-form-section'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { FAQAccordion } from '@/components/ui/faq-accordion'
-import { GridBackground, FloatingShapes } from '@/components/ui/backgrounds'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -79,11 +78,9 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen" id="main-content">
       <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden">
-        <GridBackground />
-        <FloatingShapes />
         <Container>
           <div className="text-center space-y-10 max-w-4xl mx-auto">
-            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400">
               Get In Touch
             </p>
             <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
@@ -136,7 +133,7 @@ export default function ContactPage() {
                   href={method.action}
                   target={method.action.startsWith('http') ? '_blank' : undefined}
                   rel={method.action.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft hover:shadow-medium hover:scale-[1.02] transition-all duration-300 block"
+                  className="block rounded-2xl bg-white p-8 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25"
                 >
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{method.title}</h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium mt-2 text-sm">{method.value}</p>
@@ -158,7 +155,7 @@ export default function ContactPage() {
             <div className="space-y-8">
               <div>
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Current Availability</h3>
-                <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+                <div className="rounded-lg border border-green-200 bg-green-50 p-4 transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/15 dark:border-green-800 dark:bg-green-900/20 dark:hover:ring-primary-400/20">
                   <p className="font-medium text-green-800 dark:text-green-200">Available for new projects</p>
                   <p className="text-green-700 dark:text-green-300 text-sm mt-2">
                     New consulting and testing engagements are currently open.

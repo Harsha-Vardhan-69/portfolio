@@ -27,7 +27,7 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
 
         return (
           <ScrollReveal key={faq.question} delay={index * 0.05} y={16} scale={0.98}>
-            <div className="rounded-2xl bg-white dark:bg-gray-900 shadow-soft overflow-hidden transition-all duration-300 ring-1 ring-transparent hover:ring-primary-500/20">
+            <div className="overflow-hidden rounded-2xl bg-white shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
               <button
                 type="button"
                 onClick={() => toggleAccordion(index)}

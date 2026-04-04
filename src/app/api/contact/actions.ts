@@ -57,6 +57,7 @@ export async function sendContactMessage(
       }
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { website, ...formDataToSubmit } = validated.data;
 
     const response = await fetch(`https://formspree.io/f/${formId}`, {

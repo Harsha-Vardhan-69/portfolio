@@ -33,10 +33,10 @@ const recoveryLinks = [
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(14,165,233,0.14),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(244,63,94,0.14),_transparent_30%)]" id="main-content">
-      <Section className="flex min-h-screen items-center py-16">
+    <main className="min-h-screen" id="main-content">
+      <Section className="relative flex min-h-screen items-center overflow-hidden py-16">
         <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <div className="space-y-8">
               <div className="inline-flex items-center gap-3 rounded-full border border-primary-200 bg-white/80 px-4 py-2 text-sm font-semibold text-primary-700 shadow-soft backdrop-blur-sm dark:border-primary-900 dark:bg-gray-950/70 dark:text-primary-300">
                 <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm dark:bg-gray-900">
@@ -60,13 +60,13 @@ export default function NotFound() {
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/"
-                  className="inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700 focus-interactive"
+                  className="premium-press inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700 focus-interactive"
                 >
                   Go home
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full border border-primary-200 bg-primary-50 px-6 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50 focus-interactive"
+                  className="premium-press inline-flex items-center justify-center rounded-full border border-primary-200 bg-primary-50 px-6 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50 focus-interactive"
                 >
                   Contact me
                 </Link>
@@ -74,10 +74,7 @@ export default function NotFound() {
             </div>
 
             <div className="relative">
-              <div className="absolute -left-6 top-8 h-28 w-28 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true"></div>
-              <div className="absolute bottom-6 right-0 h-32 w-32 rounded-full bg-rose-400/20 blur-3xl" aria-hidden="true"></div>
-
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/40 bg-white/80 p-6 shadow-2xl backdrop-blur-sm dark:border-gray-800 dark:bg-gray-950/80">
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/40 bg-white/80 p-6 shadow-2xl backdrop-blur-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_32px_70px_-28px_rgba(15,23,42,0.45)] hover:ring-2 hover:ring-primary-500/20 dark:border-gray-800 dark:bg-gray-950/80 dark:hover:ring-primary-400/25">
                 <div className="rounded-[1.75rem] bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 p-6 text-white">
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -99,7 +96,7 @@ export default function NotFound() {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="group rounded-[1.5rem] border border-white/10 bg-white/10 p-5 transition-colors hover:bg-white/15 focus-interactive"
+                        className="group rounded-[1.5rem] border border-white/10 bg-white/10 p-5 transition-all duration-500 hover:-translate-y-3 hover:bg-white/15 hover:shadow-xl hover:ring-2 hover:ring-white/20 focus-interactive"
                       >
                         <div className="flex items-center justify-between gap-3">
                           <h2 className="text-lg font-semibold">{link.title}</h2>

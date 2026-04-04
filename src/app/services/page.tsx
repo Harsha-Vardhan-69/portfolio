@@ -4,7 +4,6 @@ import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
-import { GridBackground, FloatingShapes } from '@/components/ui/backgrounds'
 
 const serviceAreas = [
   {
@@ -83,12 +82,10 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen" id="main-content">
       <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden">
-        <GridBackground />
-        <FloatingShapes />
         <Container>
           <div className="text-center space-y-10 max-w-4xl mx-auto">
             <ScrollReveal y={24} scale={0.97} className="space-y-8">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                 How I Can Help
               </p>
               <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
@@ -103,13 +100,13 @@ export default function ServicesPage() {
               <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full bg-primary-600 px-10 py-4 text-lg font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow focus-interactive w-full sm:w-auto"
+                  className="premium-press inline-flex items-center justify-center rounded-full bg-primary-600 px-10 py-4 text-lg font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow focus-interactive w-full sm:w-auto"
                 >
                   Start a conversation
                 </Link>
                 <Link
                   href="/projects"
-                  className="inline-flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border-2 border-primary-600 px-10 py-4 text-lg font-bold text-primary-700 transition-all duration-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:scale-105 focus-interactive w-full sm:w-auto"
+                  className="premium-press inline-flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border-2 border-primary-600 px-10 py-4 text-lg font-bold text-primary-700 transition-all duration-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:scale-105 focus-interactive w-full sm:w-auto"
                 >
                   Review case studies
                 </Link>
@@ -130,12 +127,12 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
             {serviceAreas.map((service, index) => (
               <ScrollReveal key={service.title} delay={index * 0.07} y={32} scale={0.95}>
-                <article className="rounded-2xl bg-white dark:bg-gray-900 p-10 shadow-soft hover:shadow-medium transition-all duration-300 flex flex-col h-full">
+                <article className="flex h-full flex-col rounded-2xl bg-white p-10 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
                   <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{service.title}</h2>
                   <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400 flex-1">{service.description}</p>
 
                   <div className="mt-10">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                       Typical Deliverables
                     </p>
                     <ul className="mt-6 space-y-4">
@@ -158,7 +155,7 @@ export default function ServicesPage() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
             <ScrollReveal y={30} scale={0.95}>
-              <div className="rounded-2xl bg-white dark:bg-gray-900 p-10 shadow-soft hover:shadow-medium transition-all duration-300 h-full">
+              <div className="h-full rounded-2xl bg-white p-10 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">Best Fit</h2>
                 <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
                   The work is usually most effective when QA needs to influence delivery decisions, not just execute test scripts at the end.
@@ -175,7 +172,7 @@ export default function ServicesPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.06} y={30} scale={0.95}>
-              <div className="rounded-2xl bg-white dark:bg-gray-900 p-10 shadow-soft hover:shadow-medium transition-all duration-300 h-full">
+              <div className="h-full rounded-2xl bg-white p-10 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">Engagement Models</h2>
                 <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
                   I can contribute to defined release scopes, ongoing sprint support, or focused QA improvement work depending on the delivery problem.

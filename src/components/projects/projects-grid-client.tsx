@@ -143,25 +143,29 @@ export function ProjectsGridClient() {
               damping: 16,
             }}
             onClick={() => setSelectedProject(project)}
-            className="group h-full rounded-2xl bg-white dark:bg-gray-900 shadow-soft hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 transition-all duration-500 hover:-translate-y-2 flex flex-col cursor-pointer text-left focus-interactive"
+            className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-white text-left shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 focus-interactive dark:bg-gray-900 dark:hover:ring-primary-400/25"
             aria-haspopup="dialog"
             aria-label={`${project.title}. ${project.description}. Open project details.`}
           >
+            <div
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.surface} opacity-70 transition-opacity duration-500 group-hover:opacity-100`}
+              aria-hidden="true"
+            />
             <div className={`relative h-36 bg-gradient-to-br ${project.color} flex items-center justify-center rounded-t-[calc(1rem-1px)]`}>
               <motion.div
                 initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -10 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
                 viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.5, delay: 0.1 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
-                className="text-6xl opacity-90"
+                className="rounded-3xl border border-white/20 bg-black/10 p-4 text-6xl opacity-95 shadow-lg backdrop-blur-sm dark:bg-white/10"
               >
                 {iconMap[project.icon]}
               </motion.div>
               <div className="absolute top-4 right-4 z-10">
                 <span
-                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${project.status === 'Completed'
-                      ? 'bg-white/20 text-white backdrop-blur-md'
-                      : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
+                  className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${project.status === 'Completed'
+                      ? 'bg-slate-900/80 text-white shadow-lg backdrop-blur-md border border-white/20'
+                      : 'bg-amber-100/90 text-amber-900 shadow-lg backdrop-blur-md border border-amber-200'
                     }`}
                 >
                   {project.status}
@@ -169,9 +173,9 @@ export function ProjectsGridClient() {
               </div>
             </div>
 
-            <div className="p-6 space-y-4 flex-1 flex flex-col">
+            <div className="relative z-10 p-6 space-y-4 flex-1 flex flex-col">
               <div className="space-y-1">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
+                <p className={`text-xs font-bold uppercase tracking-[0.2em] ${project.accent}`}>
                   {project.category}
                 </p>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{project.title}</h3>
@@ -188,13 +192,13 @@ export function ProjectsGridClient() {
                 {project.tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-wider rounded shadow-sm"
+                    className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-wider rounded shadow-sm"
                   >
                     {tag}
                   </span>
                 ))}
                 {project.tags.length > 3 && (
-                  <span className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-wider rounded shadow-sm">
+                  <span className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-wider rounded shadow-sm">
                     +{project.tags.length - 3}
                   </span>
                 )}
@@ -255,9 +259,9 @@ export function ProjectsGridClient() {
 
                 <div className="absolute bottom-4 left-6">
                   <span
-                    className={`px-4 py-1 rounded-full text-sm font-semibold shadow-lg ${selectedProject.status === 'Completed'
-                        ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100'
-                        : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100'
+                    className={`px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-xl border ${selectedProject.status === 'Completed'
+                        ? 'bg-slate-900/90 text-white border-white/20'
+                        : 'bg-amber-100 text-amber-900 border-amber-200'
                       }`}
                   >
                     {selectedProject.status}

@@ -4,7 +4,8 @@ import { Section } from '@/components/layout/section'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { HomeHeroSummary } from '@/components/home/home-hero-summary'
 import { HomeProofSections } from '@/components/home/home-proof-sections'
-import { GridBackground, FloatingShapes } from '@/components/ui/backgrounds'
+
+import { homeHero, navigationCards, homeCTA } from '@/data/portfolio-info'
 
 const IconUser = () => (
   <svg className="w-12 h-12 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -34,43 +35,17 @@ const IconContact = () => (
   </svg>
 )
 
-const navigationCards = [
-  {
-    title: 'About Me',
-    description: 'Learn about my background, skills, and experience in software testing',
-    href: '/about',
-    icon: <IconUser />,
-    color: 'from-blue-500 to-blue-600',
-  },
-  {
-    title: 'Projects',
-    description: 'Explore my testing projects, automation frameworks, and case studies',
-    href: '/projects',
-    icon: <IconRocket />,
-    color: 'from-green-500 to-green-600',
-  },
-  {
-    title: 'Resume',
-    description: 'View my professional experience and download my resume',
-    href: '/resume',
-    icon: <IconResume />,
-    color: 'from-orange-500 to-orange-600',
-  },
-  {
-    title: 'Contact',
-    description: 'Start a conversation about QA roles, consulting work, or project collaboration',
-    href: '/contact',
-    icon: <IconContact />,
-    color: 'from-rose-500 to-rose-600',
-  },
-] as const
+const iconMap: Record<string, React.ReactNode> = {
+  User: <IconUser />,
+  Rocket: <IconRocket />,
+  Resume: <IconResume />,
+  Contact: <IconContact />,
+}
 
 export default function Home() {
   return (
     <main className="min-h-screen" id="main-content" role="main">
       <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden" aria-labelledby="hero-heading">
-        <GridBackground />
-        <FloatingShapes />
         <Container>
           <div className="text-center space-y-10">
             <ScrollReveal y={24} scale={0.97} className="space-y-8">
@@ -78,8 +53,8 @@ export default function Home() {
                 id="hero-heading"
                 className="text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 dark:text-gray-100 font-serif tracking-tight"
               >
-                QE & Automation
-                <span className="block text-primary-600 dark:text-primary-400">Engineer</span>
+                {homeHero.title}
+                <span className="block text-primary-600 dark:text-primary-400">{homeHero.subtitle}</span>
               </h1>
 
               <HomeHeroSummary />
@@ -93,14 +68,14 @@ export default function Home() {
               >
                 <Link
                   href="/contact"
-                  className="bg-primary-600 hover:bg-primary-700 text-white px-10 py-4 text-lg font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-glow hover:shadow-glow-lg focus-interactive w-full sm:w-auto"
+                  className="premium-press bg-primary-600 hover:bg-primary-700 text-white px-10 py-4 text-lg font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-glow hover:shadow-glow-lg focus-interactive w-full sm:w-auto"
                   aria-label="Contact Harsha for software testing services"
                 >
                   Get In Touch
                 </Link>
                 <Link
                   href="/resume"
-                  className="bg-white dark:bg-gray-900 border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-10 py-4 text-lg font-bold rounded-full transition-all duration-300 transform hover:scale-105 focus-interactive w-full sm:w-auto"
+                  className="premium-press bg-white dark:bg-gray-900 border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-10 py-4 text-lg font-bold rounded-full transition-all duration-300 transform hover:scale-105 focus-interactive w-full sm:w-auto"
                   aria-label="View Harsha's resume"
                 >
                   View Resume
@@ -139,21 +114,31 @@ export default function Home() {
                   className="block h-full focus-interactive rounded-2xl"
                   aria-label={`Navigate to ${card.title}: ${card.description}`}
                 >
-                  <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-soft hover:shadow-medium transition-all duration-500 group-hover:-translate-y-2 h-full">
+                  <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-8 shadow-soft transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-xl group-hover:ring-2 group-hover:ring-primary-500/20 dark:bg-gray-900 dark:group-hover:ring-primary-400/25">
+                    <div className={`absolute inset-0 bg-gradient-to-br ${card.surface} opacity-70 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true"></div>
                     <div
-                      className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${card.color} opacity-5 group-hover:opacity-10 rounded-bl-full transition-opacity duration-500`}
+                      className={`absolute -right-10 -top-10 h-36 w-36 rounded-full bg-gradient-to-br ${card.color} opacity-15 blur-2xl transition-all duration-500 group-hover:scale-110 group-hover:opacity-25`}
                       aria-hidden="true"
-                    ></div>
+                    />
 
-                    <div className="relative z-10 space-y-6">
-                      <div
-                        className="text-5xl mb-6 transform group-hover:scale-110 transition-transform duration-300"
-                        aria-hidden="true"
-                      >
-                        {card.icon}
+                    <div className="relative z-10 flex h-full flex-col">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <p className={`text-xs font-bold uppercase tracking-[0.24em] ${card.accent}`}>
+                            {card.eyebrow}
+                          </p>
+                        </div>
+                        <div className={`rounded-2xl border border-white/60 bg-white/80 p-3 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 ${card.accent}`}>
+                          <div
+                            className="transform transition-transform duration-300 group-hover:scale-110"
+                            aria-hidden="true"
+                          >
+                            {iconMap[card.icon]}
+                          </div>
+                        </div>
                       </div>
 
-                      <div className="space-y-3">
+                      <div className="mt-8 space-y-3">
                         <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight">
                           {card.title}
                         </h3>
@@ -161,16 +146,19 @@ export default function Home() {
                           {card.description}
                         </p>
                       </div>
-                    </div>
 
-                    <div
-                      className="absolute bottom-6 right-6 transform translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300"
-                      aria-hidden="true"
-                    >
-                      <div className="w-10 h-10 rounded-full bg-primary-600 flex items-center justify-center shadow-glow">
-                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
+                      <div className="mt-8 flex items-center justify-between border-t border-gray-200/70 pt-5 text-sm dark:border-white/10">
+                        <span className={`font-semibold ${card.accent}`}>Explore section</span>
+                        <div
+                          className="transform transition-all duration-300 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        >
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 shadow-glow">
+                            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -187,24 +175,25 @@ export default function Home() {
               id="cta-heading"
               className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6 font-serif"
             >
-              Ready to improve your release confidence?
+              {homeCTA.title}
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Let&apos;s discuss how robust QA strategies and automation can accelerate your software delivery.
+              {homeCTA.description}
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-primary-600 px-10 py-5 text-lg font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow hover:shadow-glow-lg focus-interactive"
+              className="premium-press inline-flex items-center justify-center rounded-full bg-primary-600 px-10 py-5 text-lg font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow hover:shadow-glow-lg focus-interactive"
               aria-label="Get in touch to discuss QA services"
             >
-              Get in touch
+              {homeCTA.buttonText}
               <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </Link>
           </ScrollReveal>
         </Container>
       </Section>
+
     </main>
   )
 }

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { GridBackground, FloatingShapes } from '@/components/ui/backgrounds'
 
 interface SectionProps {
   children: React.ReactNode
@@ -11,11 +12,15 @@ export function Section({ children, className, id }: SectionProps) {
     <section
       id={id}
       className={cn(
-        'py-12 md:py-16 lg:py-20',
+        'relative overflow-hidden py-12 md:py-16 lg:py-20',
         className
       )}
     >
-      {children}
+      <GridBackground />
+      <FloatingShapes />
+      <div className="relative">
+        {children}
+      </div>
     </section>
   )
 }

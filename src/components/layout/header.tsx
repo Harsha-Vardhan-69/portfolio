@@ -51,12 +51,17 @@ export function Header() {
     }
   }, [isMobileMenuOpen])
 
+  const isLinkActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    return pathname === href || pathname.startsWith(`${href}/`)
+  }
+
   return (
     <>
-      {/* Skip to main content link for screen readers */}
+      {/* Skip to main content link for keyboard accessibility */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 px-4 py-2 bg-primary-600 text-white rounded-md font-medium transition-all duration-200 focus-interactive"
+        className="absolute -top-20 left-4 z-[100] px-4 py-2 bg-primary-600 text-white rounded-md font-medium transition-all duration-300 focus:top-4 focus-interactive"
       >
         Skip to main content
       </a>
@@ -70,7 +75,7 @@ export function Header() {
             {/* Logo */}
             <Link 
               href="/" 
-              className="flex items-center space-x-3 group focus-interactive rounded-lg"
+              className="premium-press flex items-center space-x-3 group focus-interactive rounded-lg"
               aria-label="Harsha Vardhan Vallabhaneni - QA Engineer Portfolio, go to homepage"
             >
               <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl shadow-lg transition-all duration-300 group-hover:shadow-xl">
@@ -89,28 +94,31 @@ export function Header() {
               role="navigation"
               aria-label="Main navigation"
             >
-              {navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    'relative py-2 px-3 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive group-nav',
-                    pathname === item.href
-                      ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
-                  )}
-                  aria-current={pathname === item.href ? 'page' : undefined}
-                >
-                  <span className="relative z-10 transition-colors duration-300">{item.name}</span>
-                  <div 
+              {navigation.map((item) => {
+                const active = isLinkActive(item.href)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
                     className={cn(
-                      'absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 dark:bg-primary-400 transition-all duration-300 group-nav-hover:w-full',
-                      pathname === item.href ? 'w-full' : ''
+                      'premium-press relative py-2 px-3 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive group-nav',
+                      active
+                        ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20'
+                        : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100'
                     )}
-                    aria-hidden="true"
-                  ></div>
-                </Link>
-              ))}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    <span className="relative z-10 transition-colors duration-300">{item.name}</span>
+                    <div 
+                      className={cn(
+                        'absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 dark:bg-primary-400 transition-all duration-300 group-nav-hover:w-full',
+                        active ? 'w-full' : ''
+                      )}
+                      aria-hidden="true"
+                    ></div>
+                  </Link>
+                )
+              })}
             </nav>
 
             {/* Right side actions */}
@@ -120,7 +128,7 @@ export function Header() {
               {/* Mobile menu button */}
               <button
                 onClick={toggleMobileMenu}
-                className="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
+                className="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
                 aria-label="Toggle mobile navigation menu"
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-nav"
@@ -137,48 +145,53 @@ export function Header() {
             </div>
           </div>
         </Container>
-      </header>
 
-      {/* Mobile Navigation Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            id="mobile-nav"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden relative z-[45]"
-          >
-            <Container>
-              <nav className="py-6 space-y-3" role="navigation" aria-label="Mobile navigation">
-                {navigation.map((item, index) => (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={closeMobileMenu}
-                      className={cn(
-                        'block py-4 px-5 rounded-xl transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
-                        pathname === item.href
-                          ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 font-bold border-l-4 border-primary-600 dark:border-primary-400 pl-4'
-                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
-                      )}
-                      aria-current={pathname === item.href ? 'page' : undefined}
-                    >
-                      {item.name}
-                    </Link>
-                  </motion.div>
-                ))}
-              </nav>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* Mobile Navigation Menu - Now inside the sticky header */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              id="mobile-nav"
+              initial={{ height: 0 }}
+              animate={{ height: 'auto' }}
+              exit={{ height: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden z-[45]"
+            >
+              <div className="max-h-[calc(100vh-4rem)] overflow-y-auto">
+                <Container>
+                  <nav className="py-6 space-y-3" role="navigation" aria-label="Mobile navigation">
+                    {navigation.map((item, index) => {
+                      const active = isLinkActive(item.href)
+                      return (
+                        <motion.div
+                          key={item.href}
+                          initial={{ y: 14, scale: 0.98 }}
+                          animate={{ y: 0, scale: 1 }}
+                          transition={{ delay: index * 0.04, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          <Link
+                            href={item.href}
+                            onClick={closeMobileMenu}
+                            className={cn(
+                              'premium-press block py-4 px-5 rounded-xl transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
+                              active
+                                ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 font-bold border-l-4 border-primary-600 dark:border-primary-400 pl-4'
+                                : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100'
+                            )}
+                            aria-current={active ? 'page' : undefined}
+                          >
+                            {item.name}
+                          </Link>
+                        </motion.div>
+                      )
+                    })}
+                  </nav>
+                </Container>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   )
 }

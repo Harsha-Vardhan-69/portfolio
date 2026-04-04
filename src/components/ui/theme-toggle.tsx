@@ -43,7 +43,7 @@ export function ThemeToggle() {
       <Button
         variant="ghost"
         size="sm"
-        className="h-9 px-3 text-gray-500 dark:text-gray-400"
+        className="h-9 px-3 text-gray-500 dark:text-gray-300"
         aria-label="Theme toggle loading"
         title="Theme toggle loading"
         disabled

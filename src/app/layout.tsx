@@ -6,6 +6,7 @@ import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { AnimatedBackground } from '@/components/layout/animated-background'
 import { ThemeFaviconSync } from '@/components/layout/theme-favicon-sync'
+import { PremiumPressEffects } from '@/components/ui/premium-press-effects'
 import '@/styles/globals.css'
 
 const inter = Inter({
@@ -83,6 +84,7 @@ export default function RootLayout({
         >
           <PersonalizationProvider>
             <ThemeFaviconSync />
+            <PremiumPressEffects />
             <AnimatedBackground />
             <div className="relative z-10">
               <Header />

@@ -6,7 +6,7 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 
 interface FAQ {
   question: string
-  answer: string
+  answer: React.ReactNode
 }
 
 interface FAQAccordionProps {
@@ -27,7 +27,7 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
 
         return (
           <ScrollReveal key={faq.question} delay={index * 0.05} y={16} scale={0.98}>
-            <div className="rounded-2xl bg-white dark:bg-gray-900 shadow-soft overflow-hidden transition-all duration-300 ring-1 ring-transparent hover:ring-primary-500/20">
+            <div className="overflow-hidden rounded-2xl bg-white shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
               <button
                 type="button"
                 onClick={() => toggleAccordion(index)}
@@ -52,7 +52,7 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: 'easeInOut' }}
                   >
-                    <div className="px-6 pb-6 pt-0 text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                    <div className="px-6 pb-6 pt-0 text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
                       {faq.answer}
                     </div>
                   </motion.div>

@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
+import { StaggerGroup, StaggerItem } from '@/components/ui/stagger-group'
 import { projectsData } from '@/data/portfolio-info'
 
 const IconChip = () => (
@@ -127,85 +128,74 @@ export function ProjectsGridClient() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {filteredProjects.map((project, index) => (
-          <motion.button
-            key={project.id}
-            type="button"
-            initial={{ opacity: 0, y: 52, scale: 0.93 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.58,
-              delay: index * 0.07,
-              type: 'spring',
-              stiffness: 110,
-              damping: 16,
-            }}
-            onClick={() => setSelectedProject(project)}
-            className="group h-full rounded-2xl bg-white dark:bg-gray-900 shadow-soft hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 transition-all duration-500 hover:-translate-y-2 flex flex-col cursor-pointer text-left focus-interactive"
-            aria-haspopup="dialog"
-            aria-label={`${project.title}. ${project.description}. Open project details.`}
-          >
-            <div className={`relative h-36 bg-gradient-to-br ${project.color} flex items-center justify-center rounded-t-[calc(1rem-1px)]`}>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.72, y: 20, rotate: -10 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.5, delay: 0.1 + (index * 0.05), type: 'spring', stiffness: 120, damping: 16 }}
-                className="text-6xl opacity-90"
-              >
-                {iconMap[project.icon]}
-              </motion.div>
-              <div className="absolute top-4 right-4 z-10">
-                <span
-                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${project.status === 'Completed'
-                      ? 'bg-white/20 text-white backdrop-blur-md'
-                      : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-                    }`}
-                >
-                  {project.status}
-                </span>
-              </div>
-            </div>
-
-            <div className="p-6 space-y-4 flex-1 flex flex-col">
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
-                  {project.category}
-                </p>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{project.title}</h3>
-                <p className="text-xs font-semibold text-gray-400 dark:text-gray-500">
-                  {project.duration}
-                </p>
-              </div>
-
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3 flex-1">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {project.tags.slice(0, 3).map((tag) => (
+      <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-8" stagger={0.08}>
+        {filteredProjects.map((project) => (
+          <StaggerItem key={project.id} y={24}>
+            <button
+              type="button"
+              onClick={() => setSelectedProject(project)}
+              className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-white text-left shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 focus-interactive dark:bg-gray-900 dark:hover:ring-primary-400/25"
+              aria-haspopup="dialog"
+              aria-label={`${project.title}. ${project.description}. Open project details.`}
+            >
+              <div
+                className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.surface} opacity-70 transition-opacity duration-500 group-hover:opacity-100`}
+                aria-hidden="true"
+              />
+              <div className={`relative flex h-36 items-center justify-center rounded-t-[calc(1rem-1px)] bg-gradient-to-br ${project.color}`}>
+                <div className="rounded-3xl border border-white/20 bg-black/10 p-4 text-6xl opacity-95 shadow-lg backdrop-blur-sm transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105 dark:bg-white/10">
+                  {iconMap[project.icon]}
+                </div>
+                <div className="absolute top-4 right-4 z-10">
                   <span
-                    key={tag}
-                    className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-wider rounded shadow-sm"
+                    className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${project.status === 'Completed'
+                        ? 'border border-white/20 bg-slate-900/80 text-white shadow-lg backdrop-blur-md'
+                        : 'border border-amber-200 bg-amber-100/90 text-amber-900 shadow-lg backdrop-blur-md'
+                      }`}
                   >
-                    {tag}
+                    {project.status}
                   </span>
-                ))}
-                {project.tags.length > 3 && (
-                  <span className="px-2 py-0.5 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-wider rounded shadow-sm">
-                    +{project.tags.length - 3}
-                  </span>
-                )}
+                </div>
               </div>
-            </div>
-          </motion.button>
+
+              <div className="relative z-10 flex flex-1 flex-col space-y-4 p-6">
+                <div className="space-y-1">
+                  <p className={`text-xs font-bold uppercase tracking-[0.2em] ${project.accent}`}>
+                    {project.category}
+                  </p>
+                  <h3 className="text-xl font-bold leading-tight text-gray-900 dark:text-gray-100">{project.title}</h3>
+                  <p className="text-xs font-semibold text-gray-500 dark:text-gray-300">
+                    {project.duration}
+                  </p>
+                </div>
+
+                <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-gray-500 shadow-sm bg-gray-50 dark:bg-gray-800/50 dark:text-gray-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                  {project.tags.length > 3 && (
+                    <span className="rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-gray-500 shadow-sm bg-gray-50 dark:bg-gray-800/50 dark:text-gray-300">
+                      +{project.tags.length - 3}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </button>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
 
       {filteredProjects.length === 0 && (
-        <p className="text-center py-12 text-gray-500 dark:text-gray-400">No projects found in this category.</p>
+        <p className="text-center py-12 text-gray-500 dark:text-gray-300">No projects found in this category.</p>
       )}
 
       {/* Project Detail Modal */}
@@ -221,9 +211,10 @@ export function ProjectsGridClient() {
             />
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ y: 20, scale: 0.98 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: 20, scale: 0.98 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
               ref={dialogRef}
               role="dialog"
               aria-modal="true"
@@ -234,9 +225,9 @@ export function ProjectsGridClient() {
               {/* Modal Header/Hero */}
               <div className={`relative h-48 md:h-64 bg-gradient-to-br ${selectedProject.color} flex items-center justify-center`}>
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  transition={{ delay: 0.2, type: 'spring' }}
+                  initial={{ y: 14, scale: 0.98 }}
+                  animate={{ y: 0, scale: 1 }}
+                  transition={{ delay: 0.08, duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   className="text-8xl md:text-9xl text-white opacity-90"
                 >
                   {iconMap[selectedProject.icon]}
@@ -255,9 +246,9 @@ export function ProjectsGridClient() {
 
                 <div className="absolute bottom-4 left-6">
                   <span
-                    className={`px-4 py-1 rounded-full text-sm font-semibold shadow-lg ${selectedProject.status === 'Completed'
-                        ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100'
-                        : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100'
+                    className={`px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-xl border ${selectedProject.status === 'Completed'
+                        ? 'bg-slate-900/90 text-white border-white/20'
+                        : 'bg-amber-100 text-amber-900 border-amber-200'
                       }`}
                   >
                     {selectedProject.status}
@@ -276,9 +267,14 @@ export function ProjectsGridClient() {
                       {selectedProject.duration} | {selectedProject.category}
                     </p>
                   </div>
-                  <p id="project-detail-summary" className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p id="project-detail-summary" className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     {selectedProject.description}
                   </p>
+                  {'personalNote' in selectedProject && selectedProject.personalNote && (
+                    <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300">
+                      {selectedProject.personalNote}
+                    </p>
+                  )}
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.tags.map((tag) => (
                       <span
@@ -291,6 +287,39 @@ export function ProjectsGridClient() {
                   </div>
                 </div>
 
+                {('repoUrl' in selectedProject && selectedProject.repoUrl) || ('deploymentUrl' in selectedProject && selectedProject.deploymentUrl) ? (
+                  <div className="space-y-4">
+                    <h4 className="text-lg font-bold text-gray-900 dark:text-gray-100 border-b border-gray-100 dark:border-gray-800 pb-2 flex items-center gap-2">
+                      <svg className="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5M10.172 13.828a4 4 0 010-5.656l3-3a4 4 0 115.656 5.656l-1.5 1.5" />
+                      </svg>
+                      Repository & Deployment
+                    </h4>
+                    <div className="flex flex-wrap gap-3">
+                      {'repoUrl' in selectedProject && selectedProject.repoUrl && (
+                        <a
+                          href={selectedProject.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="premium-press inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+                        >
+                          GitHub
+                        </a>
+                      )}
+                      {'deploymentUrl' in selectedProject && selectedProject.deploymentUrl && (
+                        <a
+                          href={selectedProject.deploymentUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="premium-press inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-2 text-sm font-semibold text-primary-700 shadow-sm transition-colors hover:bg-primary-100 dark:border-primary-900/40 dark:bg-primary-900/20 dark:text-primary-300 dark:hover:bg-primary-900/30"
+                        >
+                          Vercel
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ) : null}
+
                 {selectedProject.architecture && (
                   <div className="space-y-4">
                     <h4 className="text-lg font-bold text-gray-900 dark:text-gray-100 border-b border-gray-100 dark:border-gray-800 pb-2 flex items-center gap-2">
@@ -299,7 +328,7 @@ export function ProjectsGridClient() {
                       </svg>
                       Architecture & System Context
                     </h4>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                       {selectedProject.architecture}
                     </p>
                   </div>
@@ -315,7 +344,7 @@ export function ProjectsGridClient() {
                     </h4>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {selectedProject.testingScope.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
+                        <li key={idx} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
                           <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary-500 flex-shrink-0"></span>
                           {item}
                         </li>
@@ -332,11 +361,8 @@ export function ProjectsGridClient() {
                     Key Highlights & Impact
                   </h4>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {selectedProject.highlights.map((highlight, idx) => (
-                      <motion.li
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.3 + (idx * 0.1) }}
+                    {selectedProject.highlights.map((highlight) => (
+                      <li
                         key={highlight}
                         className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50 shadow-sm"
                       >
@@ -346,7 +372,7 @@ export function ProjectsGridClient() {
                           </svg>
                         </span>
                         <span className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed font-medium">{highlight}</span>
-                      </motion.li>
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -368,6 +394,25 @@ export function ProjectsGridClient() {
                         </div>
                       ))}
                     </div>
+                  </div>
+                )}
+
+                {'recentUpdates' in selectedProject && selectedProject.recentUpdates && selectedProject.recentUpdates.length > 0 && (
+                  <div className="space-y-4">
+                    <h4 className="text-lg font-bold text-gray-900 dark:text-gray-100 border-b border-gray-100 dark:border-gray-800 pb-2 flex items-center gap-2">
+                      <svg className="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      Recent Iteration Work
+                    </h4>
+                    <ul className="space-y-3">
+                      {selectedProject.recentUpdates.map((item) => (
+                        <li key={item} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-500" aria-hidden="true"></span>
+                          <span className="leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>

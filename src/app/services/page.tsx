@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden">
+      <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
           <div className="text-center space-y-10 max-w-4xl mx-auto">
             <ScrollReveal y={24} scale={0.97} className="space-y-8">

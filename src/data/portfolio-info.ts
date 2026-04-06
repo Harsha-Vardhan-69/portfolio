@@ -221,6 +221,18 @@ export const navigationCards = [
     border: 'border-blue-200/80 dark:border-blue-500/30',
   },
   {
+    eyebrow: 'What I Offer',
+    title: 'Services',
+    description: 'Explore my QA automation, API testing, and release support services',
+    featured: false,
+    href: '/services',
+    icon: 'Briefcase',
+    color: 'from-purple-500 to-purple-600',
+    accent: 'text-purple-700 dark:text-purple-300',
+    surface: 'from-purple-500/15 via-purple-100/80 to-white dark:from-purple-500/15 dark:via-purple-950/40 dark:to-gray-900',
+    border: 'border-purple-200/80 dark:border-purple-500/30',
+  },
+  {
     eyebrow: 'Case Studies',
     title: 'Projects',
     description: 'Explore my testing projects, automation frameworks, and case studies',

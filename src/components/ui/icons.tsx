@@ -53,9 +53,9 @@ export const IconMobile = ({ className }: IconProps) => (
   </svg>
 )
 
-export const IconShield = ({ className }: IconProps) => (
-  <svg className={cn("w-12 h-12 text-white", className)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3 5 6v6a11 11 0 0 0 7 9 11 11 0 0 0 7-9V6z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.5 11.2 15 15 10" />
+export const IconBriefcase = ({ className }: IconProps) => (
+  <svg className={cn("w-12 h-12 text-purple-700 dark:text-purple-300", className)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
   </svg>
 )

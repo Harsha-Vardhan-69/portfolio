@@ -8,7 +8,8 @@ import {
   IconUser,
   IconRocket,
   IconResume,
-  IconContact
+  IconContact,
+  IconBriefcase
 } from '@/components/ui/icons'
 
 import { homeHero, navigationCards, homeCTA } from '@/data/portfolio-info'
@@ -18,12 +19,13 @@ const iconMap: Record<string, React.ReactNode> = {
   Rocket: <IconRocket />,
   Resume: <IconResume />,
   Contact: <IconContact />,
+  Briefcase: <IconBriefcase />,
 }
 
 export default function Home() {
   return (
     <main className="min-h-screen" id="main-content" role="main">
-      <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden" aria-labelledby="hero-heading">
+      <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32" aria-labelledby="hero-heading">
         <Container>
           <div className="text-center space-y-10">
             <ScrollReveal y={24} scale={0.97} className="space-y-8">
@@ -81,7 +83,7 @@ export default function Home() {
           </ScrollReveal>
 
           <nav
-            className="grid grid-cols-1 md:grid-cols-12 gap-8"
+            className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5"
             role="navigation"
             aria-labelledby="explore-heading"
           >
@@ -89,7 +91,7 @@ export default function Home() {
               return (
                 <ScrollReveal 
                   key={card.href} 
-                  className="group h-full md:col-span-6 lg:col-span-3"
+                  className="group h-full"
                   y={26} 
                   delay={index * 0.05} 
                   scale={0.96}
@@ -99,7 +101,7 @@ export default function Home() {
                     className="block h-full focus-interactive rounded-[2rem]"
                     aria-label={`Navigate to ${card.title}: ${card.description}`}
                   >
-                    <div className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white p-8 shadow-soft transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-xl group-hover:ring-2 group-hover:ring-primary-500/20 dark:bg-gray-900 dark:group-hover:ring-primary-400/25">
+                    <div className="relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[2rem] bg-white p-7 shadow-soft transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-xl group-hover:ring-2 group-hover:ring-primary-500/20 dark:bg-gray-900 dark:group-hover:ring-primary-400/25">
                       <div className={`absolute inset-0 bg-gradient-to-br ${card.surface} opacity-70 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true"></div>
                       <div
                         className={`absolute -right-10 -top-10 h-48 w-48 rounded-full bg-gradient-to-br ${card.color} opacity-15 blur-3xl transition-all duration-500 group-hover:scale-110 group-hover:opacity-25`}
@@ -123,16 +125,16 @@ export default function Home() {
                           </div>
                         </div>
 
-                        <div className="mt-8 space-y-3 flex-grow">
+                        <div className="mt-7 flex-grow space-y-3">
                           <h3 className="font-bold text-xl text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight">
                             {card.title}
                           </h3>
-                          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed transition-colors duration-300">
+                          <p className="max-w-[18ch] text-sm text-gray-600 dark:text-gray-300 leading-relaxed transition-colors duration-300">
                             {card.description}
                           </p>
                         </div>
 
-                        <div className="mt-8 flex items-center justify-between border-t border-gray-200/70 pt-5 text-sm dark:border-white/10">
+                        <div className="mt-7 flex items-center justify-between border-t border-gray-200/70 pt-5 text-sm dark:border-white/10">
                           <span className={`font-semibold ${card.accent}`}>Explore section</span>
                           <div
                             className="transform transition-all duration-300 group-hover:translate-x-1"

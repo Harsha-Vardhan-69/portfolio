@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden">
+      <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center relative z-10">
             <div className="space-y-10">

@@ -30,7 +30,7 @@ export function HomeProofSections() {
 
                   <div className="relative z-10 flex flex-col h-full">
                     <p className={`text-4xl md:text-5xl font-bold transition-transform duration-500 group-hover:scale-110 origin-left ${metric.accent}`}>{metric.value}</p>
-                    <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-300">
+                    <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-gray-600 dark:text-gray-300">
                       Outcome
                     </p>
                     <p className="mt-3 text-lg font-bold text-gray-900 dark:text-gray-100 leading-tight group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">{metric.label}</p>
@@ -60,7 +60,7 @@ export function HomeProofSections() {
                     <span className={`relative z-10 inline-flex rounded-full border border-white/60 bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 ${study.accent}`}>
                       {study.eyebrow}
                     </span>
-                    <span className="relative z-10 text-xs font-bold uppercase tracking-[0.1em] text-gray-500 dark:text-gray-300">Case Study</span>
+                    <span className="relative z-10 text-xs font-bold uppercase tracking-[0.1em] text-gray-600 dark:text-gray-300">Case Study</span>
                   </div>
 
                   <div className="relative z-10">

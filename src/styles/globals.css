@@ -8,8 +8,10 @@
 :root {
   --color-bg: #fafafa;
   --color-surface: #f8fafc;
-  --color-text: #0f172a; /* Better contrast - darker */
-  --color-text-muted: #475569; /* Better contrast - darker */
+  --color-text: #0f172a;
+  /* Better contrast - darker */
+  --color-text-muted: #475569;
+  /* Better contrast - darker */
   --color-border: #e2e8f0;
   --color-primary: #6366f1;
   --color-primary-hover: #4f46e5;
@@ -42,8 +44,10 @@
   /* Dark theme colors */
   --color-bg: #0f172a;
   --color-surface: #1a1a1a;
-  --color-text: #f8fafc; /* Better contrast - lighter */
-  --color-text-muted: #cbd5e1; /* Better contrast - lighter */
+  --color-text: #f8fafc;
+  /* Better contrast - lighter */
+  --color-text-muted: #cbd5e1;
+  /* Better contrast - lighter */
   --color-border: #334155;
   --color-primary: #6366f1;
   --color-primary-hover: #8b5cf6;
@@ -85,7 +89,7 @@ html {
   html {
     scroll-behavior: auto;
   }
-  
+
   *,
   *::before,
   *::after {
@@ -165,6 +169,7 @@ button:active,
     transform: scale(0.18);
     opacity: 0.85;
   }
+
   100% {
     transform: scale(1);
     opacity: 0;
@@ -297,15 +302,49 @@ button:active,
   animation: sparkle 5.5s ease-in-out infinite;
 }
 
-.site-background-dot--one { top: 14%; left: 24%; animation-delay: -1s; }
-.site-background-dot--two { top: 28%; right: 18%; animation-delay: -3s; }
-.site-background-dot--three { top: 44%; left: 8%; animation-delay: -4.5s; }
-.site-background-dot--four { top: 62%; right: 34%; animation-delay: -2.2s; }
-.site-background-dot--five { bottom: 18%; right: 12%; animation-delay: -5.2s; }
-.site-background-dot--six { bottom: 26%; left: 38%; animation-delay: -6.2s; }
+.site-background-dot--one {
+  top: 14%;
+  left: 24%;
+  animation-delay: -1s;
+}
+
+.site-background-dot--two {
+  top: 28%;
+  right: 18%;
+  animation-delay: -3s;
+}
+
+.site-background-dot--three {
+  top: 44%;
+  left: 8%;
+  animation-delay: -4.5s;
+}
+
+.site-background-dot--four {
+  top: 62%;
+  right: 34%;
+  animation-delay: -2.2s;
+}
+
+.site-background-dot--five {
+  bottom: 18%;
+  right: 12%;
+  animation-delay: -5.2s;
+}
+
+.site-background-dot--six {
+  bottom: 26%;
+  left: 38%;
+  animation-delay: -6.2s;
+}
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 600;
   line-height: 1.3;
@@ -315,19 +354,53 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Specific heading sizes for better hierarchy */
-h1 { font-size: 2.5rem; font-weight: 700; }
-h2 { font-size: 2rem; font-weight: 600; }
-h3 { font-size: 1.5rem; font-weight: 600; }
-h4 { font-size: 1.25rem; font-weight: 600; }
-h5 { font-size: 1.125rem; font-weight: 600; }
-h6 { font-size: 1rem; font-weight: 600; }
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+h5 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+h6 {
+  font-size: 1rem;
+  font-weight: 600;
+}
 
 /* Responsive typography */
 @media (max-width: 640px) {
-  h1 { font-size: 2rem; }
-  h2 { font-size: 1.75rem; }
-  h3 { font-size: 1.375rem; }
-  body { font-size: 0.95rem; }
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+  }
+
+  body {
+    font-size: 0.95rem;
+  }
 }
 
 /* Improved text contrast and readability */
@@ -367,7 +440,9 @@ h6 { font-size: 1rem; font-weight: 600; }
 }
 
 /* Enhanced readability for small text */
-small, .text-xs, .text-sm {
+small,
+.text-xs,
+.text-sm {
   line-height: 1.5;
   font-weight: 500;
 }
@@ -386,11 +461,12 @@ a:focus-visible {
 }
 
 /* Better spacing for content */
-.prose p + p {
+.prose p+p {
   margin-top: 1.5rem;
 }
 
-.prose ul, .prose ol {
+.prose ul,
+.prose ol {
   margin: 1.5rem 0;
   padding-left: 1.5rem;
 }
@@ -401,7 +477,8 @@ a:focus-visible {
 }
 
 /* Code blocks */
-pre, code {
+pre,
+code {
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
@@ -459,7 +536,7 @@ pre, code {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
   transition: left 0.5s;
 }
 
@@ -514,24 +591,35 @@ pre, code {
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @keyframes drift {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
+
   50% {
     transform: translate3d(0, -32px, 0) scale(1.1);
   }
 }
 
 @keyframes pulse-ring {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     opacity: 0.26;
   }
+
   50% {
     transform: scale(1.18);
     opacity: 0.46;
@@ -539,10 +627,13 @@ pre, code {
 }
 
 @keyframes sparkle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) scale(1);
     opacity: 0.32;
   }
+
   50% {
     transform: translateY(-14px) scale(1.6);
     opacity: 0.8;
@@ -550,10 +641,13 @@ pre, code {
 }
 
 @keyframes sway-square {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     opacity: 0.3;
   }
+
   50% {
     transform: translate3d(0, -18px, 0) rotate(20deg) scale(1.1);
     opacity: 0.52;
@@ -581,20 +675,26 @@ pre, code {
 
 /* Print styles */
 @media print {
-  header, footer, nav, button, .btn, .no-print {
+
+  header,
+  footer,
+  nav,
+  button,
+  .btn,
+  .no-print {
     display: none !important;
   }
-  
+
   body {
     background: white !important;
     color: black !important;
   }
-  
+
   a {
     color: black !important;
     text-decoration: none;
   }
-  
+
   main {
     padding: 0 1.5rem;
   }

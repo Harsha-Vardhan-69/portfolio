@@ -4,6 +4,7 @@ import { Section } from '@/components/layout/section'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { HomeHeroSummary } from '@/components/home/home-hero-summary'
 import { HomeProofSections } from '@/components/home/home-proof-sections'
+import { cn } from '@/lib/utils'
 
 import { homeHero, navigationCards, homeCTA } from '@/data/portfolio-info'
 
@@ -103,68 +104,87 @@ export default function Home() {
           </ScrollReveal>
 
           <nav
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+            className="grid grid-cols-1 md:grid-cols-12 gap-8"
             role="navigation"
             aria-labelledby="explore-heading"
           >
-            {navigationCards.map((card, index) => (
-              <ScrollReveal key={card.href} className="group h-full" y={26} delay={index * 0.05} scale={0.96}>
-                <Link
-                  href={card.href}
-                  className="block h-full focus-interactive rounded-2xl"
-                  aria-label={`Navigate to ${card.title}: ${card.description}`}
+            {navigationCards.map((card, index) => {
+              // Break the grid: Projects spans 2/3 on desktop, others fill
+              const isProjects = card.title === 'Projects';
+              return (
+                <ScrollReveal 
+                  key={card.href} 
+                  className={cn(
+                    "group h-full",
+                    isProjects ? "md:col-span-12 lg:col-span-6" : "md:col-span-6 lg:col-span-3"
+                  )} 
+                  y={26} 
+                  delay={index * 0.05} 
+                  scale={0.96}
                 >
-                  <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-8 shadow-soft transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-xl group-hover:ring-2 group-hover:ring-primary-500/20 dark:bg-gray-900 dark:group-hover:ring-primary-400/25">
-                    <div className={`absolute inset-0 bg-gradient-to-br ${card.surface} opacity-70 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true"></div>
-                    <div
-                      className={`absolute -right-10 -top-10 h-36 w-36 rounded-full bg-gradient-to-br ${card.color} opacity-15 blur-2xl transition-all duration-500 group-hover:scale-110 group-hover:opacity-25`}
-                      aria-hidden="true"
-                    />
+                  <Link
+                    href={card.href}
+                    className="block h-full focus-interactive rounded-2xl"
+                    aria-label={`Navigate to ${card.title}: ${card.description}`}
+                  >
+                    <div className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white p-8 shadow-soft transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-xl group-hover:ring-2 group-hover:ring-primary-500/20 dark:bg-gray-900 dark:group-hover:ring-primary-400/25">
+                      <div className={`absolute inset-0 bg-gradient-to-br ${card.surface} opacity-70 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true"></div>
+                      <div
+                        className={`absolute -right-10 -top-10 h-48 w-48 rounded-full bg-gradient-to-br ${card.color} opacity-15 blur-3xl transition-all duration-500 group-hover:scale-110 group-hover:opacity-25`}
+                        aria-hidden="true"
+                      />
 
-                    <div className="relative z-10 flex h-full flex-col">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <p className={`text-xs font-bold uppercase tracking-[0.24em] ${card.accent}`}>
-                            {card.eyebrow}
-                          </p>
-                        </div>
-                        <div className={`rounded-2xl border border-white/60 bg-white/80 p-3 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 ${card.accent}`}>
-                          <div
-                            className="transform transition-transform duration-300 group-hover:scale-110"
-                            aria-hidden="true"
-                          >
-                            {iconMap[card.icon]}
+                      <div className="relative z-10 flex h-full flex-col">
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <p className={`text-xs font-bold uppercase tracking-[0.24em] ${card.accent}`}>
+                              {card.eyebrow}
+                            </p>
+                          </div>
+                          <div className={`rounded-2xl border border-white/60 bg-white/80 p-3 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 ${card.accent}`}>
+                            <div
+                              className="transform transition-transform duration-300 group-hover:scale-110"
+                              aria-hidden="true"
+                            >
+                              {iconMap[card.icon]}
+                            </div>
                           </div>
                         </div>
-                      </div>
 
-                      <div className="mt-8 space-y-3">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight">
-                          {card.title}
-                        </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed transition-colors duration-300">
-                          {card.description}
-                        </p>
-                      </div>
+                        <div className="mt-8 space-y-3 flex-grow">
+                          <h3 className={cn(
+                            "font-bold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight",
+                            isProjects ? "text-2xl md:text-3xl" : "text-xl"
+                          )}>
+                            {card.title}
+                          </h3>
+                          <p className={cn(
+                            "text-gray-600 dark:text-gray-300 leading-relaxed transition-colors duration-300",
+                            isProjects ? "text-base max-w-lg" : "text-sm"
+                          )}>
+                            {card.description}
+                          </p>
+                        </div>
 
-                      <div className="mt-8 flex items-center justify-between border-t border-gray-200/70 pt-5 text-sm dark:border-white/10">
-                        <span className={`font-semibold ${card.accent}`}>Explore section</span>
-                        <div
-                          className="transform transition-all duration-300 group-hover:translate-x-1"
-                          aria-hidden="true"
-                        >
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 shadow-glow">
-                            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
+                        <div className="mt-8 flex items-center justify-between border-t border-gray-200/70 pt-5 text-sm dark:border-white/10">
+                          <span className={`font-semibold ${card.accent}`}>Explore section</span>
+                          <div
+                            className="transform transition-all duration-300 group-hover:translate-x-1"
+                            aria-hidden="true"
+                          >
+                            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-600 shadow-glow">
+                              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                              </svg>
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </Link>
-              </ScrollReveal>
-            ))}
+                  </Link>
+                </ScrollReveal>
+              );
+            })}
           </nav>
         </Container>
       </Section>

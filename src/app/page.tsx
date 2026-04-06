@@ -5,36 +5,14 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { HomeHeroSummary } from '@/components/home/home-hero-summary'
 import { HomeProofSections } from '@/components/home/home-proof-sections'
 import { cn } from '@/lib/utils'
+import {
+  IconUser,
+  IconRocket,
+  IconResume,
+  IconContact
+} from '@/components/ui/icons'
 
 import { homeHero, navigationCards, homeCTA } from '@/data/portfolio-info'
-
-const IconUser = () => (
-  <svg className="w-12 h-12 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M4 21a8 8 0 0 1 16 0" />
-  </svg>
-)
-
-const IconRocket = () => (
-  <svg className="w-12 h-12 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M14 4.1 9.2 8.9a3 3 0 0 0-.7 1.2L7.6 13a.6.6 0 0 0 .7.7l2.9-.9a3 3 0 0 0 1.2-.7l4.8-4.8" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 5c1.5 1.5 1 4.5-.9 6.4s-4.9 2.4-6.4.9c-1.5-1.5-1-4.5.9-6.4S13.5 3.5 15 5ZM9 15l-2.5 2.5A2.1 2.1 0 0 0 9 20l2.5-2.5M5 13l-2 2" />
-  </svg>
-)
-
-const IconResume = () => (
-  <svg className="w-12 h-12 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M14 3v4h4M9 13h6M9 17h3M9 9h2" />
-  </svg>
-)
-
-const IconContact = () => (
-  <svg className="w-12 h-12 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M7 10h10M7 14h6" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
-  </svg>
-)
 
 const iconMap: Record<string, React.ReactNode> = {
   User: <IconUser />,
@@ -109,14 +87,13 @@ export default function Home() {
             aria-labelledby="explore-heading"
           >
             {navigationCards.map((card, index) => {
-              // Break the grid: Projects spans 2/3 on desktop, others fill
-              const isProjects = card.title === 'Projects';
+              const isFeatured = card.featured
               return (
                 <ScrollReveal 
                   key={card.href} 
                   className={cn(
                     "group h-full",
-                    isProjects ? "md:col-span-12 lg:col-span-6" : "md:col-span-6 lg:col-span-3"
+                    isFeatured ? "md:col-span-12 lg:col-span-6" : "md:col-span-6 lg:col-span-2"
                   )} 
                   y={26} 
                   delay={index * 0.05} 
@@ -124,7 +101,7 @@ export default function Home() {
                 >
                   <Link
                     href={card.href}
-                    className="block h-full focus-interactive rounded-2xl"
+                    className="block h-full focus-interactive rounded-[2rem]"
                     aria-label={`Navigate to ${card.title}: ${card.description}`}
                   >
                     <div className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white p-8 shadow-soft transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-xl group-hover:ring-2 group-hover:ring-primary-500/20 dark:bg-gray-900 dark:group-hover:ring-primary-400/25">
@@ -154,13 +131,13 @@ export default function Home() {
                         <div className="mt-8 space-y-3 flex-grow">
                           <h3 className={cn(
                             "font-bold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight",
-                            isProjects ? "text-2xl md:text-3xl" : "text-xl"
+                            isFeatured ? "text-2xl md:text-3xl" : "text-xl"
                           )}>
                             {card.title}
                           </h3>
                           <p className={cn(
                             "text-gray-600 dark:text-gray-300 leading-relaxed transition-colors duration-300",
-                            isProjects ? "text-base max-w-lg" : "text-sm"
+                            isFeatured ? "text-base max-w-lg" : "text-sm"
                           )}>
                             {card.description}
                           </p>

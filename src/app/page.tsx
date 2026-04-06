@@ -4,7 +4,6 @@ import { Section } from '@/components/layout/section'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { HomeHeroSummary } from '@/components/home/home-hero-summary'
 import { HomeProofSections } from '@/components/home/home-proof-sections'
-import { cn } from '@/lib/utils'
 import {
   IconUser,
   IconRocket,
@@ -33,7 +32,7 @@ export default function Home() {
                 className="text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 dark:text-gray-100 font-serif tracking-tight"
               >
                 {homeHero.title}
-                <span className="block text-primary-600 dark:text-primary-400">{homeHero.subtitle}</span>
+                <span className="block text-primary-700 dark:text-primary-400">{homeHero.subtitle}</span>
               </h1>
 
               <HomeHeroSummary />
@@ -87,14 +86,10 @@ export default function Home() {
             aria-labelledby="explore-heading"
           >
             {navigationCards.map((card, index) => {
-              const isFeatured = card.featured
               return (
                 <ScrollReveal 
                   key={card.href} 
-                  className={cn(
-                    "group h-full",
-                    isFeatured ? "md:col-span-12 lg:col-span-6" : "md:col-span-6 lg:col-span-2"
-                  )} 
+                  className="group h-full md:col-span-6 lg:col-span-3"
                   y={26} 
                   delay={index * 0.05} 
                   scale={0.96}
@@ -129,16 +124,10 @@ export default function Home() {
                         </div>
 
                         <div className="mt-8 space-y-3 flex-grow">
-                          <h3 className={cn(
-                            "font-bold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight",
-                            isFeatured ? "text-2xl md:text-3xl" : "text-xl"
-                          )}>
+                          <h3 className="font-bold text-xl text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300 leading-tight">
                             {card.title}
                           </h3>
-                          <p className={cn(
-                            "text-gray-600 dark:text-gray-300 leading-relaxed transition-colors duration-300",
-                            isFeatured ? "text-base max-w-lg" : "text-sm"
-                          )}>
+                          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed transition-colors duration-300">
                             {card.description}
                           </p>
                         </div>

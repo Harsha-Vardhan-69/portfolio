@@ -117,11 +117,11 @@ export function ResumeActions() {
         <AnimatePresence>
           {isDropdownOpen && (
             <motion.div
-              initial={{ y: 12, scale: 0.98 }}
-              animate={{ y: 4, scale: 1 }}
-              exit={{ y: 12, scale: 0.98 }}
+              initial={{ opacity: 0, x: 8, y: 0, scale: 0.98 }}
+              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 8, y: 0, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute z-50 mt-2 w-full sm:w-48 bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden"
+              className="absolute right-0 top-full z-50 mt-2 w-full rounded-xl bg-white shadow-xl overflow-hidden sm:left-full sm:right-auto sm:top-0 sm:mt-0 sm:ml-2 sm:w-48 dark:bg-gray-800"
             >
               <div className="py-1" role="menu" aria-orientation="vertical">
                 <a

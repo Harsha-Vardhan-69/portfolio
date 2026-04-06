@@ -3,6 +3,7 @@ import { Container } from '@/components/layout/container'
 import { Section } from '@/components/layout/section'
 import { SectionHeading } from '@/components/layout/section-heading'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
+import { cn } from '@/lib/utils'
 import { impactMetrics, featuredCaseStudies, coreCapabilities, availabilityData } from '@/data/portfolio-info'
 
 export function HomeProofSections() {
@@ -23,18 +24,18 @@ export function HomeProofSections() {
             {impactMetrics.map((metric, index) => (
               <ScrollReveal key={metric.label} y={22} delay={index * 0.05} scale={0.96}>
                 <article
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-6 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-8 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25"
                 >
                   <div className={`absolute inset-0 bg-gradient-to-br ${metric.surface} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} aria-hidden="true" />
-                  <div className={`absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r ${metric.surface} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} aria-hidden="true" />
+                  <div className={`absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r ${metric.surface} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} aria-hidden="true" />
 
                   <div className="relative z-10 flex flex-col h-full">
                     <p className={`text-4xl md:text-5xl font-bold transition-transform duration-500 group-hover:scale-110 origin-left ${metric.accent}`}>{metric.value}</p>
-                    <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-gray-600 dark:text-gray-300">
+                    <p className={cn("mt-5 text-xs font-bold uppercase tracking-[0.24em]", metric.accent)}>
                       Outcome
                     </p>
-                    <p className="mt-3 text-lg font-bold text-gray-900 dark:text-gray-100 leading-tight group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">{metric.label}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300 flex-1">{metric.context}</p>
+                    <p className="mt-4 text-lg font-bold text-gray-900 dark:text-gray-100 leading-tight group-hover:text-primary-700 dark:group-hover:text-primary-400 transition-colors duration-300">{metric.label}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300 flex-1">{metric.context}</p>
                   </div>
                 </article>
               </ScrollReveal>
@@ -60,7 +61,7 @@ export function HomeProofSections() {
                     <span className={`relative z-10 inline-flex rounded-full border border-white/60 bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 ${study.accent}`}>
                       {study.eyebrow}
                     </span>
-                    <span className="relative z-10 text-xs font-bold uppercase tracking-[0.1em] text-gray-600 dark:text-gray-300">Case Study</span>
+                    <span className={cn("relative z-10 text-xs font-bold uppercase tracking-[0.1em]", study.accent)}>Case Study</span>
                   </div>
 
                   <div className="relative z-10">

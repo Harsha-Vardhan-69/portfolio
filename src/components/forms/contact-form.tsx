@@ -1,10 +1,9 @@
 'use client'
 
-import { useActionState, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { usePersonalization } from '@/contexts/personalization-context'
 import { Button } from '@/components/ui/button'
-import { sendContactMessage, FormState } from '@/app/api/contact/actions'
 
 interface ContactFormProps {
   onSuccess?: () => void
@@ -12,35 +11,113 @@ interface ContactFormProps {
   className?: string
 }
 
-const initialState: FormState = {
-  success: false,
-  message: '',
+type FormState = {
+  success: boolean
+  message: string
+  errors?: Partial<Record<'name' | 'email' | 'subject' | 'message', string[]>>
 }
 
 export function ContactForm({ onSuccess, onError, className = '' }: ContactFormProps) {
   const { visitorName } = usePersonalization()
-  const [state, formAction, isPending] = useActionState(sendContactMessage, initialState)
   const formRef = useRef<HTMLFormElement>(null)
-  const lastProcessedStateRef = useRef<FormState>(initialState)
   const [messageLength, setMessageLength] = useState(0)
+  const [state, setState] = useState<FormState>({ success: false, message: '' })
+  const [isPending, setIsPending] = useState(false)
 
   useEffect(() => {
-    // Only process if the state object is actually different from what we last handled
-    if (state !== lastProcessedStateRef.current) {
-      if (state.success) {
-        onSuccess?.()
-        formRef.current?.reset()
-      } else if (state.message && !state.success) {
-        onError?.(state.message)
-      }
-      lastProcessedStateRef.current = state
+    if (state.success) {
+      onSuccess?.()
+      formRef.current?.reset()
+      setMessageLength(0)
+    } else if (state.message) {
+      onError?.(state.message)
     }
   }, [state, onSuccess, onError])
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setIsPending(true)
+    setState({ success: false, message: '', errors: {} })
+
+    const formData = new FormData(event.currentTarget)
+    const payload = {
+      name: String(formData.get('name') || ''),
+      email: String(formData.get('email') || ''),
+      subject: String(formData.get('subject') || ''),
+      message: String(formData.get('message') || ''),
+      honeypot: String(formData.get('website') || ''),
+    }
+
+    const fieldErrors: FormState['errors'] = {}
+
+    if (payload.name.trim().length < 2) {
+      fieldErrors.name = ['Name must be at least 2 characters']
+    }
+    if (!payload.email.trim()) {
+      fieldErrors.email = ['Email is required']
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email.trim())) {
+      fieldErrors.email = ['Invalid email address']
+    }
+    if (payload.subject.trim().length < 5) {
+      fieldErrors.subject = ['Subject must be at least 5 characters']
+    }
+    if (payload.message.trim().length < 10) {
+      fieldErrors.message = ['Message must be at least 10 characters']
+    } else if (payload.message.trim().length > 500) {
+      fieldErrors.message = ['Message must be 500 characters or less']
+    }
+
+    if (Object.keys(fieldErrors).length > 0) {
+      setState({
+        success: false,
+        message: 'Please check the form for errors.',
+        errors: fieldErrors,
+      })
+      setIsPending(false)
+      return
+    }
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
+
+      const result = (await response.json().catch(() => ({}))) as { error?: string; status?: string }
+
+      if (!response.ok) {
+        setState({
+          success: false,
+          message: result.error || 'Message could not be sent right now. Please try again later.',
+          errors: {},
+        })
+        return
+      }
+
+      setState({
+        success: true,
+        message: 'Thank you! Your message has been sent successfully.',
+        errors: {},
+      })
+    } catch {
+      setState({
+        success: false,
+        message: 'Network error. Please try again later.',
+        errors: {},
+      })
+    } finally {
+      setIsPending(false)
+    }
+  }
 
   return (
     <form
       ref={formRef}
-      action={formAction}
+      onSubmit={handleSubmit}
       className={`space-y-6 ${className}`}
       noValidate
     >

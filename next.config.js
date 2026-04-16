@@ -56,6 +56,10 @@ const nextConfig = {
   },
 
   async headers() {
+    if (!isProduction) {
+      return []
+    }
+
     return [
       {
         // Exempt PDF files from receiving aggressive security headers.

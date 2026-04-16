@@ -3,9 +3,10 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
+import { RESUME_FILES } from '@/lib/resume-config'
 
-const RESUME_PDF_PATH = '/HarshaVardhan_QA_Engineer_Resume.pdf'
-const RESUME_DOCX_PATH = '/HarshaVardhan_QA_Engineer_Resume.docx'
+const RESUME_PDF_PATH = RESUME_FILES.pdf.apiPath
+const RESUME_DOCX_PATH = RESUME_FILES.docx.apiPath
 
 export function ResumeActions() {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -125,7 +126,7 @@ export function ResumeActions() {
             >
               <div className="py-1" role="menu" aria-orientation="vertical">
                 <a
-                  href={RESUME_PDF_PATH}
+                  href={`${RESUME_PDF_PATH}?download=1`}
                   download
                   className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   role="menuitem"
@@ -137,7 +138,7 @@ export function ResumeActions() {
                   PDF Format (.pdf)
                 </a>
                 <a
-                  href={RESUME_DOCX_PATH}
+                  href={`${RESUME_DOCX_PATH}?download=1`}
                   download
                   className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors border-t border-gray-100 dark:border-gray-700"
                   role="menuitem"

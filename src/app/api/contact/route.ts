@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 type ContactRequest = {
   name: string
   email: string
+  subject: string
   company?: string
   role?: string
   message: string
@@ -125,6 +126,7 @@ export async function POST(request: Request) {
 
   const name = sanitizeSingleLine(body.name || '', 100)
   const email = sanitizeSingleLine(body.email || '', 254).toLowerCase()
+  const subject = sanitizeSingleLine(body.subject || '', 150)
   const company = sanitizeSingleLine(body.company || '', 100)
   const role = sanitizeSingleLine(body.role || '', 100)
   const rawMessage = body.message || ''
@@ -134,6 +136,8 @@ export async function POST(request: Request) {
   if (!name) errors.push('Name is required')
   if (!email) errors.push('Email is required')
   if (email && !isValidEmail(email)) errors.push('Email is invalid')
+  if (!subject) errors.push('Subject is required')
+  if (subject && subject.length < 5) errors.push('Subject must be at least 5 characters')
   const messageLength = rawMessage.trim().length
   if (!messageLength) errors.push('Message is required')
   if (messageLength < 10) errors.push('Message must be at least 10 characters')
@@ -161,8 +165,9 @@ export async function POST(request: Request) {
         email,
         company: company || 'Not specified',
         role: role || 'Not specified',
+        subject,
         message,
-        _subject: `New contact from ${name} via portfolio`,
+        _subject: `Portfolio inquiry: ${subject}`,
         _replyto: email,
       }),
     })

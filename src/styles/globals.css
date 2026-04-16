@@ -153,6 +153,18 @@ button:active,
   background: var(--bg-overlay);
 }
 
+.site-background-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.3) 0.5px, transparent 0.8px),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.22) 0.5px, transparent 0.8px),
+    radial-gradient(circle at 40% 75%, rgba(15, 23, 42, 0.15) 0.6px, transparent 0.9px);
+  background-size: 18px 18px, 26px 26px, 22px 22px;
+  mix-blend-mode: soft-light;
+}
+
 .site-background-grid {
   position: absolute;
   inset: 0;

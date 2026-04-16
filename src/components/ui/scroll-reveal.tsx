@@ -22,8 +22,8 @@ export function ScrollReveal({
   return (
     <motion.div
       className={className}
-      initial={{ x, y, scale }}
-      whileInView={{ x: 0, y: 0, scale: 1 }}
+      initial={{ opacity: 0, x, y, scale }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{
         duration: 0.45,

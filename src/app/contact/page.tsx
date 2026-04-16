@@ -77,7 +77,7 @@ const faqs = [
 export default function ContactPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="pt-12 pb-20 md:pt-20 md:pb-32 relative overflow-hidden">
+      <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
           <div className="text-center space-y-10 max-w-4xl mx-auto">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400">

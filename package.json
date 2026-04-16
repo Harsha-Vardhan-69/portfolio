@@ -15,7 +15,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "clean": "node -e \"require('fs').rmSync('.next', { recursive: true, force: true });\""
+    "clean": "node -e \"const fs = require('fs'); for (const dir of ['build', '.next']) { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }\""
   },
   "dependencies": {
     "@types/node": "^24.3.0",

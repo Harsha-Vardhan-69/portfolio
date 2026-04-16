@@ -55,10 +55,12 @@ export function StaggerItem({
       {...props}
       variants={{
         hidden: {
+          opacity: 0,
           y,
           scale: 0.96,
         },
         visible: {
+          opacity: 1,
           y: 0,
           scale: 1,
           transition: {

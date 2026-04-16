@@ -9,7 +9,6 @@ import {
   IconRocket,
   IconResume,
   IconContact,
-  IconBriefcase
 } from '@/components/ui/icons'
 
 import { homeHero, navigationCards, homeCTA } from '@/data/portfolio-info'
@@ -19,7 +18,6 @@ const iconMap: Record<string, React.ReactNode> = {
   Rocket: <IconRocket />,
   Resume: <IconResume />,
   Contact: <IconContact />,
-  Briefcase: <IconBriefcase />,
 }
 
 export default function Home() {
@@ -78,12 +76,12 @@ export default function Home() {
               Explore The Full Portfolio
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
-              Go deeper into my background, projects, resume, and ways to get in touch.
+              Go deeper into my background, projects, resume, and the best way to get in touch.
             </p>
           </ScrollReveal>
 
           <nav
-            className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5"
+            className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4"
             role="navigation"
             aria-labelledby="explore-heading"
           >

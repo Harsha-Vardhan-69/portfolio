@@ -62,10 +62,10 @@ const nextConfig = {
 
     return [
       {
-        // Exempt PDF files from receiving aggressive security headers.
-        // Chrome disables its internal PDF viewer UI if the static PDF file 
-        // response carries strict CSP headers like object-src 'self'
-        source: '/((?!.*\\.pdf$).*)',
+        // Exempt PDF files and resume API from receiving aggressive security headers.
+        // Chrome disables its internal PDF viewer UI if the response 
+        // carries strict CSP headers like object-src 'self'
+        source: '/((?!.*\\.pdf$|api/resume/).*)',
         headers: securityHeaders,
       },
     ]

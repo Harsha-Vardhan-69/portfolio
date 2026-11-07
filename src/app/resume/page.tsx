@@ -26,12 +26,12 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <main className="min-h-screen" id="main-content">
-      <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32">
+    <main className="min-h-screen" data-world="color-chord" id="main-content">
+      <Section className="relative overflow-visible pt-10 pb-20 md:pt-16 md:pb-28">
         <Container>
           <div className="text-center space-y-10 max-w-4xl mx-auto">
             <ScrollReveal y={24} scale={0.97} className="space-y-8">
-              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-gray-100 font-serif tracking-tight leading-tight">
+              <h1 className="text-5xl font-bold tracking-[-0.055em] text-slate-950 dark:text-slate-100 md:text-7xl lg:leading-[0.95]">
                 Resume
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -49,7 +49,7 @@ export default function ResumePage() {
           <div className="max-w-4xl mx-auto">
             <SectionHeading title="Professional Summary" align="left" className="mb-10" />
             <ScrollReveal y={30} scale={0.95}>
-              <div className="rounded-2xl bg-white p-10 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
+              <div className="rounded-2xl border border-sky-300/15 bg-[#0b1a29] p-10 shadow-[0_24px_70px_-32px_rgba(0,0,0,0.9)] transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-400/25">
                 <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                   Software QA Engineer working in the insurance domain at Cognizant since September 2023. 
                   Experienced in manual testing, API testing, and test automation using Selenium WebDriver, 

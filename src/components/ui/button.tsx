@@ -12,19 +12,19 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         className={cn(
           // Base styles
-          'premium-press inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-interactive disabled:opacity-50 disabled:pointer-events-none',
+          'premium-press inline-flex items-center justify-center border font-semibold transition-[transform,box-shadow,background-color,color,border-color] duration-300 focus-interactive disabled:pointer-events-none disabled:opacity-50',
           // Variants
           {
-            'bg-primary-600 text-white hover:bg-primary-500 active:bg-primary-700': variant === 'primary',
-            'bg-secondary-500 text-white hover:bg-secondary-600 active:bg-secondary-700': variant === 'secondary',
-            'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-gray-100': variant === 'ghost',
-            'border border-primary-600 text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 dark:border-primary-400 dark:text-primary-400': variant === 'outline',
+            'border-[var(--color-text)] bg-[var(--color-text)] text-[var(--color-bg)] hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] active:translate-y-0': variant === 'primary',
+            'border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-bg)] hover:-translate-y-0.5 hover:shadow-[0_8px_0_var(--color-border)] active:translate-y-0': variant === 'secondary',
+            'border-transparent text-[var(--color-text)] hover:border-[var(--color-border)] hover:bg-[var(--color-surface)]': variant === 'ghost',
+            'border-[var(--color-primary)] text-[var(--color-primary)] hover:-translate-y-0.5 hover:bg-[var(--color-primary)] hover:text-white active:translate-y-0': variant === 'outline',
           },
           // Sizes
           {
-            'h-8 px-3 text-sm': size === 'sm',
-            'h-10 px-4': size === 'md',
-            'h-12 px-6 text-lg': size === 'lg',
+            'h-9 px-3 text-sm': size === 'sm',
+            'h-11 px-5 text-sm': size === 'md',
+            'h-12 px-6 text-base': size === 'lg',
           },
           className
         )}

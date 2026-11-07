@@ -61,29 +61,29 @@ export function Header() {
       {/* Skip to main content link for keyboard accessibility */}
       <a
         href="#main-content"
-        className="absolute -top-20 left-4 z-[100] px-4 py-2 bg-primary-600 text-white rounded-md font-medium transition-all duration-300 focus:top-4 focus-interactive"
+        className="absolute -top-20 left-4 z-[100] border border-[var(--color-primary)] bg-[var(--color-surface)] px-4 py-2 font-medium text-[var(--color-text)] transition-[top,box-shadow] duration-300 focus:top-4 focus-interactive"
       >
         Skip to main content
       </a>
       
-      <header 
-        className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/85 shadow-[0_8px_30px_-22px_rgba(15,23,42,0.32)] backdrop-blur-xl dark:border-sky-300/10 dark:bg-[#07111d]/85 dark:shadow-[0_8px_30px_-18px_rgba(0,0,0,0.75)]"
+      <header
+        className="sticky top-0 z-50 w-full border-b border-[var(--color-border)] bg-[var(--color-bg)]"
         role="banner"
       >
         <Container>
           <div className="flex h-[4.5rem] items-center justify-between">
             {/* Logo */}
-            <Link 
+            <Link
               href="/" 
-              className="premium-press flex items-center space-x-3 group focus-interactive rounded-lg"
+              className="premium-press flex items-center gap-3 focus-interactive"
               aria-label="Harsha Vardhan Vallabhaneni - QA Engineer Portfolio, go to homepage"
             >
-              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-sky-300/20 bg-sky-400/5 shadow-[0_0_24px_rgba(14,165,233,0.16)] transition-all duration-300 group-hover:border-sky-300/40 group-hover:shadow-[0_0_28px_rgba(14,165,233,0.24)]">
+              <div className="flex h-9 w-9 items-center justify-center overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
                 <SiteLogo priority />
               </div>
               <div className="flex flex-col">
-                <span className="text-lg font-bold tracking-tight text-slate-950 transition-colors group-hover:text-primary-700 dark:text-slate-100 dark:group-hover:text-primary-300">
-                  Harsha Vardhan
+                <span className="text-base font-bold tracking-tight text-[var(--color-text)]">
+                  Harsha / QA
                 </span>
               </div>
             </Link>
@@ -101,17 +101,17 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'premium-press relative rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-all duration-300 hover:bg-slate-100 dark:hover:bg-white/5 focus-interactive group-nav',
+                      'premium-press relative px-3 py-2 text-xs font-semibold tracking-wide transition-all duration-300 hover:text-[var(--color-primary)] focus-interactive group-nav',
                       active
-                        ? 'bg-primary-50 text-primary-700 dark:bg-primary-400/10 dark:text-primary-300'
-                        : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
+                        ? 'text-[var(--color-primary)]'
+                        : 'text-[var(--color-text-muted)]'
                     )}
                     aria-current={active ? 'page' : undefined}
                   >
                     <span className="relative z-10 transition-colors duration-300">{item.name}</span>
                     <div 
                       className={cn(
-                        'absolute bottom-0 left-3 right-3 h-px origin-left scale-x-0 bg-primary-600 transition-transform duration-300 group-nav-hover:scale-x-100 dark:bg-primary-300',
+                        'absolute bottom-0 left-3 right-3 h-px origin-left scale-x-0 bg-[var(--color-primary)] transition-transform duration-300 group-nav-hover:scale-x-100',
                         active ? 'scale-x-100' : ''
                       )}
                       aria-hidden="true"
@@ -128,7 +128,7 @@ export function Header() {
               {/* Mobile menu button */}
               <button
                 onClick={toggleMobileMenu}
-                className="rounded-lg p-2 text-slate-600 transition-all duration-200 hover:bg-slate-100 hover:text-slate-950 focus-interactive dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white md:hidden"
+                className="border border-[var(--color-border)] p-2 text-[var(--color-text)] transition-[background-color,color,border-color] duration-300 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] focus-interactive md:hidden"
                 aria-label="Toggle mobile navigation menu"
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-nav"
@@ -155,7 +155,7 @@ export function Header() {
               animate={{ height: 'auto' }}
               exit={{ height: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-0 top-full z-[45] w-full overflow-hidden border-b border-slate-200 bg-white/95 shadow-xl backdrop-blur-xl dark:border-sky-300/10 dark:bg-[#07111d]/95 md:hidden"
+              className="absolute left-0 top-full z-[45] w-full overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg)] shadow-[0_18px_42px_-34px_rgb(22_29_48_/_0.55)] md:hidden"
             >
               <div className="max-h-[calc(100vh-4rem)] overflow-y-auto">
                 <Container>
@@ -165,7 +165,7 @@ export function Header() {
                       return (
                         <motion.div
                           key={item.href}
-                          initial={{ y: 14, scale: 0.98 }}
+                          initial={{ y: 14 }}
                           animate={{ y: 0, scale: 1 }}
                           transition={{ delay: index * 0.04, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         >
@@ -173,10 +173,10 @@ export function Header() {
                             href={item.href}
                             onClick={closeMobileMenu}
                             className={cn(
-                              'premium-press block rounded-xl px-5 py-4 transition-all duration-300 hover:bg-slate-100 focus-interactive dark:hover:bg-white/5',
+                              'premium-press block border-b border-[var(--color-border)] px-2 py-4 transition-[color,border-color,transform] duration-300 hover:border-[var(--color-primary)] focus-interactive',
                               active
-                                ? 'border-l-2 border-primary-600 bg-primary-50 pl-4 font-bold text-primary-700 dark:border-primary-300 dark:bg-primary-400/10 dark:text-primary-300'
-                                : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
+                                ? 'font-bold text-[var(--color-primary)]'
+                                : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
                             )}
                             aria-current={active ? 'page' : undefined}
                           >

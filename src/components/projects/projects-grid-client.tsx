@@ -90,7 +90,8 @@ export function ProjectsGridClient() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:overflow-visible sm:px-0">
+        <div className="flex w-max gap-3 sm:w-auto sm:flex-wrap sm:justify-center">
         {categories.map((category) => (
           <Button
             key={category}
@@ -104,6 +105,7 @@ export function ProjectsGridClient() {
             {category}
           </Button>
         ))}
+        </div>
       </div>
 
       <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-8" stagger={0.08}>

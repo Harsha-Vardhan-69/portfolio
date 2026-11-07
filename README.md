@@ -51,6 +51,8 @@ To run the contact form correctly, create a `.env.local` file in the root direct
 | -------- | ----------- | -------- |
 
 | `FORMSPREE_FORM_ID` | Your unique Formspree form identifier | Yes |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST endpoint for shared contact rate limiting | Yes |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST token for shared contact rate limiting | Yes |
 
 ## 🏁 Quick Start
 

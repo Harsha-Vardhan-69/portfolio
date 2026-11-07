@@ -45,7 +45,7 @@ export function ProjectModal({
           aria-modal="true"
           aria-labelledby="project-detail-title"
           aria-describedby="project-detail-summary"
-          className="relative w-full max-w-3xl max-h-full bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+          className="relative w-full max-w-3xl max-h-full overscroll-contain bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         >
           {/* Modal Header/Hero */}
           <div className={`relative h-48 md:h-64 bg-gradient-to-br ${project.color} flex items-center justify-center`}>

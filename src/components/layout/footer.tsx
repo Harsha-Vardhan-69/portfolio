@@ -7,7 +7,7 @@ export function Footer() {
 
   return (
     <footer
-      className="border-t border-slate-200 bg-slate-50 dark:border-sky-300/10 dark:bg-[#08131f]"
+      className="border-t border-[var(--color-border)] bg-[var(--color-surface)]"
       role="contentinfo"
       aria-label="Site footer"
     >
@@ -16,48 +16,48 @@ export function Footer() {
           <div className="grid gap-10 md:grid-cols-3">
             <section className="space-y-4" aria-labelledby="footer-about">
               <div className="flex items-center space-x-2">
-                <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-sky-300/20 bg-sky-400/5 shadow-[0_0_20px_rgba(14,165,233,0.14)]" aria-hidden="true">
+                <div className="flex h-8 w-8 items-center justify-center overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg)]" aria-hidden="true">
                   <SiteLogo size={32} className="h-full w-full object-contain" />
                 </div>
-                <span className="font-semibold tracking-tight text-slate-950 dark:text-slate-100">Harsha Vardhan Vallabhaneni</span>
+                <span className="font-semibold tracking-tight text-[var(--color-text)]">Harsha Vardhan Vallabhaneni</span>
               </div>
-              <p className="max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400" id="footer-about">
+              <p className="max-w-xs text-sm leading-relaxed text-[var(--color-text-muted)]" id="footer-about">
                 QA Engineer specializing in Automation & API Testing, Selenium, and Java with experience in the insurance domain.
               </p>
             </section>
 
             <section aria-labelledby="footer-links">
-              <h3 className="mb-4 font-semibold text-slate-950 dark:text-slate-100" id="footer-links">
+              <h3 className="mb-4 font-semibold text-[var(--color-text)]" id="footer-links">
                 Quick Links
               </h3>
               <nav className="flex flex-col space-y-2 text-sm" role="navigation" aria-labelledby="footer-links">
                 <Link
                   href="/about"
-                  className="rounded text-slate-600 transition-colors hover:text-primary-700 focus-interactive dark:text-slate-400 dark:hover:text-primary-300"
+                  className="text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] focus-interactive"
                 >
                   About Me
                 </Link>
                 <Link
                   href="/projects"
-                  className="rounded text-slate-600 transition-colors hover:text-primary-700 focus-interactive dark:text-slate-400 dark:hover:text-primary-300"
+                  className="text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] focus-interactive"
                 >
                   Projects
                 </Link>
                 <Link
                   href="/services"
-                  className="rounded text-slate-600 transition-colors hover:text-primary-700 focus-interactive dark:text-slate-400 dark:hover:text-primary-300"
+                  className="text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] focus-interactive"
                 >
                   Services
                 </Link>
                 <Link
                   href="/resume"
-                  className="rounded text-slate-600 transition-colors hover:text-primary-700 focus-interactive dark:text-slate-400 dark:hover:text-primary-300"
+                  className="text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] focus-interactive"
                 >
                   Resume
                 </Link>
                 <Link
                   href="/contact"
-                  className="rounded text-slate-600 transition-colors hover:text-primary-700 focus-interactive dark:text-slate-400 dark:hover:text-primary-300"
+                  className="text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] focus-interactive"
                 >
                   Contact
                 </Link>
@@ -65,7 +65,7 @@ export function Footer() {
             </section>
 
             <section aria-labelledby="footer-connect">
-              <h3 className="mb-4 font-semibold text-slate-950 dark:text-slate-100" id="footer-connect">
+              <h3 className="mb-4 font-semibold text-[var(--color-text)]" id="footer-connect">
                 Connect with me
               </h3>
               <nav className="flex flex-col space-y-3" role="navigation" aria-labelledby="footer-connect">
@@ -73,7 +73,7 @@ export function Footer() {
                   href="https://github.com/Harsha-Vardhan-69"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex space-x-2 rounded text-sm text-slate-600 transition-colors hover:text-primary-700 focus-interactive dark:text-slate-400 dark:hover:text-primary-300"
+                  className="flex space-x-2 text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] focus-interactive"
                   aria-label="Visit Harsha's GitHub profile (opens in new tab)"
                 >
                   <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -85,7 +85,7 @@ export function Footer() {
                   href="https://www.linkedin.com/in/harsha-vardhan-vallabhaneni/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex space-x-2 rounded text-sm text-slate-600 transition-colors hover:text-primary-700 focus-interactive dark:text-slate-400 dark:hover:text-primary-300"
+                  className="flex space-x-2 text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] focus-interactive"
                   aria-label="Connect with Harsha on LinkedIn (opens in new tab)"
                 >
                   <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -95,7 +95,7 @@ export function Footer() {
                 </a>
                 <a
                   href="mailto:harshavardhanvallabhaneni@gmail.com"
-                  className="flex space-x-2 rounded text-sm text-slate-600 transition-colors hover:text-primary-700 focus-interactive dark:text-slate-400 dark:hover:text-primary-300"
+                  className="flex space-x-2 text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] focus-interactive"
                   aria-label="Send email to Harsha Vardhan Vallabhaneni"
                 >
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -107,8 +107,8 @@ export function Footer() {
             </section>
           </div>
 
-          <div className="mt-10 border-t border-slate-200 pt-8 text-center dark:border-sky-300/10">
-            <p className="text-sm text-slate-600 dark:text-slate-500">
+          <div className="mt-10 border-t border-[var(--color-border)] pt-8 text-center">
+            <p className="text-sm text-[var(--color-text-muted)]">
               <span aria-label={`Copyright ${currentYear}`}>&copy; {currentYear}</span> Harsha Vardhan Vallabhaneni. All rights reserved.
             </p>
           </div>

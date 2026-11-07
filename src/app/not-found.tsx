@@ -1,121 +1,58 @@
 import Link from 'next/link'
 import { Container } from '@/components/layout/container'
-import { Section } from '@/components/layout/section'
-import { SiteLogo } from '@/components/layout/site-logo'
-
-const recoveryLinks = [
-  {
-    href: '/',
-    title: 'Back to Home',
-    description: 'Return to the main portfolio overview and entry points.',
-  },
-  {
-    href: '/projects',
-    title: 'Browse Projects',
-    description: 'Review QA case studies, automation work, and release outcomes.',
-  },
-  {
-    href: '/services',
-    title: 'View Services',
-    description: 'See the kinds of QA support, automation work, and delivery help I offer.',
-  },
-  {
-    href: '/resume',
-    title: 'Open Resume',
-    description: 'Jump straight to experience, skills, and downloadable resume files.',
-  },
-  {
-    href: '/contact',
-    title: 'Contact Me',
-    description: 'Start a conversation if you were trying to reach out directly.',
-  },
-] as const
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen" id="main-content">
-      <Section className="relative flex min-h-screen items-center overflow-hidden py-16">
-        <Container>
-          <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-3 rounded-full border border-primary-200 bg-white/80 px-4 py-2 text-sm font-semibold text-primary-700 shadow-soft backdrop-blur-sm dark:border-primary-900 dark:bg-gray-950/70 dark:text-primary-300">
-                <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm dark:bg-gray-900">
-                  <SiteLogo size={28} className="h-full w-full object-contain p-1" />
-                </span>
-                Page not found
-              </div>
+    <main className="min-h-[calc(100vh-4.5rem)]" data-world="color-chord" id="main-content">
+      <Container>
+        <div className="flex min-h-[calc(100vh-4.5rem)] flex-col justify-between py-12 md:py-16">
+          <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-5">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-text-muted)]">
+              Error report
+            </p>
+            <p className="font-mono text-xs text-[var(--color-primary)]">404</p>
+          </div>
 
-              <div className="space-y-5">
-                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary-600 dark:text-primary-400">
-                  Error 404
-                </p>
-                <h1 className="font-serif text-5xl font-bold leading-tight text-gray-900 dark:text-gray-100 md:text-6xl">
-                  This route does not exist in the portfolio.
-                </h1>
-                <p className="max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-                  The link may be outdated, incomplete, or pointing to a page that has been removed. Use one of the routes below to get back to active portfolio content.
-                </p>
-              </div>
+          <section className="grid gap-12 py-16 md:grid-cols-[0.7fr_1.3fr] md:items-end md:gap-20" aria-labelledby="not-found-heading">
+            <div className="relative select-none" aria-hidden="true">
+              <span className="font-mono text-[9rem] font-semibold leading-none tracking-[-0.14em] text-[var(--color-text)] md:text-[13rem]">
+                4<span className="relative mx-2 inline-block text-[var(--color-primary)]">0<span className="absolute left-1/2 top-1/2 h-px w-[1.25em] -translate-x-1/2 -rotate-45 bg-[var(--color-primary)]" /></span>4
+              </span>
+            </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="max-w-xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-accent)]">
+                Route failed verification
+              </p>
+              <h1 id="not-found-heading" className="mt-5 max-w-lg font-serif text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--color-text)] md:text-6xl">
+                This page is not part of the release.
+              </h1>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-[var(--color-text-muted)]">
+                The address is missing, outdated, or was never shipped. The rest of the portfolio is still available.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-6">
                 <Link
                   href="/"
-                  className="premium-press inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700 focus-interactive"
+                  className="inline-flex items-center gap-2 bg-[var(--color-text)] px-5 py-3 text-sm font-bold text-[var(--color-bg)] transition-colors hover:bg-[var(--color-primary)] focus-interactive"
                 >
-                  Go home
+                  Return home <span aria-hidden="true">-&gt;</span>
                 </Link>
                 <Link
-                  href="/contact"
-                  className="premium-press inline-flex items-center justify-center rounded-full border border-primary-200 bg-primary-50 px-6 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50 focus-interactive"
+                  href="/projects"
+                  className="text-sm font-bold text-[var(--color-text)] underline decoration-[var(--color-border)] underline-offset-8 transition-colors hover:text-[var(--color-primary)] focus-interactive"
                 >
-                  Contact me
+                  Inspect the work
                 </Link>
               </div>
             </div>
+          </section>
 
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/40 bg-white/80 p-6 shadow-2xl backdrop-blur-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_32px_70px_-28px_rgba(15,23,42,0.45)] hover:ring-2 hover:ring-primary-500/20 dark:border-gray-800 dark:bg-gray-950/80 dark:hover:ring-primary-400/25">
-                <div className="rounded-[1.75rem] bg-gradient-to-br from-slate-950 via-slate-900 to-primary-900 p-6 text-white">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary-200">
-                        Route Recovery
-                      </p>
-                      <p className="mt-3 text-6xl font-bold leading-none md:text-7xl">404</p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-2 text-right">
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-200">
-                        Available Now
-                      </p>
-                      <p className="mt-2 text-sm text-slate-200">Home, About, Projects, Services, Resume, Contact</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    {recoveryLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        className="group rounded-[1.5rem] border border-white/10 bg-white/10 p-5 transition-all duration-500 hover:-translate-y-3 hover:bg-white/15 hover:shadow-xl hover:ring-2 hover:ring-white/20 focus-interactive"
-                      >
-                        <div className="flex items-center justify-between gap-3">
-                          <h2 className="text-lg font-semibold">{link.title}</h2>
-                          <span className="rounded-full bg-white/10 p-2 transition-transform group-hover:translate-x-1">
-                            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5 5 5-5 5" />
-                            </svg>
-                          </span>
-                        </div>
-                        <p className="mt-3 text-sm leading-relaxed text-slate-300">{link.description}</p>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="flex flex-col gap-3 border-t border-[var(--color-border)] pt-5 text-xs text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:justify-between">
+            <span>Expected: a portfolio page</span>
+            <span>Received: no matching route</span>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </Container>
     </main>
   )
 }

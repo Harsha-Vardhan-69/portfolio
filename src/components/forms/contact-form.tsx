@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { usePersonalization } from '@/contexts/personalization-context'
 import { Button } from '@/components/ui/button'
+import { getContactFieldErrors } from '@/lib/contact-intake'
 
 interface ContactFormProps {
   onSuccess?: () => void
@@ -48,24 +49,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
       honeypot: String(formData.get('website') || ''),
     }
 
-    const fieldErrors: FormState['errors'] = {}
-
-    if (payload.name.trim().length < 2) {
-      fieldErrors.name = ['Name must be at least 2 characters']
-    }
-    if (!payload.email.trim()) {
-      fieldErrors.email = ['Email is required']
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email.trim())) {
-      fieldErrors.email = ['Invalid email address']
-    }
-    if (payload.subject.trim().length < 5) {
-      fieldErrors.subject = ['Subject must be at least 5 characters']
-    }
-    if (payload.message.trim().length < 10) {
-      fieldErrors.message = ['Message must be at least 10 characters']
-    } else if (payload.message.trim().length > 500) {
-      fieldErrors.message = ['Message must be 500 characters or less']
-    }
+    const fieldErrors = getContactFieldErrors(payload)
 
     if (Object.keys(fieldErrors).length > 0) {
       setState({
@@ -74,6 +58,13 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
         errors: fieldErrors,
       })
       setIsPending(false)
+      const firstInvalidField = (['name', 'email', 'subject', 'message'] as const)
+        .find((field) => fieldErrors[field])
+      if (firstInvalidField) {
+        requestAnimationFrame(() => {
+          formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalidField}"]`)?.focus()
+        })
+      }
       return
     }
 
@@ -228,7 +219,11 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
       </div>
 
       {state.message && state.success && (
-        <p className="p-4 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg text-sm">
+        <p
+          className="p-4 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg text-sm"
+          role="status"
+          aria-live="polite"
+        >
           {state.message}
         </p>
       )}
@@ -248,7 +243,7 @@ export function ContactForm({ onSuccess, onError, className = '' }: ContactFormP
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                 className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
               />
-              <span>Sending...</span>
+              <span>Sending…</span>
             </div>
           ) : (
             <div className="flex items-center gap-2">

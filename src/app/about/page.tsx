@@ -32,15 +32,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen" id="main-content">
+    <main className="min-h-screen" data-world="color-chord" id="main-content">
       <Section className="relative overflow-visible pt-10 pb-20 md:pt-16 md:pb-28">
         <Container>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center relative z-10">
             <div className="space-y-10">
               <div className="space-y-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
-                  QA Snapshot
-                </p>
                 <h1 className="text-5xl font-bold tracking-[-0.055em] text-slate-950 dark:text-slate-100 md:text-7xl lg:leading-[0.95]">
                   Quality Engineer 
                 </h1>
@@ -74,13 +71,13 @@ export default function AboutPage() {
               <div className="flex flex-col gap-4 sm:flex-row pt-4">
                 <Link
                   href="/projects"
-                  className="premium-press inline-flex items-center justify-center rounded-full bg-primary-600 px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow focus-interactive"
+                  className="premium-press inline-flex w-full items-center justify-center rounded-full sm:w-auto bg-primary-600 px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-primary-700 hover:scale-105 shadow-glow focus-interactive"
                 >
                   View case studies
                 </Link>
                 <Link
                   href="/contact"
-                  className="premium-press inline-flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border-2 border-primary-600 px-8 py-4 text-sm font-bold text-primary-700 transition-all duration-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:scale-105 focus-interactive"
+                  className="premium-press inline-flex w-full items-center justify-center rounded-full sm:w-auto bg-white dark:bg-gray-900 border-2 border-primary-600 px-8 py-4 text-sm font-bold text-primary-700 transition-all duration-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:scale-105 focus-interactive"
                 >
                   Contact me
                 </Link>

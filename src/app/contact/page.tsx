@@ -76,14 +76,11 @@ const faqs = [
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen" id="main-content">
-      <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32">
+    <main className="min-h-screen" data-world="color-chord" id="main-content">
+      <Section className="relative overflow-visible pt-10 pb-20 md:pt-16 md:pb-28">
         <Container>
           <div className="text-center space-y-10 max-w-4xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400">
-              Get In Touch
-            </p>
-            <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
+            <h1 className="text-5xl font-bold tracking-[-0.055em] text-slate-950 dark:text-slate-100 md:text-7xl lg:leading-[0.95]">
               Let&apos;s build better software
             </h1>
             <p className="max-w-2xl text-xl leading-relaxed text-gray-600 dark:text-gray-300">
@@ -133,7 +130,7 @@ export default function ContactPage() {
                   href={method.action}
                   target={method.action.startsWith('http') ? '_blank' : undefined}
                   rel={method.action.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="block rounded-2xl bg-white p-8 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25"
+                  className="block rounded-2xl border border-sky-300/15 bg-[#0b1a29] p-8 shadow-[0_24px_70px_-32px_rgba(0,0,0,0.9)] transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-400/25"
                 >
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{method.title}</h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium mt-2 text-sm">{method.value}</p>

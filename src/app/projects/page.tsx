@@ -23,14 +23,11 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen" id="main-content">
+    <main className="min-h-screen" data-world="color-chord" id="main-content">
       <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
           <div className="text-center space-y-10 max-w-4xl mx-auto">
             <ScrollReveal y={24} scale={0.97} className="space-y-8">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary-600 dark:text-primary-400">
-                Project Library
-              </p>
               <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
                 Proof of quality across workflows
               </h1>

@@ -121,7 +121,7 @@ export function ContactFormSection() {
               aria-modal="true"
               aria-labelledby="contact-success-title"
               aria-describedby="contact-success-description"
-              className="relative z-10 w-full max-w-md rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-2xl dark:border-gray-700 dark:bg-gray-900"
+              className="relative z-10 w-full max-w-md overscroll-contain rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-2xl dark:border-gray-700 dark:bg-gray-900"
             >
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-300">
                 <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

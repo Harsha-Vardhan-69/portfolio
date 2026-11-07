@@ -8,7 +8,7 @@ export function HomeHeroSummary() {
 
   return (
     <p
-      className="max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300 md:text-xl"
+      className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed"
       aria-describedby="hero-heading"
     >
       {visitorName ? `Welcome back, ${visitorName}! ` : ''}

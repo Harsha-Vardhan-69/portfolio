@@ -23,70 +23,41 @@ const iconMap: Record<string, React.ReactNode> = {
 export default function Home() {
   return (
     <main className="min-h-screen" id="main-content" role="main">
-      <Section className="relative overflow-visible pt-10 pb-20 md:pt-16 md:pb-28" aria-labelledby="hero-heading">
+      <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32" aria-labelledby="hero-heading">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-            <ScrollReveal y={24} scale={0.98} className="space-y-8">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary-700 dark:text-primary-300">
-                QA Engineering Portfolio
-              </p>
+          <div className="text-center space-y-10">
+            <ScrollReveal y={24} scale={0.97} className="space-y-8">
               <h1
                 id="hero-heading"
-                className="max-w-4xl text-5xl font-bold tracking-[-0.055em] text-slate-950 dark:text-slate-100 md:text-7xl lg:text-[5.25rem] lg:leading-[0.95]"
+                className="text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 dark:text-gray-100 font-serif tracking-tight"
               >
                 {homeHero.title}
-                <span className="block text-primary-700 dark:text-primary-300">{homeHero.subtitle}</span>
+                <span className="block text-primary-700 dark:text-primary-400">{homeHero.subtitle}</span>
               </h1>
 
               <HomeHeroSummary />
+            </ScrollReveal>
 
+            <ScrollReveal y={20} scale={0.98} delay={0.08}>
               <div
-                className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center"
+                className="flex flex-col sm:flex-row gap-5 justify-center items-center"
                 role="group"
                 aria-label="Primary actions"
               >
                 <Link
                   href="/contact"
-                  className="premium-press w-full rounded-xl bg-primary-600 px-7 py-4 text-center text-base font-bold text-white shadow-glow transition-all duration-300 hover:bg-primary-700 hover:shadow-glow-lg focus-interactive sm:w-auto"
+                  className="premium-press bg-primary-600 hover:bg-primary-700 text-white px-10 py-4 text-lg font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-glow hover:shadow-glow-lg focus-interactive w-full sm:w-auto"
                   aria-label="Contact Harsha for software testing services"
                 >
                   Get In Touch
                 </Link>
                 <Link
                   href="/resume"
-                  className="premium-press w-full rounded-xl border border-sky-300/50 bg-white/70 px-7 py-4 text-center text-base font-bold text-primary-700 transition-all duration-300 hover:border-primary-500 hover:bg-primary-50 focus-interactive dark:border-sky-300/20 dark:bg-white/5 dark:text-primary-300 dark:hover:bg-primary-400/10 sm:w-auto"
+                  className="premium-press bg-white dark:bg-gray-900 border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white px-10 py-4 text-lg font-bold rounded-full transition-all duration-300 transform hover:scale-105 focus-interactive w-full sm:w-auto"
                   aria-label="View Harsha's resume"
                 >
                   View Resume
                 </Link>
-              </div>
-
-              <div className="flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <span className="h-px w-10 bg-primary-500/70" aria-hidden="true" />
-                Automation, API validation, and release confidence
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal y={24} scale={0.98} delay={0.08} className="relative">
-              <div className="absolute -inset-3 rounded-[1.5rem] bg-primary-400/10 blur-2xl" aria-hidden="true" />
-              <div className="relative overflow-hidden rounded-2xl border border-sky-300/15 bg-[#0b1a29]/90 p-6 shadow-[0_24px_70px_-32px_rgba(0,0,0,0.9)] md:p-8">
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(125,211,252,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(125,211,252,0.06)_1px,transparent_1px)] bg-[size:28px_28px]" aria-hidden="true" />
-                <div className="relative">
-                  <div className="flex items-center justify-between border-b border-sky-300/10 pb-5">
-                    <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-primary-300">Release signal</p>
-                    <span className="flex items-center gap-2 text-xs font-semibold text-sky-100"><span className="h-2 w-2 rounded-full bg-primary-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]" />Active</span>
-                  </div>
-                  <div className="space-y-5 py-7">
-                    {['Automation coverage', 'API contract confidence', 'Release readiness'].map((signal, index) => (
-                      <div key={signal} className="grid grid-cols-[1fr_auto] items-center gap-4">
-                        <span className="text-sm font-semibold text-slate-200">{signal}</span>
-                        <span className="font-mono text-xs text-primary-300">0{index + 1}</span>
-                        <div className="col-span-2 h-px bg-sky-100/10"><div className={`h-px bg-primary-400 ${index === 0 ? 'w-[88%]' : index === 1 ? 'w-[74%]' : 'w-[92%]'}`} /></div>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="border-t border-sky-300/10 pt-5 text-sm leading-relaxed text-slate-400">Quality work is clear, repeatable, and ready for the next release.</p>
-                </div>
               </div>
             </ScrollReveal>
           </div>

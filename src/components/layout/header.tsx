@@ -67,22 +67,22 @@ export function Header() {
       </a>
       
       <header 
-        className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/85 shadow-[0_8px_30px_-22px_rgba(15,23,42,0.32)] backdrop-blur-xl dark:border-sky-300/10 dark:bg-[#07111d]/85 dark:shadow-[0_8px_30px_-18px_rgba(0,0,0,0.75)]"
+        className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm shadow-sm"
         role="banner"
       >
         <Container>
-          <div className="flex h-[4.5rem] items-center justify-between">
+          <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             <Link 
               href="/" 
               className="premium-press flex items-center space-x-3 group focus-interactive rounded-lg"
               aria-label="Harsha Vardhan Vallabhaneni - QA Engineer Portfolio, go to homepage"
             >
-              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-sky-300/20 bg-sky-400/5 shadow-[0_0_24px_rgba(14,165,233,0.16)] transition-all duration-300 group-hover:border-sky-300/40 group-hover:shadow-[0_0_28px_rgba(14,165,233,0.24)]">
+              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl shadow-lg transition-all duration-300 group-hover:shadow-xl">
                 <SiteLogo priority />
               </div>
               <div className="flex flex-col">
-                <span className="text-lg font-bold tracking-tight text-slate-950 transition-colors group-hover:text-primary-700 dark:text-slate-100 dark:group-hover:text-primary-300">
+                <span className="font-bold text-xl text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                   Harsha Vardhan
                 </span>
               </div>
@@ -90,7 +90,7 @@ export function Header() {
 
             {/* Desktop Navigation */}
             <nav 
-              className="hidden items-center gap-1 md:flex"
+              className="hidden md:flex items-center space-x-8 text-sm font-medium"
               role="navigation"
               aria-label="Main navigation"
             >
@@ -101,18 +101,18 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'premium-press relative rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-all duration-300 hover:bg-slate-100 dark:hover:bg-white/5 focus-interactive group-nav',
+                      'premium-press relative py-2 px-3 rounded-lg transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive group-nav',
                       active
-                        ? 'bg-primary-50 text-primary-700 dark:bg-primary-400/10 dark:text-primary-300'
-                        : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
+                        ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20'
+                        : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100'
                     )}
                     aria-current={active ? 'page' : undefined}
                   >
                     <span className="relative z-10 transition-colors duration-300">{item.name}</span>
                     <div 
                       className={cn(
-                        'absolute bottom-0 left-3 right-3 h-px origin-left scale-x-0 bg-primary-600 transition-transform duration-300 group-nav-hover:scale-x-100 dark:bg-primary-300',
-                        active ? 'scale-x-100' : ''
+                        'absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 dark:bg-primary-400 transition-all duration-300 group-nav-hover:w-full',
+                        active ? 'w-full' : ''
                       )}
                       aria-hidden="true"
                     ></div>
@@ -128,7 +128,7 @@ export function Header() {
               {/* Mobile menu button */}
               <button
                 onClick={toggleMobileMenu}
-                className="rounded-lg p-2 text-slate-600 transition-all duration-200 hover:bg-slate-100 hover:text-slate-950 focus-interactive dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white md:hidden"
+                className="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-200 focus-interactive"
                 aria-label="Toggle mobile navigation menu"
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-nav"
@@ -155,7 +155,7 @@ export function Header() {
               animate={{ height: 'auto' }}
               exit={{ height: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-0 top-full z-[45] w-full overflow-hidden border-b border-slate-200 bg-white/95 shadow-xl backdrop-blur-xl dark:border-sky-300/10 dark:bg-[#07111d]/95 md:hidden"
+              className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden z-[45]"
             >
               <div className="max-h-[calc(100vh-4rem)] overflow-y-auto">
                 <Container>
@@ -173,10 +173,10 @@ export function Header() {
                             href={item.href}
                             onClick={closeMobileMenu}
                             className={cn(
-                              'premium-press block rounded-xl px-5 py-4 transition-all duration-300 hover:bg-slate-100 focus-interactive dark:hover:bg-white/5',
+                              'premium-press block py-4 px-5 rounded-xl transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus-interactive',
                               active
-                                ? 'border-l-2 border-primary-600 bg-primary-50 pl-4 font-bold text-primary-700 dark:border-primary-300 dark:bg-primary-400/10 dark:text-primary-300'
-                                : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
+                                ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 font-bold border-l-4 border-primary-600 dark:border-primary-400 pl-4'
+                                : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100'
                             )}
                             aria-current={active ? 'page' : undefined}
                           >

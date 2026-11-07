@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen" id="main-content">
-      <Section className="relative overflow-visible pt-10 pb-20 md:pt-16 md:pb-28">
+      <Section className="relative overflow-visible pt-12 pb-20 md:pt-20 md:pb-32">
         <Container>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center relative z-10">
             <div className="space-y-10">
@@ -41,7 +41,7 @@ export default function AboutPage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
                   QA Snapshot
                 </p>
-                <h1 className="text-5xl font-bold tracking-[-0.055em] text-slate-950 dark:text-slate-100 md:text-7xl lg:leading-[0.95]">
+                <h1 className="font-serif text-5xl font-bold text-gray-900 dark:text-gray-100 md:text-7xl tracking-tight leading-tight">
                   Quality Engineer 
                 </h1>
               </div>
@@ -61,7 +61,7 @@ export default function AboutPage() {
               <div className="grid grid-cols-2 gap-6">
                 {highlights.map((item, index) => (
                   <ScrollReveal key={item.label} delay={index * 0.05} y={26} scale={0.96}>
-                    <article className="flex min-h-[140px] flex-col justify-center rounded-2xl border border-sky-300/10 bg-white p-8 shadow-[0_18px_50px_-38px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 dark:bg-[#0b1725] dark:hover:border-primary-400/30">
+                    <article className="flex min-h-[140px] flex-col justify-center rounded-2xl bg-white p-8 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
                       <p className="text-4xl font-bold text-primary-600 dark:text-primary-400">{item.value}</p>
                       <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-300 leading-relaxed">
                         {item.label}
@@ -89,7 +89,7 @@ export default function AboutPage() {
 
             <div className="flex justify-center lg:justify-end">
               <ScrollReveal className="w-full max-w-2xl" y={36}>
-            <div className="overflow-hidden rounded-2xl border border-sky-300/15 bg-white p-6 shadow-[0_24px_70px_-42px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 dark:bg-[#0b1725] dark:hover:border-primary-400/30">
+                <div className="overflow-hidden rounded-2xl bg-white p-6 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
                   <div className="grid gap-6">
                     <div className="rounded-2xl bg-gray-50 p-6 transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/15 dark:bg-gray-800/40 dark:hover:ring-primary-400/20">
                       <div className="flex items-center justify-between gap-4">
@@ -175,7 +175,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section className="bg-slate-50 py-16 dark:bg-[#08131f]/70">
+      <Section className="bg-gray-50 py-16 dark:bg-gray-900/50">
         <Container>
           <SectionHeading
             title="Skills and Expertise"
@@ -253,7 +253,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section className="bg-slate-50 py-16 dark:bg-[#08131f]/70">
+      <Section className="bg-gray-50 py-16 dark:bg-gray-900/50">
         <Container>
           <SectionHeading
             title="Accomplishments"

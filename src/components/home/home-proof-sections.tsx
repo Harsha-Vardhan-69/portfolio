@@ -20,17 +20,15 @@ export function HomeProofSections() {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {impactMetrics.map((metric, index) => (
               <ScrollReveal key={metric.label} y={22} delay={index * 0.05} scale={0.96}>
-                <article
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-8 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25"
-                >
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-sky-300/10 bg-white p-6 shadow-[0_18px_50px_-38px_rgba(0,0,0,0.8)] transition-colors duration-300 dark:bg-[#0b1725] dark:hover:border-primary-400/30 dark:hover:bg-[#0d1d2d] md:p-8">
                   <div className={`absolute inset-0 bg-gradient-to-br ${metric.surface} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} aria-hidden="true" />
                   <div className={`absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r ${metric.surface} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} aria-hidden="true" />
 
                   <div className="relative z-10 flex flex-col h-full">
-                    <p className={`text-4xl md:text-5xl font-bold transition-transform duration-500 group-hover:scale-110 origin-left ${metric.accent}`}>{metric.value}</p>
+                    <p className={`origin-left text-4xl font-bold transition-transform duration-500 group-hover:scale-105 md:text-5xl ${metric.accent}`}>{metric.value}</p>
                     <p className={cn("mt-5 text-xs font-bold uppercase tracking-[0.24em]", metric.accent)}>
                       Outcome
                     </p>
@@ -55,7 +53,7 @@ export function HomeProofSections() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredCaseStudies.map((study, index) => (
               <ScrollReveal key={study.title} className="h-full" y={24} delay={index * 0.06} scale={0.96}>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-8 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-sky-300/10 bg-white p-7 shadow-[0_18px_50px_-38px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 dark:bg-[#0b1725] dark:hover:border-primary-400/30 md:p-8">
                   <div className={`absolute inset-0 bg-gradient-to-br ${study.surface} opacity-80 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true" />
                   <div className="flex items-center justify-between gap-3">
                     <span className={`relative z-10 inline-flex rounded-full border border-white/60 bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 ${study.accent}`}>
@@ -69,7 +67,7 @@ export function HomeProofSections() {
                     <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-300 flex-1">{study.summary}</p>
                   </div>
 
-                  <div className="relative z-10 mt-8 rounded-2xl border border-white/70 bg-white/80 p-5 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5">
+                  <div className="relative z-10 mt-8 border-l-2 border-primary-400/70 bg-slate-950/5 p-5 dark:bg-white/[0.04]">
                     <p className={`text-xs font-bold uppercase tracking-[0.2em] ${study.accent}`}>
                       Result
                     </p>
@@ -107,7 +105,7 @@ export function HomeProofSections() {
         </Container>
       </Section>
 
-      <Section className="bg-gray-50 py-16 dark:bg-gray-900/50">
+      <Section className="bg-slate-50 py-16 dark:bg-[#08131f]/70">
         <Container>
           <SectionHeading
             title="How I Add Value"
@@ -118,7 +116,7 @@ export function HomeProofSections() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {coreCapabilities.map((capability, index) => (
               <ScrollReveal key={capability.title} y={24} delay={index * 0.06} scale={0.96}>
-                <article className="group relative overflow-hidden rounded-[1.75rem] bg-white p-7 shadow-soft transition-all duration-500 hover:-translate-y-3 hover:shadow-xl hover:ring-2 hover:ring-primary-500/20 dark:bg-gray-900 dark:hover:ring-primary-400/25">
+                <article className="group relative overflow-hidden rounded-2xl border border-sky-300/10 bg-white p-7 shadow-[0_18px_50px_-38px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 dark:bg-[#0b1725] dark:hover:border-primary-400/30">
                   <div className={`absolute inset-0 bg-gradient-to-br ${capability.surface} opacity-80 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true" />
                   <div className="flex items-start justify-between gap-4">
                     <div className="relative z-10">
@@ -154,7 +152,7 @@ export function HomeProofSections() {
       <Section className="pt-16 pb-20" aria-labelledby="availability-heading">
         <Container>
           <ScrollReveal y={34} scale={0.96}>
-            <div className="overflow-hidden rounded-2xl bg-white px-6 py-10 text-gray-900 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_32px_70px_-28px_rgba(15,23,42,0.45)] hover:ring-2 hover:ring-primary-500/20 md:px-10 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-primary-900 dark:text-white dark:hover:ring-primary-400/25">
+            <div className="overflow-hidden rounded-2xl border border-sky-300/15 bg-white px-6 py-10 text-gray-900 shadow-[0_28px_70px_-42px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 hover:border-primary-400/40 md:px-10 dark:bg-[#0b1725] dark:text-white">
               <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_0.8fr] gap-10 items-center">
                 <div>
                   <p
@@ -182,7 +180,7 @@ export function HomeProofSections() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-gray-50 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:ring-2 hover:ring-primary-500/15 dark:bg-white/10 dark:hover:ring-primary-400/20">
+                <div className="border border-sky-300/10 bg-slate-50 p-6 dark:bg-white/[0.04]">
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-200">{availabilityData.bestFitTitle}</p>
                   <ul className="mt-5 space-y-3 text-sm leading-relaxed text-gray-700 dark:text-slate-200">
                     {availabilityData.bestFitItems.map((item, idx) => (

@@ -3,9 +3,8 @@
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A professional, high-performance portfolio website for a **Programmer Analyst and Software Quality Assurance Engineer**. This project showcases expertise in manual and automated testing through a modern, interactive web experience.
+A high-performance portfolio website for a **Programmer and Software Quality Assurance Engineer**. This project showcases expertise in manual and automated testing through a modern, interactive web experience.
 
 ## 🚀 Features
 
@@ -49,7 +48,7 @@ src/
 To run the contact form correctly, create a `.env.local` file in the root directory:
 
 | Variable | Description | Required |
-|----------|-------------|----------|
+| -------- | ----------- | -------- |
 
 | `FORMSPREE_FORM_ID` | Your unique Formspree form identifier | Yes |
 
@@ -67,14 +66,12 @@ To run the contact form correctly, create a `.env.local` file in the root direct
    ```bash
    npm install
    ```
-
 2. **Configure Environment**
 
    ```bash
    cp .env.local.example .env.local
    # Add your FORMSPREE_FORM_ID to .env.local
    ```
-
 3. **Launch Development Server**
 
    ```bash
@@ -93,7 +90,7 @@ To run the contact form correctly, create a `.env.local` file in the root direct
 
 ## 🌐 External Links
 
-- **Professional Blog**: Navigation points to [Harsha's External Blog](https://portfolio.harshavardhanofficial.com).
+- **Professional Blog**: Navigation points to [Harsha&#39;s External Blog](https://portfolio.harshavardhanofficial.com).
 
 ## 🛡️ Deployment
 

@@ -15,6 +15,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "clean": "node -e \"const fs = require('fs'); for (const dir of ['build', '.next']) { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }\""
   },
   "dependencies": {
@@ -35,5 +39,14 @@
     "tailwindcss": "^3.4.1",
     "typescript": "^5.9.2",
     "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@vitejs/plugin-react": "^6.2.1",
+    "jsdom": "^31.0.0",
+    "vitest": "^5.1.0"
   }
 }
